@@ -1,0 +1,2496 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[5898], {
+    30764: function(e, t, a) {
+        a.d(t, {
+            Z: function() {
+                return c
+            }
+        });
+        var s = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "pie-chart chart-box"
+            }, [t("div", {
+                staticClass: "chart-title"
+            }, [e._v(" " + e._s(e.title) + " "), t("el-popover", {
+                attrs: {
+                    placement: "top-start",
+                    width: "200",
+                    trigger: "hover"
+                },
+                scopedSlots: e._u([e.desc || e.$slots.desc ? {
+                    key: "reference",
+                    fn: function() {
+                        return [t("i", {
+                            staticClass: "relative cursor-pointer el-icon-question -top-1",
+                            style: {
+                                color: e.descColor
+                            }
+                        })]
+                    },
+                    proxy: !0
+                } : null], null, !0)
+            }, [e._t("desc")], 2)], 1), t("div", {
+                staticClass: "chart"
+            }, [t("e-charts", {
+                ref: "chartEl",
+                attrs: {
+                    autoresize: "",
+                    option: e.options
+                }
+            })], 1)])
+        }
+          , i = []
+          , r = {
+            props: {
+                title: {
+                    type: String,
+                    default: "标题"
+                },
+                descColor: {
+                    type: String,
+                    default: "#05856c"
+                },
+                desc: {
+                    type: String,
+                    default: ""
+                },
+                startColor: {
+                    type: String,
+                    default: "#05856c"
+                },
+                stopColor: {
+                    type: String,
+                    default: "#eff6f6"
+                },
+                value: {
+                    type: [String, Number],
+                    default: "0"
+                }
+            },
+            data() {
+                return {
+                    options: null
+                }
+            },
+            watch: {
+                value: {
+                    immediate: !0,
+                    handler() {
+                        this.initOption()
+                    }
+                }
+            },
+            methods: {
+                initOption() {
+                    const e = isNaN(this.value) ? 0 : Number(this.value).toFixed(2);
+                    this.options = {
+                        title: {
+                            text: `${e}%`,
+                            left: "center",
+                            top: "30%",
+                            textStyle: {
+                                color: "#000",
+                                fontSize: 12,
+                                fontWeight: "normal"
+                            }
+                        },
+                        series: [{
+                            name: "pie1",
+                            type: "pie",
+                            radius: ["70%", "75%"],
+                            center: ["50%", "42%"],
+                            itemStyle: {
+                                normal: {
+                                    label: {
+                                        show: !1
+                                    },
+                                    labelLine: {
+                                        show: !1
+                                    }
+                                }
+                            },
+                            hoverAnimation: !1,
+                            silent: !0,
+                            data: [{
+                                value: e,
+                                name: "completed",
+                                zlevel: 2,
+                                itemStyle: {
+                                    normal: {
+                                        borderWidth: 5,
+                                        borderColor: this.startColor,
+                                        color: this.startColor,
+                                        label: {
+                                            show: !1
+                                        },
+                                        labelLine: {
+                                            show: !1
+                                        }
+                                    }
+                                }
+                            }, {
+                                name: "gap",
+                                value: 100 - e,
+                                zlevel: 1,
+                                itemStyle: {
+                                    normal: {
+                                        label: {
+                                            show: !1
+                                        },
+                                        labelLine: {
+                                            show: !1
+                                        },
+                                        color: this.stopColor,
+                                        borderColor: this.stopColor,
+                                        borderWidth: 5
+                                    },
+                                    emphasis: {
+                                        color: this.stopColor,
+                                        borderColor: this.stopColor
+                                    }
+                                }
+                            }]
+                        }]
+                    },
+                    this.$nextTick((()=>{
+                        setTimeout((()=>{
+                            this.$refs.chartEl.dispatchAction({
+                                type: "highlight",
+                                seriesIndex: 0,
+                                dataIndex: 0
+                            })
+                        }
+                        ))
+                    }
+                    ))
+                }
+            }
+        }
+          , l = r
+          , n = a(1001)
+          , o = (0,
+        n.Z)(l, s, i, !1, null, "7a0bb380", null)
+          , c = o.exports
+    },
+    45898: function(e, t, a) {
+        a.r(t),
+        a.d(t, {
+            default: function() {
+                return He
+            }
+        });
+        var s = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "h-full w-full overflow-y-auto overflow-x-hidden",
+                on: {
+                    contextmenu: function(t) {
+                        return t.preventDefault(),
+                        t.stopPropagation(),
+                        e.onContextmenu.apply(null, arguments)
+                    }
+                }
+            }, [t("grid-layout", {
+                attrs: {
+                    layout: e.layout,
+                    "col-num": 12,
+                    "row-height": 60,
+                    "is-draggable": e.editing,
+                    "is-resizable": e.editing,
+                    "is-bounded": e.editing,
+                    "vertical-compact": !0,
+                    "use-css-transforms": !0
+                },
+                on: {
+                    "update:layout": function(t) {
+                        e.layout = t
+                    },
+                    "layout-updated": e.layoutUpdatedEvent
+                }
+            }, e._l(e.layout, (function(a, s) {
+                return t("grid-item", {
+                    key: a.i,
+                    ref: "gridItem",
+                    refInFor: !0,
+                    staticStyle: {
+                        "touch-action": "none"
+                    },
+                    attrs: {
+                        static: a.static,
+                        x: a.x,
+                        y: a.y,
+                        w: a.w,
+                        h: a.h,
+                        i: a.i
+                    },
+                    nativeOn: {
+                        contextmenu: function(t) {
+                            return t.preventDefault(),
+                            e.onItemContextmenu(t, a, s)
+                        }
+                    }
+                }, [e.resizeControl(a) ? t(a.type, {
+                    ref: "gridItemCard",
+                    refInFor: !0,
+                    tag: "component",
+                    staticClass: "h-full",
+                    attrs: {
+                        grid: a,
+                        opt: a.opt
+                    }
+                }) : e._e()], 1)
+            }
+            )), 1), t("AddDialog", {
+                attrs: {
+                    visible: e.addVisible,
+                    data: e.layout[e.currentIndex]
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.addVisible = t
+                    },
+                    submit: e.onAddChange
+                }
+            })], 1)
+        }
+          , i = []
+          , r = (a(57658),
+        function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", {
+                attrs: {
+                    visible: e.dialogVisible,
+                    "show-close": !1,
+                    title: e.data ? "编辑卡片" : "添加卡片",
+                    width: "980px"
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.dialogVisible = t
+                    },
+                    open: e.open
+                }
+            }, [t("div", {
+                staticClass: "p-4"
+            }, [t("el-form", {
+                ref: "ruleForm",
+                attrs: {
+                    model: e.ruleForm,
+                    rules: e.rules,
+                    "label-width": "80px"
+                }
+            }, [t("el-row", {
+                attrs: {
+                    gutter: 20
+                }
+            }, [t("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    prop: "type",
+                    label: "卡片类型",
+                    large: ""
+                }
+            }, [t("el-select", {
+                attrs: {
+                    placeholder: "请选择"
+                },
+                model: {
+                    value: e.ruleForm.type,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "type", t)
+                    },
+                    expression: "ruleForm.type"
+                }
+            }, e._l(e.optionsList, (function(e) {
+                return t("el-option", {
+                    key: e.value,
+                    attrs: {
+                        label: e.label,
+                        value: e.value
+                    }
+                })
+            }
+            )), 1)], 1)], 1)], 1), ["todoList", "noticeList"].indexOf(e.ruleForm.type) > -1 ? t("el-row", {
+                attrs: {
+                    gutter: 20
+                }
+            }, [t("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    prop: "opt.limit",
+                    label: "显示条数"
+                }
+            }, [t("el-input-number", {
+                model: {
+                    value: e.ruleForm.opt.limit,
+                    callback: function(t) {
+                        e.$set(e.ruleForm.opt, "limit", t)
+                    },
+                    expression: "ruleForm.opt.limit"
+                }
+            })], 1)], 1)], 1) : e._e()], 1)], 1), t("span", {
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [t("el-button", {
+                attrs: {
+                    icon: "el-icon-check",
+                    size: "small",
+                    type: "primary"
+                },
+                on: {
+                    click: e.save
+                }
+            }, [e._v("确定")]), t("el-button", {
+                attrs: {
+                    icon: "el-icon-close",
+                    size: "small"
+                },
+                on: {
+                    click: function(t) {
+                        e.dialogVisible = !1
+                    }
+                }
+            }, [e._v("关闭")])], 1)])
+        }
+        )
+          , l = []
+          , n = a(26468)
+          , o = {
+            props: {
+                data: {
+                    type: Object,
+                    default: null
+                },
+                visible: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    dialogVisible: !1,
+                    ruleForm: {
+                        opt: {}
+                    },
+                    rules: {
+                        type: [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }],
+                        "opt.boardMethodId": [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }]
+                    },
+                    boardMethodList: []
+                }
+            },
+            computed: {
+                optionsList() {
+                    return [{
+                        label: "日历",
+                        value: "CardCalendar"
+                    }, {
+                        label: "快捷入口",
+                        value: "CardQuick"
+                    }, {
+                        label: "整改中的项目",
+                        value: "CardProject"
+                    }, {
+                        label: "消息中心",
+                        value: "CardMessage"
+                    }, {
+                        label: "问题整改待办",
+                        value: "CardProblem"
+                    }]
+                }
+            },
+            watch: {
+                visible(e) {
+                    this.dialogVisible = e
+                },
+                dialogVisible(e) {
+                    this.$emit("update:visible", e)
+                }
+            },
+            created() {},
+            methods: {
+                open() {
+                    if (this.data) {
+                        const e = (0,
+                        n.Z)(this.data);
+                        e.opt = e.opt ? JSON.parse(e.opt) : {},
+                        this.ruleForm = e
+                    } else
+                        this.ruleForm = {
+                            opt: {}
+                        }
+                },
+                methodChange(e) {
+                    "add-more" === e && (this.ruleForm.opt.boardMethodId = "",
+                    this.$router.push("/system/model/board/add"))
+                },
+                save() {
+                    this.$refs.ruleForm.validate((e=>{
+                        if (e) {
+                            this.dialogVisible = !1;
+                            const {type: e, opt: t} = this.ruleForm;
+                            this.$emit("submit", {
+                                type: e,
+                                opt: JSON.stringify(t)
+                            })
+                        }
+                    }
+                    ))
+                }
+            }
+        }
+          , c = o
+          , b = a(1001)
+          , d = (0,
+        b.Z)(c, r, l, !1, null, "3ad870a8", null)
+          , u = d.exports
+          , f = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "h-full shadow-el overflow-hidden"
+            }, [t("el-calendar", {
+                staticClass: "el-calendar-theme h-full",
+                scopedSlots: e._u([{
+                    key: "dateCell",
+                    fn: function({date: a, data: s}) {
+                        return [t("div", {
+                            staticClass: "flex flex-col items-center"
+                        }, [t("div", {}, [e._v(" " + e._s(s.day.split("-")[2]) + " ")]), t("div", {
+                            staticClass: "text-sm transform-gpu truncate scale-75",
+                            class: e.isFestival(a, s) ? "text-red-500" : "text-gray-500"
+                        }, [e._v(" " + e._s(e.solarToLunar(a, s)) + " ")])])]
+                    }
+                }]),
+                model: {
+                    value: e.dateValue,
+                    callback: function(t) {
+                        e.dateValue = t
+                    },
+                    expression: "dateValue"
+                }
+            })], 1)
+        }
+          , p = []
+          , h = [19416, 19168, 42352, 21717, 53856, 55632, 91476, 22176, 39632, 21970, 19168, 42422, 42192, 53840, 119381, 46400, 54944, 44450, 38320, 84343, 18800, 42160, 46261, 27216, 27968, 109396, 11104, 38256, 21234, 18800, 25958, 54432, 59984, 92821, 23248, 11104, 100067, 37600, 116951, 51536, 54432, 120998, 46416, 22176, 107956, 9680, 37584, 53938, 43344, 46423, 27808, 46416, 86869, 19872, 42416, 83315, 21168, 43432, 59728, 27296, 44710, 43856, 19296, 43748, 42352, 21088, 62051, 55632, 23383, 22176, 38608, 19925, 19152, 42192, 54484, 53840, 54616, 46400, 46752, 103846, 38320, 18864, 43380, 42160, 45690, 27216, 27968, 44870, 43872, 38256, 19189, 18800, 25776, 29859, 59984, 27480, 23232, 43872, 38613, 37600, 51552, 55636, 54432, 55888, 30034, 22176, 43959, 9680, 37584, 51893, 43344, 46240, 47780, 44368, 21977, 19360, 42416, 86390, 21168, 43312, 31060, 27296, 44368, 23378, 19296, 42726, 42208, 53856, 60005, 54576, 23200, 30371, 38608, 19195, 19152, 42192, 118966, 53840, 54560, 56645, 46496, 22224, 21938, 18864, 42359, 42160, 43600, 111189, 27936, 44448, 84835, 37744, 18936, 18800, 25776, 92326, 59984, 27424, 108228, 43744, 37600, 53987, 51552, 54615, 54432, 55888, 23893, 22176, 42704, 21972, 21200, 43448, 43344, 46240, 46758, 44368, 21920, 43940, 42416, 21168, 45683, 26928, 29495, 27296, 44368, 84821, 19296, 42352, 21732, 53600, 59752, 54560, 55968, 92838, 22224, 19168, 43476, 41680, 53584, 62034, 54560]
+          , m = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+          , v = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"]
+          , y = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]
+          , g = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"]
+          , C = {
+            "1-1": {
+                title: "元旦节"
+            },
+            "2-14": {
+                title: "情人节"
+            },
+            "5-1": {
+                title: "劳动节"
+            },
+            "5-4": {
+                title: "青年节"
+            },
+            "6-1": {
+                title: "儿童节"
+            },
+            "9-10": {
+                title: "教师节"
+            },
+            "10-1": {
+                title: "国庆节"
+            },
+            "12-25": {
+                title: "圣诞节"
+            },
+            "3-8": {
+                title: "妇女节"
+            },
+            "3-12": {
+                title: "植树节"
+            },
+            "4-1": {
+                title: "愚人节"
+            },
+            "5-12": {
+                title: "护士节"
+            },
+            "7-1": {
+                title: "建党节"
+            },
+            "8-1": {
+                title: "建军节"
+            },
+            "12-24": {
+                title: "平安夜"
+            }
+        }
+          , x = {
+            "12-30": {
+                title: "除夕"
+            },
+            "1-1": {
+                title: "春节"
+            },
+            "1-15": {
+                title: "元宵节"
+            },
+            "2-2": {
+                title: "龙抬头"
+            },
+            "5-5": {
+                title: "端午节"
+            },
+            "7-7": {
+                title: "七夕节"
+            },
+            "7-15": {
+                title: "中元节"
+            },
+            "8-15": {
+                title: "中秋节"
+            },
+            "9-9": {
+                title: "重阳节"
+            },
+            "10-1": {
+                title: "寒衣节"
+            },
+            "10-15": {
+                title: "下元节"
+            },
+            "12-8": {
+                title: "腊八节"
+            },
+            "12-23": {
+                title: "北方小年"
+            },
+            "12-24": {
+                title: "南方小年"
+            }
+        }
+          , w = ["小寒", "大寒", "立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至"]
+          , _ = ["00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c00000000c95f8c965cc920f", "97bd0b06bdb0722c965ce1cfcc920f", "b027097bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c359801ec95f8c965cc920f", "97bd0b06bdb0722c965ce1cfcc920f", "b027097bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c359801ec95f8c965cc920f", "97bd0b06bdb0722c965ce1cfcc920f", "b027097bd097c36b0b6fc9274c91aa", "00000000bd19801ec9210c965cc920e", "97b6b97bd19801ec95f8c965cc920f", "97bd09801d98082c95f8e1cfcc920f", "97bd097bd097c36b0b6fc9210c8dc2", "00000000bd197c36c9210c9274c91aa", "97b6b97bd19801ec95f8c965cc920e", "97bd09801d98082c95f8e1cfcc920f", "97bd097bd097c36b0b6fc9210c8dc2", "00000000bd097c36c9210c9274c91aa", "97b6b97bd19801ec95f8c965cc920e", "97bcf97c00000000c95f8e1cfcc920f", "97bd097bd097c36b0b6fc9210c8dc2", "00000000bd097c36c9210c9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c00000000c95f8c965cc920f", "97bd097bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c00000000c95f8c965cc920f", "97bd097bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c359801ec95f8c965cc920f", "97bd097bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c359801ec95f8c965cc920f", "97bd097bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf97c359801ec95f8c965cc920f", "97bd097bd07f595b0b6fc920fb0722", "00000000bd097c36b0b6fc9210c8dc2", "00000000bd19801ec9210c9274c920e", "97b6b97bd19801ec95f8c965cc920f", "97bd07f5307f595b0b0bc920fb0722", "7f0e397bd097c36b0b6fc9210c8dc2", "00000000bd097c36c9210c9274c920e", "97b6b97bd19801ec95f8c965cc920f", "97bd07f5307f595b0b0bc920fb0722", "7f0e397bd097c36b0b6fc9210c8dc2", "00000000bd097c36c9210c9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bd07f1487f595b0b0bc920fb0722", "7f0e397bd097c36b0b6fc9210c8dc2", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf7f1487f595b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf7f1487f595b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf7f1487f531b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c965cc920e", "97bcf7f1487f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b97bd19801ec9210c9274c920e", "97bcf7f0e47f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "00000000bd097c36b0b6fc9210c91aa", "97b6b97bd197c36c9210c9274c920e", "97bcf7f0e47f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "00000000bd097c36b0b6fc9210c8dc2", "00000000bd097c36c9210c9274c920e", "97b6b7f0e47f531b0723b0b6fb0722", "7f0e37f5307f595b0b0bc920fb0722", "7f0e397bd097c36b0b6fc9210c8dc2", "00000000bd097c36b0b70c9274c91aa", "97b6b7f0e47f531b0723b0b6fb0721", "7f0e37f1487f595b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc9210c8dc2", "00000000bd097c36b0b6fc9274c91aa", "97b6b7f0e47f531b0723b0b6fb0721", "7f0e27f1487f595b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "00000000bd097c36b0b6fc9274c91aa", "97b6b7f0e47f531b0723b0787b0721", "7f0e27f0e47f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "00000000bd097c36b0b6fc9210c91aa", "97b6b7f0e47f149b0723b0787b0721", "7f0e27f0e47f531b0723b0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "00000000bd097c36b0b6fc9210c8dc2", "977837f0e37f149b0723b0787b0721", "7f07e7f0e47f531b0723b0b6fb0722", "7f0e37f5307f595b0b0bc920fb0722", "7f0e397bd097c35b0b6fc9210c8dc2", "977837f0e37f00000000b0787b0721", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e37f1487f595b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc9210c8dc2", "977837f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "977837f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd097c35b0b6fc920fb0722", "977837f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "977837f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "977837f0e37f00000000b0787b06bd", "7f07e7f0e47f149b0723b0787b0721", "7f0e27f0e47f531b0b0bb0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "977837f0e37f00000000b0723b06bd", "7f07e7f0e37f149b0723b0787b0721", "7f0e27f0e47f531b0723b0b6fb0722", "7f0e397bd07f595b0b0bc920fb0722", "977837f0e37f00000000b0723b02d5", "7ec967f0e37f00000000b0787b0721", "7f07e7f0e47f531b0723b0b6fb0722", "7f0e37f1487f595b0b0bb0b6fb0722", "7f0e37f0e37f00000000b0723b02d5", "7ec967f0e37f00000000b0787b0721", "7f07e7f0e47f531b0723b0b6fb0722", "7f0e37f1487f531b0b0bb0b6fb0722", "7f0e37f0e37f00000000b0723b02d5", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e37f1487f531b0b0bb0b6fb0722", "7f0e37f0e37f00000000b072297c35", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e37f0e37f00000000b072297c35", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e37f0e366aa89801eb072297c35", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f149b0723b0787b0721", "7f0e27f1487f531b0b0bb0b6fb0722", "7f0e37f0e366aa89801eb072297c35", "7ec967f0e37f00000000b0723b06bd", "7f07e7f0e47f149b0723b0787b0721", "7f0e27f0e47f531b0723b0b6fb0722", "7f0e37f0e366aa89801eb072297c35", "7ec967f0e37f00000000b0723b06bd", "7f07e7f0e37f00000000b0787b0721", "7f0e27f0e47f531b0723b0b6fb0722", "7f0e37f0e366aa89801eb072297c35", "7ec967f0e37f00000000b0723b02d5", "7f07e7f0e37f00000000b0787b0721", "7f07e7f0e47f531b0723b0b6fb0722", "7f0e36665b66aa89801e00000000c35", "665f67f0e37f00000000b0723b02d5", "7ec967f0e37f00000000b0787b0721", "7f07e7f0e47f531b0723b0b6fb0722", "7f0e36665b66a449801e00000000c35", "665f67f0e37f00000000b0723b02d5", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e36665b66a449801e00000000c35", "665f67f0e37f00000000b072297c35", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e26665b66a449801e00000000c35", "665f67f0e37f00000000eb072297c35", "7ec967f0e37f00000000b0787b06bd", "7f07e7f0e47f531b0723b0b6fb0721", "7f0e27f1487f531b0b0bb0b6fb0722"]
+          , D = ["日", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"]
+          , k = ["初", "十", "廿", "卅"]
+          , N = ["正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "冬", "腊"]
+          , S = {
+            lunarInfo: h,
+            solarMonth: m,
+            Gan: v,
+            Zhi: y,
+            Animals: g,
+            festival: C,
+            lFestival: x,
+            solarTerm: w,
+            sTermInfo: _,
+            nStr1: D,
+            nStr2: k,
+            nStr3: N,
+            getFestival: function() {
+                return this.festival
+            },
+            getLunarFestival: function() {
+                return this.lFestival
+            },
+            setFestival: function() {
+                var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+                this.festival = e
+            },
+            setLunarFestival: function() {
+                var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+                this.lFestival = e
+            },
+            lYearDays: function(e) {
+                var t, a = 348;
+                for (t = 32768; t > 8; t >>= 1)
+                    a += this.lunarInfo[e - 1900] & t ? 1 : 0;
+                return a + this.leapDays(e)
+            },
+            leapMonth: function(e) {
+                return 15 & this.lunarInfo[e - 1900]
+            },
+            leapDays: function(e) {
+                return this.leapMonth(e) ? 65536 & this.lunarInfo[e - 1900] ? 30 : 29 : 0
+            },
+            monthDays: function(e, t) {
+                return t > 12 || t < 1 ? -1 : this.lunarInfo[e - 1900] & 65536 >> t ? 30 : 29
+            },
+            solarDays: function(e, t) {
+                if (t > 12 || t < 1)
+                    return -1;
+                var a = t - 1;
+                return 1 === a ? e % 4 === 0 && e % 100 !== 0 || e % 400 === 0 ? 29 : 28 : this.solarMonth[a]
+            },
+            toGanZhiYear: function(e) {
+                var t = (e - 3) % 10
+                  , a = (e - 3) % 12;
+                return 0 === t && (t = 10),
+                0 === a && (a = 12),
+                this.Gan[t - 1] + this.Zhi[a - 1]
+            },
+            toAstro: function(e, t) {
+                var a = "摩羯水瓶双鱼白羊金牛双子巨蟹狮子处女天秤天蝎射手摩羯"
+                  , s = [20, 19, 21, 21, 21, 22, 23, 23, 23, 23, 22, 22];
+                return a.substr(2 * e - (t < s[e - 1] ? 2 : 0), 2) + "座"
+            },
+            toGanZhi: function(e) {
+                return this.Gan[e % 10] + this.Zhi[e % 12]
+            },
+            getTerm: function(e, t) {
+                if (e < 1900 || e > 2100 || t < 1 || t > 24)
+                    return -1;
+                for (var a = this.sTermInfo[e - 1900], s = [], i = 0; i < a.length; i += 5) {
+                    var r = parseInt("0x" + a.substr(i, 5)).toString();
+                    s.push(r[0], r.substr(1, 2), r[3], r.substr(4, 2))
+                }
+                return parseInt(s[t - 1])
+            },
+            toChinaMonth: function(e) {
+                if (e > 12 || e < 1)
+                    return -1;
+                var t = this.nStr3[e - 1];
+                return t += "月",
+                t
+            },
+            toChinaDay: function(e) {
+                var t;
+                switch (e) {
+                case 10:
+                    t = "初十";
+                    break;
+                case 20:
+                    t = "二十";
+                    break;
+                case 30:
+                    t = "三十";
+                    break;
+                default:
+                    t = this.nStr2[Math.floor(e / 10)],
+                    t += this.nStr1[e % 10]
+                }
+                return t
+            },
+            getAnimal: function(e) {
+                return this.Animals[(e - 4) % 12]
+            },
+            solar2lunar: function(e, t, a) {
+                var s, i = parseInt(e), r = parseInt(t), l = parseInt(a);
+                if (i < 1900 || i > 2100)
+                    return -1;
+                if (1900 === i && 1 === r && l < 31)
+                    return -1;
+                s = i ? new Date(i,parseInt(r) - 1,l) : new Date;
+                var n, o = 0, c = 0;
+                i = s.getFullYear(),
+                r = s.getMonth() + 1,
+                l = s.getDate();
+                var b = (Date.UTC(s.getFullYear(), s.getMonth(), s.getDate()) - Date.UTC(1900, 0, 31)) / 864e5;
+                for (n = 1900; n < 2101 && b > 0; n++)
+                    c = this.lYearDays(n),
+                    b -= c;
+                b < 0 && (b += c,
+                n--);
+                var d = new Date
+                  , u = !1;
+                d.getFullYear() === i && d.getMonth() + 1 === r && d.getDate() === l && (u = !0);
+                var f = s.getDay()
+                  , p = this.nStr1[f];
+                0 === f && (f = 7);
+                var h = n;
+                o = this.leapMonth(n);
+                var m = !1;
+                for (n = 1; n < 13 && b > 0; n++)
+                    o > 0 && n === o + 1 && !1 === m ? (--n,
+                    m = !0,
+                    c = this.leapDays(h)) : c = this.monthDays(h, n),
+                    !0 === m && n === o + 1 && (m = !1),
+                    b -= c;
+                0 === b && o > 0 && n === o + 1 && (m ? m = !1 : (m = !0,
+                --n)),
+                b < 0 && (b += c,
+                --n);
+                var v = n
+                  , y = b + 1
+                  , g = r - 1
+                  , C = this.toGanZhiYear(h)
+                  , x = this.getTerm(i, 2 * r - 1)
+                  , w = this.getTerm(i, 2 * r)
+                  , _ = this.toGanZhi(12 * (i - 1900) + r + 11);
+                l >= x && (_ = this.toGanZhi(12 * (i - 1900) + r + 12));
+                var D = !1
+                  , k = null;
+                x === l && (D = !0,
+                k = this.solarTerm[2 * r - 2]),
+                w === l && (D = !0,
+                k = this.solarTerm[2 * r - 1]);
+                var N = Date.UTC(i, g, 1, 0, 0, 0, 0) / 864e5 + 25567 + 10
+                  , S = this.toGanZhi(N + l - 1)
+                  , P = this.toAstro(r, l)
+                  , $ = i + "-" + r + "-" + l
+                  , I = h + "-" + v + "-" + y
+                  , A = this.festival
+                  , M = this.lFestival
+                  , F = r + "-" + l
+                  , V = v + "-" + y;
+                return 12 === v && 29 === y && 29 === this.monthDays(h, v) && (V = "12-30"),
+                {
+                    date: $,
+                    lunarDate: I,
+                    festival: A[F] ? A[F].title : null,
+                    lunarFestival: M[V] ? M[V].title : null,
+                    lYear: h,
+                    lMonth: v,
+                    lDay: y,
+                    Animal: this.getAnimal(h),
+                    IMonthCn: (m ? "闰" : "") + this.toChinaMonth(v),
+                    IDayCn: this.toChinaDay(y),
+                    cYear: i,
+                    cMonth: r,
+                    cDay: l,
+                    gzYear: C,
+                    gzMonth: _,
+                    gzDay: S,
+                    isToday: u,
+                    isLeap: m,
+                    nWeek: f,
+                    ncWeek: "星期" + p,
+                    isTerm: D,
+                    Term: k,
+                    astro: P
+                }
+            },
+            lunar2solar: function(e, t, a, s) {
+                e = parseInt(e),
+                t = parseInt(t),
+                a = parseInt(a),
+                s = !!s;
+                var i = this.leapMonth(e);
+                if (this.leapDays(e),
+                s && i !== t)
+                    return -1;
+                if (2100 === e && 12 === t && a > 1 || 1900 === e && 1 === t && a < 31)
+                    return -1;
+                var r = this.monthDays(e, t)
+                  , l = r;
+                if (s && (l = this.leapDays(e, t)),
+                e < 1900 || e > 2100 || a > l)
+                    return -1;
+                var n, o = 0;
+                for (n = 1900; n < e; n++)
+                    o += this.lYearDays(n);
+                var c = 0
+                  , b = !1;
+                for (n = 1; n < t; n++)
+                    c = this.leapMonth(e),
+                    b || c <= n && c > 0 && (o += this.leapDays(e),
+                    b = !0),
+                    o += this.monthDays(e, n);
+                s && (o += r);
+                var d = Date.UTC(1900, 1, 30, 0, 0, 0)
+                  , u = new Date(864e5 * (o + a - 31) + d)
+                  , f = u.getUTCFullYear()
+                  , p = u.getUTCMonth() + 1
+                  , h = u.getUTCDate();
+                return this.solar2lunar(f, p, h)
+            }
+        }
+          , P = {
+            name: "Dashboard",
+            data() {
+                return {
+                    dateValue: new Date
+                }
+            },
+            methods: {
+                isFestival(e, t) {
+                    const a = t.day.split("-")
+                      , s = S.solar2lunar(a[0], a[1], a[2]);
+                    let i = [];
+                    return i.push(null == s.festival ? "" : ` ${s.festival}`),
+                    i.push(null == s.lunarFestival ? "" : `${s.lunarFestival}`),
+                    i.push(null == s.Term ? "" : `${s.Term}`),
+                    i = i.join(""),
+                    "" != i
+                },
+                solarToLunar(e, t) {
+                    const a = t.day.split("-")
+                      , s = S.solar2lunar(a[0], a[1], a[2])
+                      , i = s.IMonthCn + s.IDayCn;
+                    let r = [];
+                    return r.push(null == s.festival ? "" : ` ${s.festival}`),
+                    r.push(null == s.lunarFestival ? "" : `${s.lunarFestival}`),
+                    r.push(null == s.Term ? "" : `${s.Term}`),
+                    r = r.join(""),
+                    "" == r ? i : r
+                }
+            }
+        }
+          , $ = P
+          , I = (0,
+        b.Z)($, f, p, !1, null, null, null)
+          , A = I.exports
+          , M = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "h-full border shadow-el bg-white"
+            }, [t("div", {
+                staticClass: "card-header"
+            }, [t("div", {
+                staticClass: "title-marker text-gray-700 text-[13px]"
+            }, [e._v(" 快捷入口 ")]), t("el-button", {
+                staticClass: "text-sm !py-0",
+                attrs: {
+                    type: "text"
+                },
+                on: {
+                    click: function(t) {
+                        e.addVisible = !0
+                    }
+                }
+            }, [t("i", {
+                staticClass: "el-icon-plus"
+            }), e._v("添加 ")])], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "overflow-auto"
+            }, e._l(e.quickList, (function(a) {
+                return t("div", {
+                    key: a.id,
+                    staticClass: "float-left flex items-center w-40 h-20 px-4 cursor-pointer",
+                    on: {
+                        click: function(t) {
+                            return e.$router.push(a.quickMenuAddress)
+                        },
+                        contextmenu: function(t) {
+                            return t.preventDefault(),
+                            t.stopPropagation(),
+                            e.contextmenu(a)
+                        }
+                    }
+                }, [t("i", {
+                    staticClass: "fa fa-fw !text-4xl text-primary",
+                    class: e.iconClass(a)
+                }), t("span", {
+                    staticClass: "ml-2"
+                }, [e._v(e._s(a.quickMenuName))])])
+            }
+            )), 0), t("add-dialog", {
+                attrs: {
+                    visible: e.addVisible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.addVisible = t
+                    },
+                    reload: e.getQuickAccess
+                }
+            })], 1)
+        }
+          , F = []
+          , V = a(63822)
+          , T = a(48738);
+        const j = e=>T.Z.post("/dap/quick/menu/select", e)
+          , L = e=>T.Z.post("/dap/quick/menu/add", e)
+          , Z = e=>T.Z.post("/dap/quick/menu/delete", e);
+        var R = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", {
+                attrs: {
+                    visible: e.dialogVisible,
+                    "append-to-body": "",
+                    title: "添加快捷入口",
+                    width: "980px"
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.dialogVisible = t
+                    }
+                }
+            }, [t("div", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }]
+            }, [t("v-el-tree", {
+                ref: "treeEl",
+                attrs: {
+                    data: e.treeData,
+                    props: {
+                        label: "menuName",
+                        isCategory: e=>"0" === e.menuType
+                    }
+                }
+            })], 1), t("span", {
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [t("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(t) {
+                        e.dialogVisible = !1
+                    }
+                }
+            }, [e._v("取消")]), t("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary"
+                },
+                on: {
+                    click: e.save
+                }
+            }, [e._v("确定")])], 1)])
+        }
+          , q = []
+          , z = a(74850)
+          , O = {
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                data: Object
+            },
+            data() {
+                return {
+                    loading: !1
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(e) {
+                        this.$emit("update:visible", e)
+                    }
+                },
+                ...(0,
+                V.Se)(["rawMenus"]),
+                treeData() {
+                    return (0,
+                    z.wT)(this.rawMenus.filter((e=>"2" !== e.menuType && "1" === e.showFlag)))
+                }
+            },
+            methods: {
+                async save() {
+                    const e = this.$refs.treeEl.getCurrentNode();
+                    if (!e)
+                        return void this.$message({
+                            type: "info",
+                            message: "请选择"
+                        });
+                    if ("0" === e.menuType)
+                        return void this.$message({
+                            type: "info",
+                            message: "当前选择为目录，请选择菜单"
+                        });
+                    const t = await L({
+                        quickMenuAddress: e.menuHref,
+                        quickMenuName: e.menuName
+                    });
+                    "0000" === t.code && (this.$message({
+                        type: "success",
+                        message: "操作成功"
+                    }),
+                    this.dialogVisible = !1,
+                    this.$emit("reload"))
+                }
+            }
+        }
+          , E = O
+          , B = (0,
+        b.Z)(E, R, q, !1, null, "9f1b06f4", null)
+          , U = B.exports
+          , Y = {
+            components: {
+                AddDialog: U
+            },
+            data() {
+                return {
+                    addVisible: !1,
+                    quickList: []
+                }
+            },
+            computed: {
+                ...(0,
+                V.Se)(["rawMenus"])
+            },
+            created() {
+                this.getQuickAccess()
+            },
+            methods: {
+                async getQuickAccess() {
+                    const e = await j();
+                    "0000" === e.code && (this.quickList = e.data)
+                },
+                iconClass(e) {
+                    let t = "el-icon-menu";
+                    const a = this.rawMenus.find((t=>t.menuHref === e.quickMenuAddress));
+                    return a && (t = a.menuIcon),
+                    t
+                },
+                contextmenu(e) {
+                    this.$contextmenu({
+                        event: event,
+                        zIndex: 9999,
+                        items: [{
+                            label: "删除菜单",
+                            onClick: ()=>{
+                                this.handleDelete(e)
+                            }
+                        }]
+                    })
+                },
+                async handleDelete(e) {
+                    const t = await Z({
+                        dapQuickMenuId: e.id
+                    });
+                    "0000" === t.code && (this.$message({
+                        type: "success",
+                        message: "删除成功!"
+                    }),
+                    this.getQuickAccess())
+                }
+            }
+        }
+          , G = Y
+          , Q = (0,
+        b.Z)(G, M, F, !1, null, "a0b9c1da", null)
+          , W = Q.exports
+          , H = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "shadow-el"
+            }, [t("div", {
+                staticClass: "flex items-center justify-between card-header"
+            }, [t("div", {
+                staticClass: "title-marker"
+            }, [e._v(" 整改中的项目 ")]), t("el-radio-group", {
+                on: {
+                    change: e.onChange
+                },
+                model: {
+                    value: e.radioValue,
+                    callback: function(t) {
+                        e.radioValue = t
+                    },
+                    expression: "radioValue"
+                }
+            }, [t("el-radio-button", {
+                attrs: {
+                    label: "underway"
+                }
+            }, [e._v(" 整改中的项目 ")]), t("el-radio-button", {
+                attrs: {
+                    label: "finished"
+                }
+            }, [e._v(" 整改完成的项目 ")])], 1)], 1), e.formatData.length ? t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }, {
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                staticClass: "relative flex items-center overflow-hidden"
+            }, [t("div", {
+                staticClass: "w-full px-12"
+            }, [t("swiper", {
+                staticClass: "swiper",
+                attrs: {
+                    options: e.swiperOptions
+                }
+            }, e._l(e.formatData, (function(a, s) {
+                return t("swiper-slide", {
+                    key: s
+                }, [t("ProjectCard", e._b({
+                    on: {
+                        "switch-change": t=>e.onSwitchChange(t, a),
+                        click: function(t) {
+                            return e.handleInfo(a)
+                        }
+                    }
+                }, "ProjectCard", {
+                    title: a.title,
+                    money: a.money,
+                    number: a.number,
+                    awaitNumber: a.awaitNumber,
+                    processingNumber: a.processingNumber,
+                    finishedNumber: a.finishedNumber,
+                    switchValue: a.lookBackStatus,
+                    type: e.radioValue
+                }, !1))], 1)
+            }
+            )), 1), t("div", {
+                staticClass: "-ml-2 swiper-button-prev text-primary-400"
+            }), t("div", {
+                staticClass: "-mr-2 swiper-button-next text-primary-400"
+            })], 1)]) : t("el-empty", {
+                staticClass: "py-10",
+                attrs: {
+                    "image-size": 80,
+                    description: "暂无项目"
+                }
+            }), t("ProblemsDialog", e._b({
+                attrs: {
+                    visible: e.problemsDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.problemsDialogProps, "visible", t)
+                    }
+                }
+            }, "ProblemsDialog", e.problemsDialogProps, !1))], 1)
+        }
+          , J = []
+          , K = a(70551)
+          , X = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", e._g({
+                staticClass: "p-4 border border-gray-300 rounded shadow cursor-pointer"
+            }, e.$listeners), [t("div", {
+                staticClass: "flex items-center"
+            }, [t("img", {
+                staticClass: "flex-shrink-0 w-6 h-6 rounded-full",
+                attrs: {
+                    src: a(84937),
+                    alt: ""
+                }
+            }), t("div", {
+                staticClass: "flex-1 pl-2 font-bold truncate"
+            }, [e._v(" " + e._s(e.title) + " ")])]), t("div", {
+                staticClass: "flex flex-col justify-around mt-4 min-h-32"
+            }, [t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-sm text-gray-700"
+            }, [e._v("问题数:")]), t("span", {
+                staticClass: "pl-2 text-primary-400"
+            }, [e._v(e._s(e.number))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("个")])]), t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-sm text-gray-700"
+            }, [e._v("涉及金额:")]), t("span", {
+                staticClass: "pl-2 text-primary-400"
+            }, [e._v(e._s(e._f("formatMoney")(e.money)) + "万元")])]), "underway" === e.type ? [t("div", {
+                staticClass: "flex items-center"
+            }, [t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-sm text-gray-700"
+            }, [e._v("待整改:")]), t("span", {
+                staticClass: "pl-2 text-primary-400"
+            }, [e._v(" " + e._s(e.awaitNumber))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("个")])]), t("div", {
+                staticClass: "w-px h-4 mx-4 bg-gray-400"
+            }), t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-primary-400"
+            }, [e._v(" " + e._s(e._f("formatPercent")(e.awaitNumber / e.number * 100)))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("%")])])]), t("div", {
+                staticClass: "flex items-center"
+            }, [t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-sm text-gray-700"
+            }, [e._v("整改中:")]), t("span", {
+                staticClass: "pl-2 text-primary-400"
+            }, [e._v(" " + e._s(e.processingNumber))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("个")])]), t("div", {
+                staticClass: "w-px h-4 mx-4 bg-gray-400"
+            }), t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-primary-400"
+            }, [e._v(" " + e._s(e._f("formatPercent")(e.processingNumber / e.number * 100)))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("%")])])]), t("div", {
+                staticClass: "flex items-center"
+            }, [t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-sm text-gray-700"
+            }, [e._v("已整改:")]), t("span", {
+                staticClass: "pl-2 text-primary-400"
+            }, [e._v(" " + e._s(e.finishedNumber))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("个")])]), t("div", {
+                staticClass: "w-px h-4 mx-4 bg-gray-400"
+            }), t("div", {
+                staticClass: "flex items-center"
+            }, [t("span", {
+                staticClass: "text-primary-400"
+            }, [e._v(" " + e._s(e._f("formatPercent")(e.finishedNumber / e.number * 100)))]), t("span", {
+                staticClass: "pl-1"
+            }, [e._v("%")])])])] : e._e(), "finished" === e.type ? [t("div", {
+                on: {
+                    click: function(e) {
+                        e.stopPropagation()
+                    }
+                }
+            }, [t("span", {
+                staticClass: "pr-2"
+            }, [e._v("是否回头看")]), t("el-switch", {
+                attrs: {
+                    value: e.switchValue,
+                    "inactive-value": "0",
+                    "active-value": "1"
+                },
+                on: {
+                    change: t=>e.$emit("switch-change", t)
+                }
+            })], 1)] : e._e()], 2)])
+        }
+          , ee = []
+          , te = {
+            props: {
+                type: {
+                    type: String,
+                    default: "underway"
+                },
+                title: {
+                    type: String,
+                    default: ""
+                },
+                money: {
+                    type: [String, Number],
+                    default: "0"
+                },
+                number: {
+                    type: [String, Number],
+                    default: "0"
+                },
+                awaitNumber: {
+                    type: [String, Number],
+                    default: "0"
+                },
+                processingNumber: {
+                    type: [String, Number],
+                    default: "0"
+                },
+                finishedNumber: {
+                    type: [String, Number],
+                    default: "0"
+                },
+                switchValue: {
+                    type: String,
+                    default: "0"
+                }
+            }
+        }
+          , ae = te
+          , se = (0,
+        b.Z)(ae, X, ee, !1, null, null, null)
+          , ie = se.exports
+          , re = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", e._g(e._b({
+                attrs: {
+                    width: "80%",
+                    "destroy-on-close": "",
+                    "append-to-body": ""
+                },
+                on: {
+                    open: e.onOpen
+                }
+            }, "el-dialog", e.$attrs, !1), e.$listeners), [t("via-list", {
+                ref: "viaListEl",
+                staticClass: "h-170",
+                attrs: {
+                    "search-data": e.searchData,
+                    "auto-load": !1
+                },
+                on: {
+                    "update:searchData": function(t) {
+                        e.searchData = t
+                    },
+                    "update:search-data": function(t) {
+                        e.searchData = t
+                    },
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [e.showCategory ? t("el-radio-group", {
+                on: {
+                    change: e.onRadioChange
+                },
+                model: {
+                    value: e.searchData.businessRectifyStatus,
+                    callback: function(t) {
+                        e.$set(e.searchData, "businessRectifyStatus", t)
+                    },
+                    expression: "searchData.businessRectifyStatus"
+                }
+            }, e._l(e.tabsModel, (function(a, s) {
+                return t("el-radio-button", {
+                    key: s,
+                    attrs: {
+                        label: a.value
+                    }
+                }, [t("span", [e._v(e._s(a.label) + ":")]), t("span", {
+                    staticClass: "pl-2"
+                }, [e._v(e._s(a.number))])])
+            }
+            )), 1) : e._e(), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "mt-4"
+            }, [t("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                ref: "tableEl",
+                staticClass: "w-full h-full",
+                attrs: {
+                    data: e.tableData,
+                    size: "mini",
+                    height: "100%",
+                    border: ""
+                },
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, [t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "120"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "120"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "status",
+                    label: "问题状态",
+                    width: "100",
+                    align: "center"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [a.status ? [t("el-tag", {
+                            attrs: {
+                                size: "mini"
+                            }
+                        }, [e._v(" " + e._s(e.$showDictLabel("problemStatusDict", a.status)) + " ")])] : e._e()]
+                    }
+                }])
+            })], 1)], 1)], 1), t("div", {
+                staticClass: "absolute right-4 bottom-4"
+            }, [t("el-button", {
+                attrs: {
+                    loading: e.loading
+                },
+                on: {
+                    click: e.handleClose
+                }
+            }, [e._v(" 关 闭 ")])], 1)], 1)
+        }
+          , le = []
+          , ne = a(73547)
+          , oe = {
+            name: "ProblemsDialog",
+            components: {
+                RiskLevelDot: ne.Z
+            },
+            props: {
+                params: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                data: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                showCategory: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    searchData: {
+                        businessRectifyStatus: ""
+                    },
+                    tableData: []
+                }
+            },
+            computed: {
+                tabsModel() {
+                    return [{
+                        label: "全部",
+                        number: this.data.number,
+                        value: ""
+                    }, {
+                        label: "待整改",
+                        number: this.data.awaitNumber,
+                        value: "0"
+                    }, {
+                        label: "整改中",
+                        number: this.data.processingNumber,
+                        value: "1"
+                    }, {
+                        label: "已整改",
+                        number: this.data.finishedNumber,
+                        value: "2"
+                    }]
+                }
+            },
+            methods: {
+                async onOpen() {
+                    this.searchData.businessRectifyStatus = "",
+                    await this.$nextTick(),
+                    this.$refs.viaListEl.query()
+                },
+                onRadioChange() {
+                    this.tableData = [],
+                    this.$refs.viaListEl.query()
+                },
+                packData(e) {
+                    const t = e || {};
+                    return {
+                        ...t
+                    }
+                },
+                async getTableData(e) {
+                    const {pagination: t, search: a, handler: s} = e
+                      , i = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.params,
+                            ...this.packData(a)
+                        }
+                    };
+                    this.loading = !0;
+                    const r = await this.$req.pbAnalysisProgressProjectAnalysisDetail({
+                        ...i
+                    });
+                    if (this.loading = !1,
+                    "0000" === r.code) {
+                        const {content: e, totalElements: t} = r.data;
+                        this.tableData = e.map((e=>({
+                            ...e
+                        }))),
+                        s.setPaginationTotal(t)
+                    }
+                },
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    }),
+                    this.handleClose()
+                },
+                handleClose() {
+                    this.$emit("update:visible", !1)
+                }
+            }
+        }
+          , ce = oe
+          , be = (0,
+        b.Z)(ce, re, le, !1, null, "084e0892", null)
+          , de = be.exports
+          , ue = a(40012)
+          , fe = {
+            name: "CardProject",
+            components: {
+                ProjectCard: ie,
+                Swiper: K.Swiper,
+                SwiperSlide: K.SwiperSlide,
+                ProblemsDialog: de
+            },
+            props: {
+                grid: {
+                    type: Object,
+                    default: ()=>({})
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    radioValue: "underway",
+                    formatData: [],
+                    problemsDialogProps: {
+                        visible: !1
+                    }
+                }
+            },
+            computed: {
+                swiperOptions() {
+                    const e = this.grid.w || 0
+                      , t = 5 / 12 * e;
+                    return {
+                        autoplay: !1,
+                        slidesPerView: Math.round(t),
+                        spaceBetween: 20,
+                        slidesPerGroup: 1,
+                        loop: !1,
+                        loopFillGroupWithBlank: !0,
+                        navigation: {
+                            nextEl: ".swiper-button-next",
+                            prevEl: ".swiper-button-prev"
+                        }
+                    }
+                },
+                typeHelper() {
+                    let e = {};
+                    switch (this.radioValue) {
+                    case "underway":
+                        e = {
+                            getProjectData: ()=>(0,
+                            ue.pbAnalysisProgressProjectAnalysis)(),
+                            formatData: e=>e.map((e=>({
+                                ...e,
+                                title: e.projectName,
+                                money: e.money,
+                                number: e.problemNum,
+                                awaitNumber: e.pendingNum,
+                                processingNumber: e.underwayNum,
+                                finishedNumber: e.finishedNum
+                            })))
+                        };
+                        break;
+                    case "finished":
+                        e = {
+                            getProjectData: ()=>(0,
+                            ue.pbAnalysisFinishedProjectAnalysis)(),
+                            formatData: e=>e.map((e=>({
+                                ...e,
+                                title: e.projectName,
+                                money: e.money,
+                                number: e.problemNum,
+                                awaitNumber: e.pendingNum,
+                                processingNumber: e.underwayNum,
+                                finishedNumber: e.finishedNum
+                            })))
+                        };
+                        break
+                    }
+                    return e
+                }
+            },
+            created() {
+                this.getProjectData()
+            },
+            methods: {
+                onChange() {
+                    this.formatData = [],
+                    this.getProjectData()
+                },
+                async onSwitchChange(e, t) {
+                    this.loading = !0;
+                    const a = await (0,
+                    ue.projectLookBackUpdateStatus)({
+                        projectName: t.projectName,
+                        status: e
+                    });
+                    "0000" === a.code && (t.lookBackStatus = e),
+                    this.loading = !1
+                },
+                handleInfo(e) {
+                    const {title: t, number: a, awaitNumber: s, processingNumber: i, finishedNumber: r} = e;
+                    this.problemsDialogProps = {
+                        visible: !0,
+                        showCategory: "underway" === this.radioValue,
+                        title: `${t}详情`,
+                        params: {
+                            projectName: t
+                        },
+                        data: {
+                            number: a,
+                            awaitNumber: s,
+                            processingNumber: i,
+                            finishedNumber: r
+                        }
+                    }
+                },
+                async getProjectData() {
+                    this.loading = !0;
+                    const e = await this.typeHelper.getProjectData();
+                    "0000" === e.code && (this.formatData = this.typeHelper.formatData(e.data)),
+                    this.loading = !1
+                }
+            }
+        }
+          , pe = fe
+          , he = (0,
+        b.Z)(pe, H, J, !1, null, null, null)
+          , me = he.exports
+          , ve = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "shadow-el"
+            }, [t("div", {
+                staticClass: "flex items-center justify-between card-header"
+            }, [t("div", {
+                staticClass: "title-marker"
+            }, [e._v(" 消息中心 ")]), t("el-radio-group", {
+                model: {
+                    value: e.radioValue,
+                    callback: function(t) {
+                        e.radioValue = t
+                    },
+                    expression: "radioValue"
+                }
+            }, e._l(e.radioModel, (function(a, s) {
+                return t("el-radio-button", {
+                    key: s,
+                    attrs: {
+                        label: a.value
+                    }
+                }, [e._v(" " + e._s(a.label) + "(" + e._s(a.count) + ") ")])
+            }
+            )), 1)], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "px-3 py-3"
+            }, [t("MessageList", {
+                ref: "messageList",
+                attrs: {
+                    params: {
+                        messageType: e.radioValue
+                    }
+                },
+                on: {
+                    provide: t=>e.radioModel = t
+                }
+            })], 1)])
+        }
+          , ye = []
+          , ge = a(76614)
+          , Ce = {
+            components: {
+                MessageList: ge.Z
+            },
+            data() {
+                return {
+                    radioValue: "0",
+                    radioModel: []
+                }
+            },
+            created() {},
+            methods: {}
+        }
+          , xe = Ce
+          , we = (0,
+        b.Z)(xe, ve, ye, !1, null, null, null)
+          , _e = we.exports
+          , De = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "shadow-el"
+            }, [t("div", {
+                staticClass: "flex items-center justify-between card-header"
+            }, [t("div", {
+                staticClass: "title-marker"
+            }, [e._v(" 问题整改待办 ")]), t("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary"
+                },
+                on: {
+                    click: function(t) {
+                        return e.$router.push({
+                            path: "/problem/dashboard"
+                        })
+                    }
+                }
+            }, [e._v(" 进入工作台 ")])], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "flex p-3 space-x-4"
+            }, [t("Todo", {
+                staticClass: "w-104 h-96"
+            }), t("Stats", {
+                staticClass: "w-0 flex-1 h-96"
+            })], 1)])
+        }
+          , ke = []
+          , Ne = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "h-full p-4 bg-no-repeat bg-cover rounded-md shadow flex",
+                style: {
+                    background: `url(${a(11404)})`
+                }
+            }, [t("div", {
+                staticClass: "flex flex-col flex-none justify-between h-full py-8 min-w-34"
+            }, e._l(e.problemModel, (function(a, s) {
+                return t("div", {
+                    key: s
+                }, [a.children ? t("el-popover", {
+                    attrs: {
+                        placement: "right",
+                        trigger: "hover",
+                        "popper-class": "p-1"
+                    },
+                    scopedSlots: e._u([{
+                        key: "reference",
+                        fn: function() {
+                            return [t("div", {
+                                staticClass: "inline-flex items-center cursor-pointer group"
+                            }, [t("div", {
+                                staticClass: "flex-none w-2 h-2 rounded-full bg-primary-500"
+                            }), t("span", {
+                                staticClass: "ml-2"
+                            }, [e._v(e._s(a.title) + "：")]), t("span", {
+                                staticClass: "text-lg cursor-pointer group-hover:underline text-primary-500"
+                            }, [e._v(e._s(a.count()))])])]
+                        },
+                        proxy: !0
+                    }], null, !0),
+                    model: {
+                        value: a.showPopover,
+                        callback: function(t) {
+                            e.$set(a, "showPopover", t)
+                        },
+                        expression: "item.showPopover"
+                    }
+                }, e._l(a.children, (function(s, i) {
+                    return t("div", {
+                        key: i,
+                        staticClass: "flex items-center justify-between px-3 py-1 rounded cursor-pointer hover:bg-primary-100",
+                        on: {
+                            click: function(t) {
+                                a.showPopover = !1,
+                                e.handleInfo(s)
+                            }
+                        }
+                    }, [t("span", {}, [e._v(e._s(s.title))]), t("span", {
+                        staticClass: "text-lg cursor-pointer group-hover:underline text-primary-500"
+                    }, [e._v(e._s(s.count()))])])
+                }
+                )), 0) : t("div", {
+                    staticClass: "inline-flex items-center cursor-pointer group",
+                    on: {
+                        click: function(t) {
+                            return e.handleInfo(a)
+                        }
+                    }
+                }, [t("div", {
+                    staticClass: "flex-none w-2 h-2 rounded-full bg-primary-500"
+                }), t("span", {
+                    staticClass: "ml-2"
+                }, [e._v(e._s(a.title) + "：")]), t("span", {
+                    staticClass: "text-lg cursor-pointer group-hover:underline text-primary-500"
+                }, [e._v(e._s(a.count()))])])], 1)
+            }
+            )), 0), t("div", {
+                staticClass: "flex-1 pt-8"
+            }, [t("div", {
+                staticClass: "flex flex-col bg-white/40 rounded-md shadow-md"
+            }, [t("ViaPieChart", {
+                attrs: {
+                    title: "整改完成率",
+                    value: e.completeRatio
+                },
+                scopedSlots: e._u([{
+                    key: "desc",
+                    fn: function() {
+                        return [e._v(" 计算说明: 已整改销号问题在整改问题总数中的占比。 "), t("br"), e._v(" 计算公式: 整改完成率=已销号问题数/所有整改问题（包含已整改、整改中和未整改的问题）总数。 ")]
+                    },
+                    proxy: !0
+                }])
+            }), t("ViaPieChart", {
+                attrs: {
+                    title: "完成金额占比",
+                    value: e.moneyRatio
+                },
+                scopedSlots: e._u([{
+                    key: "desc",
+                    fn: function() {
+                        return [e._v(" 计算说明: 审计结果中已完成金额在计划完成金额中的占比。 "), t("br"), e._v(" 计算公式: 完成金额占比=问题涉及金额/所有问题（包含已下发已整改问题和未下发问题）的总金额。 ")]
+                    },
+                    proxy: !0
+                }])
+            })], 1)])])
+        }
+          , Se = []
+          , Pe = a(30764)
+          , $e = {
+            name: "RectifyToDo",
+            components: {
+                ViaPieChart: Pe.Z
+            },
+            data() {
+                return {
+                    businessCounts: {},
+                    approvalCounts: {},
+                    ratioData: {},
+                    completeRatio: 0,
+                    moneyRatio: 0
+                }
+            },
+            computed: {
+                problemModel() {
+                    return [{
+                        title: "待审核",
+                        count: ()=>this.formatCount(["all"], this.approvalCounts),
+                        showPopover: !1,
+                        children: [{
+                            title: "下发申请",
+                            count: ()=>this.formatCount(["issueApply"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "Issue"
+                                }
+                            })
+                        }, {
+                            title: "整改复核",
+                            count: ()=>this.formatCount(["rectifyRecord"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "Write"
+                                }
+                            })
+                        }, {
+                            title: "专业销号",
+                            count: ()=>this.formatCount(["businessCancelNum"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "FirstCancel"
+                                }
+                            })
+                        }, {
+                            title: "审计销号",
+                            count: ()=>this.formatCount(["cancelNum"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "AgainCancel"
+                                }
+                            })
+                        }, {
+                            title: "延期申请",
+                            count: ()=>this.formatCount(["rectifyDeferred"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "Delay"
+                                }
+                            })
+                        }, {
+                            title: "问题移交",
+                            count: ()=>this.formatCount(["turnOver"], this.approvalCounts),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/dashboard/todo",
+                                query: {
+                                    type: "Transfer"
+                                }
+                            })
+                        }]
+                    }, {
+                        title: "待下发",
+                        count: ()=>this.formatCount(["superIssuedNum", "thisIssuedNum"]),
+                        showPopover: !1,
+                        children: [{
+                            title: "上级下发",
+                            count: ()=>this.formatCount(["superIssuedNum"]),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/issue",
+                                query: {
+                                    type: "superior"
+                                }
+                            })
+                        }, {
+                            title: "本级发现",
+                            count: ()=>this.formatCount(["thisIssuedNum"]),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/issue",
+                                query: {
+                                    type: "current"
+                                }
+                            })
+                        }]
+                    }, {
+                        title: "待整改",
+                        count: ()=>this.formatCount(["pending_APP_REDACTED"]),
+                        handler: ()=>this.$router.push({
+                            path: "/problem/rectify"
+                        })
+                    }, {
+                        title: "待销号",
+                        count: ()=>this.formatCount(["waitCancelNum", "waitProCancelNum"]),
+                        showPopover: !1,
+                        children: [{
+                            title: "待专业销号",
+                            count: ()=>this.formatCount(["waitCancelNum"]),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/cancel-business",
+                                query: {
+                                    type: ""
+                                }
+                            })
+                        }, {
+                            title: "待审计销号",
+                            count: ()=>this.formatCount(["waitProCancelNum"]),
+                            handler: ()=>this.$router.push({
+                                path: "/problem/review",
+                                query: {
+                                    type: ""
+                                }
+                            })
+                        }]
+                    }]
+                }
+            },
+            created() {
+                this.initData()
+            },
+            methods: {
+                initData() {
+                    this.getCounts(),
+                    this.getRatioData()
+                },
+                handleInfo(e) {
+                    e.handler && e.handler()
+                },
+                formatCount(e=[], t=this.businessCounts) {
+                    return e.reduce(((e,a)=>(e += t[a] || 0,
+                    e)), 0)
+                },
+                async getCounts() {
+                    const e = await Promise.all([this.getApprovalCount(), this.getApprovalCount(["issueApply"]), this.getApprovalCount(["rectifyRecord"]), this.getApprovalCount(["businessCancelNum"]), this.getApprovalCount(["cancelNum"]), this.getApprovalCount(["rectifyDeferred"]), this.getApprovalCount(["turnOver"])]);
+                    this.approvalCounts = {
+                        all: e[0],
+                        issueApply: e[1],
+                        rectifyRecord: e[2],
+                        businessCancelNum: e[3],
+                        cancelNum: e[4],
+                        rectifyDeferred: e[5],
+                        turnOver: e[6]
+                    },
+                    this.getBusinessCounts()
+                },
+                async getApprovalCount(e=["issueApply", "rectifyRecord", "businessCancelNum", "cancelNum", "rectifyDeferred", "turnOver"]) {
+                    const {processCategoryMap: t} = await this.$store.dispatch("workFlow/getProcessCategoryData")
+                      , a = e.reduce(((e,a)=>{
+                        const s = t[a];
+                        return Array.isArray(s) ? e.push(...s) : s && e.push(s),
+                        e
+                    }
+                    ), [])
+                      , s = await this.$req.processAgendaQueryApprovalCount({
+                        categoryCodeList: a,
+                        assignee: this.$store.getters.user.loginName,
+                        approval: !1
+                    });
+                    return s.data
+                },
+                async getBusinessCounts() {
+                    const e = await (0,
+                    ue.pbAnalysisUpcomingDataAnalysis)();
+                    "0000" === e.code && (this.businessCounts = e.data)
+                },
+                async getRatioData() {
+                    const e = await (0,
+                    ue.boardRectifyProgressAnalysis)();
+                    if ("0000" === e.code) {
+                        const t = e.data;
+                        this.ratioData = t,
+                        this.completeRatio = t.finishedPbNum / t.pbNumSum * 100,
+                        this.moneyRatio = t.finishedPbMoney / (t.pendingPbMoney + t.underwayPbMoney + t.finishedPbMoney) * 100
+                    }
+                }
+            }
+        }
+          , Ie = $e
+          , Ae = (0,
+        b.Z)(Ie, Ne, Se, !1, null, null, null)
+          , Me = Ae.exports
+          , Fe = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "flex h-full"
+            }, [t("div", {
+                staticClass: "self-start flex-none p-4 my-8 bg-primary-45"
+            }, [t("div", {}, [e._v(" 问题整改: ")]), t("div", {
+                staticClass: "mt-4 ml-2"
+            }, [e._v(" 问题数量 "), t("span", {
+                staticClass: "text-lg font-bold text-primary-500"
+            }, [e._v(e._s(e.formatData.pbNumSum))]), e._v(" 个 ")]), t("div", {
+                staticClass: "mt-2 ml-2"
+            }, [e._v(" 问题整改率 "), t("el-popover", {
+                attrs: {
+                    placement: "top-start",
+                    width: "200",
+                    trigger: "hover"
+                },
+                scopedSlots: e._u([{
+                    key: "reference",
+                    fn: function() {
+                        return [t("i", {
+                            staticClass: "relative text-xs el-icon-question text-primary-500 -top-2"
+                        })]
+                    },
+                    proxy: !0
+                }])
+            }, [e._v(" 计算说明: 已整改问题在所有整改问题中的占比。 "), t("br"), e._v(" 计算公式: 问题整改率=已整改问题数量/整改问题总数（包含待整改问题、整改中问题和已整改问题）。 ")]), t("span", {
+                staticClass: "pl-1 text-lg font-bold text-primary-500"
+            }, [e._v(e._s(e._f("formatPercent")(e.completeRatio)) + "%")])], 1)]), t("div", {
+                staticClass: "flex-grow"
+            }, [t("e-charts", {
+                ref: "chartEl",
+                staticClass: "h-full",
+                attrs: {
+                    option: e.options
+                }
+            })], 1)])
+        }
+          , Ve = []
+          , Te = {
+            data() {
+                return {
+                    formatData: {}
+                }
+            },
+            computed: {
+                options() {
+                    const e = ["#068C57", "#69BC78", "#94CDA9"];
+                    return {
+                        color: e,
+                        grid: {
+                            left: "6%",
+                            top: "12%",
+                            bottom: "6%",
+                            containLabel: !0
+                        },
+                        tooltip: {
+                            trigger: "axis",
+                            axisPointer: {
+                                type: "cross",
+                                crossStyle: {
+                                    color: "#999"
+                                }
+                            }
+                        },
+                        xAxis: {
+                            type: "category",
+                            data: ["待整改", "整改中", "已整改"]
+                        },
+                        yAxis: {
+                            type: "value"
+                        },
+                        series: [{
+                            type: "bar",
+                            barMaxWidth: 48,
+                            data: ["pendingPbNum", "underwayPbNum", "finishedPbNum"].map(((t,a)=>({
+                                value: this.formatData[t] || 0,
+                                itemStyle: {
+                                    color: e[a]
+                                }
+                            })))
+                        }]
+                    }
+                },
+                completeRatio() {
+                    return this.formatData.finishedPbNum / this.formatData.pbNumSum * 100
+                }
+            },
+            created() {
+                this.getFormatData()
+            },
+            methods: {
+                async getFormatData() {
+                    const {data: e, code: t} = await (0,
+                    ue.boardRectifyProgressAnalysis)({
+                        ...this.mapDates
+                    });
+                    "0000" === t && (this.formatData = e)
+                }
+            }
+        }
+          , je = Te
+          , Le = (0,
+        b.Z)(je, Fe, Ve, !1, null, null, null)
+          , Ze = Le.exports
+          , Re = {
+            components: {
+                Todo: Me,
+                Stats: Ze
+            }
+        }
+          , qe = Re
+          , ze = (0,
+        b.Z)(qe, De, ke, !1, null, null, null)
+          , Oe = ze.exports;
+        const Ee = e=>T.Z.post("/sys/board/select", e)
+          , Be = e=>T.Z.post("/sys/board/save", e)
+          , Ue = e=>T.Z.post("/sys/board/update", e)
+          , Ye = e=>T.Z.post("/sys/board/batchUpdate", e);
+        var Ge = {
+            components: {
+                AddDialog: u,
+                CardCalendar: A,
+                CardQuick: W,
+                CardProject: me,
+                CardMessage: _e,
+                CardProblem: Oe
+            },
+            data() {
+                return {
+                    lock: !0,
+                    editing: !1,
+                    addVisible: !1,
+                    layout: [],
+                    currentIndex: null,
+                    isRender: !0,
+                    resizeKeys: ["CardProject", "CardProblem"]
+                }
+            },
+            computed: {
+                defaultLayout() {
+                    return [{
+                        h: 4,
+                        i: "402880d88b08c015018b00000000d5",
+                        opt: "{}",
+                        type: "CardProject",
+                        typeCode: "home",
+                        w: 12,
+                        x: 0,
+                        y: 12
+                    }, {
+                        h: 6,
+                        i: "402880d88b08c015018b00000000d6",
+                        opt: "{}",
+                        type: "CardCalendar",
+                        typeCode: "home",
+                        w: 3,
+                        x: 0,
+                        y: 0
+                    }, {
+                        h: 6,
+                        i: "402880d88b08c015018b00000000d7",
+                        opt: "{}",
+                        type: "CardMessage",
+                        typeCode: "home",
+                        w: 9,
+                        x: 3,
+                        y: 0
+                    }, {
+                        h: 6,
+                        i: "402880d88b08c015018b00000000d8",
+                        opt: "{}",
+                        type: "CardProblem",
+                        typeCode: "home",
+                        w: 9,
+                        x: 3,
+                        y: 6
+                    }, {
+                        h: 6,
+                        i: "402880d88b08c015018b00000000d9",
+                        opt: "{}",
+                        type: "CardQuick",
+                        typeCode: "home",
+                        w: 3,
+                        x: 0,
+                        y: 6
+                    }]
+                },
+                typeCode() {
+                    const {type: e} = this.$route.query;
+                    return e || "home"
+                }
+            },
+            created() {
+                this.getData()
+            },
+            methods: {
+                async getData() {
+                    const e = await Ee({
+                        typeCode: this.typeCode
+                    });
+                    "0000" === e.code && (e.data.forEach((e=>{
+                        e.i = e.id
+                    }
+                    )),
+                    e.data.length ? (this.lock = !0,
+                    this.layout = e.data) : this.layout = this.defaultLayout)
+                },
+                onContextmenu(e) {
+                    this.$contextmenu({
+                        event: e,
+                        zIndex: 9999,
+                        items: [{
+                            label: "添加卡片",
+                            onClick: ()=>{
+                                this.handleAdd()
+                            }
+                        }, {
+                            label: this.editing ? "关闭拖动" : "开启拖动",
+                            onClick: ()=>{
+                                this.editing = !this.editing
+                            }
+                        }]
+                    })
+                },
+                onItemContextmenu(e, t, a) {
+                    const s = [".card-header", ".el-calendar__header"];
+                    let i;
+                    for (let r = 0; r < s.length; r++)
+                        if (i = this.$refs.gridItem[a].$el.querySelector(s[r]),
+                        i)
+                            break;
+                    i && i.contains(e.target) && (this.$contextmenu({
+                        event: e,
+                        zIndex: 9999,
+                        items: [{
+                            label: "添加卡片",
+                            onClick: ()=>{
+                                this.handleAdd()
+                            }
+                        }, {
+                            label: this.editing ? "关闭拖动" : "开启拖动",
+                            onClick: ()=>{
+                                this.editing = !this.editing
+                            }
+                        }, {
+                            label: "编辑",
+                            onClick: ()=>{
+                                this.handleEdit(a)
+                            }
+                        }, {
+                            label: "删除",
+                            onClick: ()=>{
+                                this.handleRemove(a, t.id)
+                            }
+                        }]
+                    }),
+                    e.stopImmediatePropagation())
+                },
+                handleAdd() {
+                    this.currentIndex = null,
+                    this.addVisible = !0
+                },
+                handleEdit(e) {
+                    this.currentIndex = e,
+                    this.addVisible = !0
+                },
+                async handleRemove(e, t) {
+                    this.layout.splice(e, 1)
+                },
+                onAddChange(e) {
+                    null !== this.currentIndex ? this.updateCard(e) : this.addCard(e)
+                },
+                async updateCard(e) {
+                    const t = await Ue({
+                        ...this.layout[this.currentIndex],
+                        ...e,
+                        typeCode: this.typeCode
+                    });
+                    "0000" === t.code && (this.lock = !0,
+                    this.layout.splice(this.currentIndex, 1, {
+                        ...t.data,
+                        i: t.data.id
+                    }))
+                },
+                async addCard(e) {
+                    const t = await Be({
+                        x: 2 * this.layout.length % 12,
+                        y: this.layout.length + 12,
+                        w: 3,
+                        h: 4,
+                        minW: 2,
+                        minH: 2,
+                        ...e,
+                        typeCode: this.typeCode
+                    });
+                    "0000" === t.code && (this.lock = !0,
+                    this.layout.push({
+                        ...t.data,
+                        i: t.data.id
+                    })),
+                    this.editing = !0
+                },
+                async layoutUpdatedEvent(e) {
+                    if (this.resizeChange(),
+                    this.lock)
+                        this.lock = !1;
+                    else {
+                        const t = await Ye({
+                            auditBoardList: e,
+                            typeCode: this.typeCode
+                        });
+                        t.code
+                    }
+                },
+                resizeControl(e) {
+                    return !this.resizeKeys.includes(e.type) || this.isRender
+                },
+                async resizeChange() {
+                    this.isRender = !1,
+                    await this.$nextTick(),
+                    this.isRender = !0
+                }
+            }
+        }
+          , Qe = Ge
+          , We = (0,
+        b.Z)(Qe, s, i, !1, null, null, null)
+          , He = We.exports
+    },
+    11404: function(e, t, a) {
+        e.exports = a.p + "static/img/home2.2e149549.png"
+    }
+}]);

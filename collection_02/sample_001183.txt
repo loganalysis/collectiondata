@@ -1,0 +1,1274 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[4923], {
+    95703: function(e, t, a) {
+        a.d(t, {
+            Z: function() {
+                return p
+            }
+        });
+        var l = function() {
+            var e = this
+              , t = e._self._c;
+            return t("v-el-form", e._g(e._b({
+                ref: "vElFormEl",
+                attrs: {
+                    inline: "",
+                    size: "mini",
+                    model: e.data
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({checkDisabled: a, checkHidden: l}) {
+                        return [l("auditYear") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "审计年度"
+                            }
+                        }, [t("el-date-picker", {
+                            attrs: {
+                                type: "year",
+                                placeholder: "点击选择",
+                                "value-format": "yyyy",
+                                clearable: "",
+                                disabled: a("auditYear")
+                            },
+                            model: {
+                                value: e.data.auditYear,
+                                callback: function(t) {
+                                    e.$set(e.data, "auditYear", t)
+                                },
+                                expression: "data.auditYear"
+                            }
+                        })], 1), l("code") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "问题编号"
+                            }
+                        }, [t("el-input", {
+                            attrs: {
+                                disabled: a("code"),
+                                clearable: "",
+                                placeholder: "请输入"
+                            },
+                            model: {
+                                value: e.data.code,
+                                callback: function(t) {
+                                    e.$set(e.data, "code", t)
+                                },
+                                expression: "data.code"
+                            }
+                        })], 1), l("riskLevel") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "风险等级"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("riskLevel")
+                            },
+                            model: {
+                                value: e.data.riskLevel,
+                                callback: function(t) {
+                                    e.$set(e.data, "riskLevel", t)
+                                },
+                                expression: "data.riskLevel"
+                            }
+                        }, e._l(e.riskLevelDicts, (function(e, a) {
+                            return t("el-option", {
+                                key: a,
+                                attrs: {
+                                    label: e.dictLabel,
+                                    value: e.dictValue
+                                }
+                            })
+                        }
+                        )), 1)], 1), l("projectName") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "项目名称"
+                            }
+                        }, [t("el-input", {
+                            attrs: {
+                                disabled: a("projectName"),
+                                clearable: "",
+                                placeholder: "请输入"
+                            },
+                            model: {
+                                value: e.data.projectName,
+                                callback: function(t) {
+                                    e.$set(e.data, "projectName", t)
+                                },
+                                expression: "data.projectName"
+                            }
+                        })], 1), l("projectType") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "项目类型"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("projectType")
+                            },
+                            model: {
+                                value: e.data.projectType,
+                                callback: function(t) {
+                                    e.$set(e.data, "projectType", t)
+                                },
+                                expression: "data.projectType"
+                            }
+                        }, e._l(e.projectTypeDicts, (function(e, a) {
+                            return t("el-option", {
+                                key: a,
+                                attrs: {
+                                    label: e.dictLabel,
+                                    value: e.dictValue
+                                }
+                            })
+                        }
+                        )), 1)], 1), e.collapsed ? e._e() : [l("isSupervise") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "是否督办"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("isSupervise")
+                            },
+                            model: {
+                                value: e.data.isSupervise,
+                                callback: function(t) {
+                                    e.$set(e.data, "isSupervise", t)
+                                },
+                                expression: "data.isSupervise"
+                            }
+                        }, [t("el-option", {
+                            attrs: {
+                                label: "是",
+                                value: "0"
+                            }
+                        }), t("el-option", {
+                            attrs: {
+                                label: "否",
+                                value: "1"
+                            }
+                        })], 1)], 1), l("isHistory") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "是否遗留问题"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("isHistory")
+                            },
+                            model: {
+                                value: e.data.isHistory,
+                                callback: function(t) {
+                                    e.$set(e.data, "isHistory", t)
+                                },
+                                expression: "data.isHistory"
+                            }
+                        }, [t("el-option", {
+                            attrs: {
+                                label: "是",
+                                value: "0"
+                            }
+                        }), t("el-option", {
+                            attrs: {
+                                label: "否",
+                                value: "1"
+                            }
+                        })], 1)], 1), l("belongUnit") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "问题所属单位"
+                            }
+                        }, [t("el-input", {
+                            attrs: {
+                                disabled: a("belongUnit"),
+                                clearable: "",
+                                placeholder: "请输入"
+                            },
+                            model: {
+                                value: e.data.belongUnit,
+                                callback: function(t) {
+                                    e.$set(e.data, "belongUnit", t)
+                                },
+                                expression: "data.belongUnit"
+                            }
+                        })], 1), l("parentAuditItemId") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "审计事项"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("parentAuditItemId")
+                            },
+                            model: {
+                                value: e.data.parentAuditItemId,
+                                callback: function(t) {
+                                    e.$set(e.data, "parentAuditItemId", t)
+                                },
+                                expression: "data.parentAuditItemId"
+                            }
+                        }, e._l(e.parentAuditItemDicts, (function(e, a) {
+                            return t("el-option", {
+                                key: a,
+                                attrs: {
+                                    label: e.dictLabel,
+                                    value: e.dictValue
+                                }
+                            })
+                        }
+                        )), 1)], 1), l("auditItemId") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "审计分项"
+                            }
+                        }, [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: "",
+                                disabled: a("auditItemId")
+                            },
+                            model: {
+                                value: e.data.auditItemId,
+                                callback: function(t) {
+                                    e.$set(e.data, "auditItemId", t)
+                                },
+                                expression: "data.auditItemId"
+                            }
+                        }, e._l(e.auditItemDicts, (function(e, a) {
+                            return t("el-option", {
+                                key: a,
+                                attrs: {
+                                    label: e.dictLabel,
+                                    value: e.dictValue
+                                }
+                            })
+                        }
+                        )), 1)], 1), l("manuscriptCode") ? e._e() : t("el-form-item", {
+                            attrs: {
+                                label: "底稿编号"
+                            }
+                        }, [t("el-input", {
+                            attrs: {
+                                disabled: a("manuscriptCode"),
+                                clearable: "",
+                                placeholder: "请输入"
+                            },
+                            model: {
+                                value: e.data.manuscriptCode,
+                                callback: function(t) {
+                                    e.$set(e.data, "manuscriptCode", t)
+                                },
+                                expression: "data.manuscriptCode"
+                            }
+                        })], 1)], t("el-form-item", [t("el-button", {
+                            attrs: {
+                                type: "primary"
+                            },
+                            on: {
+                                click: e.query
+                            }
+                        }, [e._v(" 查询 ")]), t("el-button", {
+                            on: {
+                                click: e.reset
+                            }
+                        }, [e._v(" 重置 ")]), t("el-button", {
+                            attrs: {
+                                type: "text"
+                            },
+                            on: {
+                                click: e.handleToggle
+                            }
+                        }, [e.collapsed ? t("i", {
+                            staticClass: "el-icon el-icon-arrow-down flex items-center"
+                        }, [t("span", {
+                            staticClass: "pl-1"
+                        }, [e._v("展开")])]) : t("i", {
+                            staticClass: "el-icon el-icon-arrow-up flex items-center"
+                        }, [t("span", {
+                            staticClass: "pl-1"
+                        }, [e._v("收起")])])])], 1)]
+                    }
+                }])
+            }, "v-el-form", e.$attrs, !1), e.$listeners))
+        }
+          , i = []
+          , s = a(91678)
+          , o = a(74850)
+          , n = a(4290)
+          , r = {
+            model: {
+                prop: "data",
+                event: "change"
+            },
+            props: {
+                data: {
+                    type: Object,
+                    default: ()=>({})
+                }
+            },
+            data() {
+                return {
+                    riskLevelDicts: [],
+                    projectTypeDicts: [],
+                    responsibleOrgParentDicts: [],
+                    responsibleOrgDicts: [],
+                    belongDepartmentDicts: [],
+                    parentAuditItemDicts: [],
+                    auditItemDicts: [],
+                    collapsed: !0,
+                    problemStatusDict: n.problemStatusDict
+                }
+            },
+            created() {
+                this.getDicts()
+            },
+            methods: {
+                watchCount: s.pO,
+                getDicts() {
+                    this.$store.dispatch("getDictData", "riskLevel").then((e=>this.riskLevelDicts = e)),
+                    this.$store.dispatch("getDictData", "projectType").then((e=>this.projectTypeDicts = e)),
+                    this.getParentAuditItemDicts(),
+                    this.watchCount("data.parentAuditItemId", (async(e,{count: t})=>{
+                        t > 1 && (this.data.auditItemId = ""),
+                        this.getAuditItemDicts(e)
+                    }
+                    ), {
+                        trueValue: !0
+                    })
+                },
+                async getParentAuditItemDicts() {
+                    const e = await this.$req.findAuditItemAll();
+                    if ("0000" === e.code) {
+                        const t = (0,
+                        o.wT)(e.data.map((e=>({
+                            ...e,
+                            dictLabel: e.name,
+                            dictValue: e.id
+                        }))));
+                        this.parentAuditItemDicts = t
+                    }
+                },
+                getAuditItemDicts(e) {
+                    const t = this.parentAuditItemDicts.reduce(((t,a)=>(a.dictValue === e && (t = a.children),
+                    t)), []);
+                    this.auditItemDicts = t
+                },
+                handleToggle() {
+                    this.collapsed = !this.collapsed
+                },
+                query() {
+                    this.$emit("query")
+                },
+                reset() {
+                    this.$emit("reset")
+                }
+            }
+        }
+          , c = r
+          , d = a(1001)
+          , u = (0,
+        d.Z)(c, l, i, !1, null, null, null)
+          , p = u.exports
+    },
+    22609: function(e, t, a) {
+        a.d(t, {
+            Z: function() {
+                return L
+            }
+        });
+        var l = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "flex items-center space-x-2"
+            }, [t("div", {
+                staticClass: "w-px mx-4 bg-gray-300 h-7"
+            }), t("el-dropdown", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    command: e.handleDownload
+                }
+            }, [t("el-button", {
+                attrs: {
+                    type: "default",
+                    plain: !1,
+                    size: "mini"
+                }
+            }, [e._v(" 新增问题"), t("i", {
+                staticClass: "el-icon-arrow-down el-icon--right"
+            })]), t("el-dropdown-menu", {
+                attrs: {
+                    slot: "dropdown"
+                },
+                slot: "dropdown"
+            }, [t("el-dropdown-item", {
+                nativeOn: {
+                    click: function(t) {
+                        return (()=>e.$refs.importPb.handleUpload()).apply(null, arguments)
+                    }
+                }
+            }, [e._v(" 批量导入 ")]), t("el-dropdown-item", {
+                nativeOn: {
+                    click: function(t) {
+                        return e.handleAdd.apply(null, arguments)
+                    }
+                }
+            }, [e._v(" 人工录入 ")])], 1)], 1), t("el-dropdown", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    command: e.handleDownload
+                }
+            }, [t("el-button", {
+                attrs: {
+                    type: "default",
+                    plain: !1,
+                    size: "mini"
+                }
+            }, [e._v(" 下载模板"), t("i", {
+                staticClass: "el-icon-arrow-down el-icon--right"
+            })]), t("el-dropdown-menu", {
+                attrs: {
+                    slot: "dropdown"
+                },
+                slot: "dropdown"
+            }, [t("el-dropdown-item", {
+                attrs: {
+                    command: "1"
+                }
+            }, [e._v(" 业务处室 ")]), t("el-dropdown-item", {
+                attrs: {
+                    command: "2"
+                }
+            }, [e._v(" 综合处 ")])], 1)], 1), t("import-pb", {
+                ref: "importPb",
+                on: {
+                    success: e.onImportSuccess
+                }
+            }, [t("el-button", {
+                directives: [{
+                    name: "show",
+                    rawName: "v-show",
+                    value: !1,
+                    expression: "false"
+                }],
+                attrs: {
+                    type: "default",
+                    size: "mini"
+                }
+            }, [e._v(" 批量导入 "), t("i", {
+                staticClass: "el-icon-upload"
+            })])], 1)], 1)
+        }
+          , i = []
+          , s = (a(57658),
+        function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {
+                staticClass: "v-upload-excel"
+            }, [t("div", {
+                on: {
+                    click: e.handleUpload
+                }
+            }, [t("input", {
+                ref: "excel-upload-input",
+                staticClass: "excel-upload-input",
+                attrs: {
+                    type: "file",
+                    accept: ".xlsx, .xls"
+                },
+                on: {
+                    change: e.fileChange
+                }
+            }), e._t("default", (function() {
+                return [t("el-button", e._b({
+                    attrs: {
+                        loading: e.loading,
+                        size: "mini",
+                        type: "primary"
+                    },
+                    on: {
+                        click: e.handleUpload
+                    }
+                }, "el-button", e.$attrs, !1), [e._v(" 选择文件 ")])]
+            }
+            ))], 2), t("map-dialog", {
+                attrs: {
+                    visible: e.mapVisible,
+                    "sheet-list": e.sheetList
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.mapVisible = t
+                    },
+                    submit: e.submit
+                }
+            })], 1)
+        }
+        )
+          , o = []
+          , n = a(79325)
+          , r = a.n(n)
+          , c = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", {
+                attrs: {
+                    visible: e.dialogVisible,
+                    "show-close": !1,
+                    "close-on-click-modal": !1,
+                    title: "问题导入",
+                    width: "80%"
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.dialogVisible = t
+                    },
+                    open: e.open
+                }
+            }, [t("div", [t("el-form", {
+                ref: "form",
+                attrs: {
+                    inline: ""
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    label: "模板类型："
+                }
+            }, [t("el-select", {
+                on: {
+                    change: e.changeTemplateType
+                },
+                model: {
+                    value: e.templateType,
+                    callback: function(t) {
+                        e.templateType = t
+                    },
+                    expression: "templateType"
+                }
+            }, [t("el-option", {
+                attrs: {
+                    label: "业务处室",
+                    value: "jyc"
+                }
+            }), t("el-option", {
+                attrs: {
+                    label: "综合处",
+                    value: "zhc"
+                }
+            }), t("el-option", {
+                attrs: {
+                    label: "其他",
+                    value: "qt"
+                }
+            })], 1)], 1), "qt" === e.templateType ? [t("el-form-item", {
+                attrs: {
+                    label: "Excel工作表："
+                }
+            }, [t("el-select", {
+                on: {
+                    change: e.changeSheet
+                },
+                model: {
+                    value: e.sheetNo,
+                    callback: function(t) {
+                        e.sheetNo = t
+                    },
+                    expression: "sheetNo"
+                }
+            }, e._l(e.sheetList, (function(e, a) {
+                return t("el-option", {
+                    key: a,
+                    attrs: {
+                        label: e.sheetName,
+                        value: a
+                    }
+                })
+            }
+            )), 1)], 1), t("el-form-item", {
+                attrs: {
+                    label: "表头结束行："
+                }
+            }, [t("el-input-number", {
+                attrs: {
+                    min: 1
+                },
+                on: {
+                    change: e.changeHeader
+                },
+                model: {
+                    value: e.initHeader,
+                    callback: function(t) {
+                        e.initHeader = t
+                    },
+                    expression: "initHeader"
+                }
+            })], 1), t("el-form-item", {
+                attrs: {
+                    label: "数据起始行："
+                }
+            }, [t("el-input-number", {
+                attrs: {
+                    min: 1
+                },
+                on: {
+                    change: e.changeHeader
+                },
+                model: {
+                    value: e.initRow,
+                    callback: function(t) {
+                        e.initRow = t
+                    },
+                    expression: "initRow"
+                }
+            })], 1)] : e._e()], 2), t("div", {
+                staticClass: "dialog-table-box"
+            }, [t("el-table", {
+                ref: "tableEl",
+                staticStyle: {
+                    width: "100%"
+                },
+                attrs: {
+                    data: e.tableData,
+                    height: "100%",
+                    border: ""
+                }
+            }, e._l(e.columnList, (function(a, l) {
+                return t("el-table-column", {
+                    key: a.sourceName + l,
+                    attrs: {
+                        prop: a.sourceName,
+                        label: a.sourceName,
+                        width: e.getTextDisplayWidth(a.sourceName, 15, 20),
+                        "show-tooltip-when-overflow": ""
+                    },
+                    scopedSlots: e._u([{
+                        key: "default",
+                        fn: function({row: a, $index: i}) {
+                            return [0 === i ? [a[l] ? t("el-select", {
+                                class: {
+                                    "empty-column": !a[l].columnName
+                                },
+                                attrs: {
+                                    placeholder: "请选择",
+                                    filterable: "",
+                                    clearable: ""
+                                },
+                                model: {
+                                    value: a[l].columnName,
+                                    callback: function(t) {
+                                        e.$set(a[l], "columnName", t)
+                                    },
+                                    expression: "row[index].columnName"
+                                }
+                            }, e._l(e.pbColumnList(a[l].columnName), (function(e) {
+                                return t("el-option", {
+                                    key: e.dictValue,
+                                    attrs: {
+                                        label: e.dictLabel,
+                                        value: e.dictValue
+                                    }
+                                })
+                            }
+                            )), 1) : e._e()] : [e._v(" " + e._s(a[l]) + " ")]]
+                        }
+                    }], null, !0)
+                })
+            }
+            )), 1)], 1)], 1), t("span", {
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [t("el-button", {
+                attrs: {
+                    icon: "el-icon-check",
+                    size: "small",
+                    type: "primary"
+                },
+                on: {
+                    click: e.save
+                }
+            }, [e._v("确定")]), t("el-button", {
+                attrs: {
+                    icon: "el-icon-close",
+                    size: "small"
+                },
+                on: {
+                    click: function(t) {
+                        e.dialogVisible = !1
+                    }
+                }
+            }, [e._v("取消")])], 1)])
+        }
+          , d = []
+          , u = a(46784)
+          , p = a(32916)
+          , m = {
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                sheetList: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    dialogVisible: !1,
+                    templateType: "",
+                    sheetNo: 0,
+                    initHeader: 1,
+                    initRow: 1,
+                    columnList: [],
+                    pbColumnDict: [],
+                    tableData: [],
+                    getTextDisplayWidth: p.rP
+                }
+            },
+            watch: {
+                visible(e) {
+                    this.dialogVisible = e
+                },
+                dialogVisible(e) {
+                    this.$emit("update:visible", e)
+                }
+            },
+            created() {
+                this.save = (0,
+                u.Z)(this.save, 1e4, {
+                    leading: !0,
+                    trailing: !1
+                }),
+                this.getDictData()
+            },
+            methods: {
+                open() {
+                    this.templateType = "",
+                    this.sheetNo = 0,
+                    this.initHeader = 1,
+                    this.initRow = 2,
+                    this.columnList = [],
+                    this.tableData = [],
+                    this.changeOption()
+                },
+                getDictData() {
+                    this.$store.dispatch("getDictData", "problem_field").then((e=>{
+                        this.pbColumnDict = e
+                    }
+                    ))
+                },
+                pbColumnList(e) {
+                    return this.pbColumnDict.filter((t=>!this.columnList.find((e=>e.columnName === t.dictValue)) || t.dictValue === e))
+                },
+                changeTemplateType() {
+                    "jyc" === this.templateType && (this.sheetNo = 0,
+                    this.initHeader = 8,
+                    this.initRow = 12,
+                    this.changeOption()),
+                    "zhc" === this.templateType && (this.sheetNo = 0,
+                    this.initHeader = 5,
+                    this.initRow = 7,
+                    this.changeOption()),
+                    "qt" === this.templateType && (this.sheetNo = 0,
+                    this.initHeader = 1,
+                    this.initRow = 2,
+                    this.changeOption())
+                },
+                changeSheet() {
+                    this.changeOption()
+                },
+                changeHeader() {
+                    this.changeOption()
+                },
+                changeOption(e=this.pbColumnDict, t="dictValue", a="dictLabel") {
+                    const l = this.sheetList[this.sheetNo]
+                      , i = this.initHeader - 1
+                      , s = this.initRow - 1
+                      , o = l.results[i].map((e=>({
+                        sourceName: e,
+                        columnName: ""
+                    })));
+                    o.forEach(((e,t)=>{
+                        if (!e.sourceName) {
+                            let a = i;
+                            while (a > 0 && !e.sourceName)
+                                a--,
+                                e.sourceName = l.results[a][t] && l.results[a][t].trim()
+                        }
+                    }
+                    )),
+                    this.columnList = o.map((l=>{
+                        const i = e.find((e=>e[a] === l.sourceName));
+                        return i && (l.columnName = i[t]),
+                        l
+                    }
+                    )),
+                    this.tableData = [this.columnList, ...l.results.slice(s, s + 29)];
+                    let n = this.tableData.length;
+                    while (n > 0) {
+                        n--;
+                        const e = this.tableData[this.tableData.length - 1]
+                          , t = e.every((e=>null === e));
+                        t && this.tableData.splice(this.tableData.length - 1, 1)
+                    }
+                    this.$nextTick((()=>{
+                        this.$refs.tableEl.doLayout()
+                    }
+                    ))
+                },
+                save() {
+                    this.$emit("submit", {
+                        sheetNo: this.sheetNo,
+                        initRow: this.initRow - 1,
+                        columnList: this.columnList
+                    })
+                }
+            }
+        }
+          , h = m
+          , b = a(1001)
+          , f = (0,
+        b.Z)(h, c, d, !1, null, "0d52b8c7", null)
+          , v = f.exports;
+        const {pbImportByExcel: g} = a(40012);
+        var y = {
+            components: {
+                MapDialog: v
+            },
+            props: {
+                beforeUpload: Function,
+                onSuccess: Function,
+                onCancel: Function,
+                multipleSheet: {
+                    type: Boolean,
+                    default: !0
+                },
+                hideButton: {
+                    type: Boolean,
+                    default: !1
+                },
+                autoReader: {
+                    type: Boolean,
+                    default: !0
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    fileData: null,
+                    mapVisible: !1,
+                    sheetList: []
+                }
+            },
+            methods: {
+                generateData({header: e, results: t}) {
+                    this.onSuccess && this.onSuccess({
+                        header: e,
+                        results: t
+                    })
+                },
+                generateMultipleData(e) {
+                    this.sheetList = e,
+                    this.mapVisible = !0
+                },
+                handleUpload() {
+                    this.$refs["excel-upload-input"].click()
+                },
+                fileChange(e) {
+                    const {files: t} = e.target
+                      , a = t[0];
+                    a && (this.$emit("change", {
+                        fileData: a,
+                        filePath: this.$refs["excel-upload-input"].value
+                    }),
+                    this.fileData = a,
+                    this.upload(a))
+                },
+                upload(e) {
+                    this.$refs["excel-upload-input"].value = null;
+                    let t = !0;
+                    this.beforeUpload && (t = this.beforeUpload(e)),
+                    t && this.autoReader && this.readerData(e)
+                },
+                readerData(e=this.fileData) {
+                    return this.loading = !0,
+                    new Promise(((t,a)=>{
+                        const l = new FileReader;
+                        l.onload = e=>{
+                            const a = e.target.result
+                              , l = r().read(a, {
+                                type: "array"
+                            })
+                              , i = l.SheetNames.map(((e,t)=>{
+                                const a = l.Sheets[e]
+                                  , i = this.getHeaderRow(a)
+                                  , s = r().utils.sheet_to_json(a, {
+                                    header: 1,
+                                    defval: null
+                                });
+                                return {
+                                    header: i,
+                                    results: s.slice(0, 100),
+                                    worksheet: a,
+                                    sheetName: e
+                                }
+                            }
+                            ));
+                            this.generateMultipleData(i),
+                            this.loading = !1,
+                            t()
+                        }
+                        ;
+                        try {
+                            l.readAsArrayBuffer(e)
+                        } catch (i) {
+                            this.loading = !1,
+                            t(i)
+                        }
+                    }
+                    ))
+                },
+                getHeaderRow(e) {
+                    const t = []
+                      , a = r().utils.decode_range(e["!ref"]);
+                    let l;
+                    const i = a.s.r;
+                    for (l = a.s.c; l <= a.e.c; ++l) {
+                        const a = e[r().utils.encode_cell({
+                            c: l,
+                            r: i
+                        })];
+                        let s = `UNKNOWN ${l}`;
+                        a && a.t && (s = r().utils.format_cell(a)),
+                        t.push(s)
+                    }
+                    return t
+                },
+                isExcel(e) {
+                    return /\.(xlsx|xls|csv)$/.test(e.name)
+                },
+                async submit({sheetNo: e, initRow: t, columnList: a}) {
+                    const l = new FormData;
+                    l.append("file", this.fileData),
+                    l.append("sheetNo", e),
+                    l.append("initRow", t),
+                    l.append("columnList", JSON.stringify(a));
+                    const i = await g(l);
+                    "0000" === i.code && (this.mapVisible = !1,
+                    this.$message({
+                        type: "success",
+                        message: "操作成功"
+                    }),
+                    this.$emit("success"))
+                }
+            }
+        }
+          , w = y
+          , _ = (0,
+        b.Z)(w, s, o, !1, null, "1fdfdd2a", null)
+          , k = _.exports
+          , D = {
+            components: {
+                ImportPb: k
+            },
+            data() {
+                return {}
+            },
+            mounted() {},
+            methods: {
+                handleAdd() {
+                    this.$router.push({
+                        path: "/problem/import/add",
+                        query: {
+                            ...this.$redirect.from()
+                        }
+                    })
+                },
+                onImportSuccess() {
+                    this.$emit("success")
+                },
+                handleDownload(e) {
+                    switch (e) {
+                    case "1":
+                        window.open("/static/excel/问题清单导入模板--业务处室.xlsx");
+                        break;
+                    case "2":
+                        window.open("/static/excel/问题清单导入模板--综合处.xlsx");
+                        break
+                    }
+                }
+            }
+        }
+          , x = D
+          , $ = (0,
+        b.Z)(x, l, i, !1, null, null, null)
+          , L = $.exports
+    },
+    25459: function(e, t, a) {
+        a.d(t, {
+            Z: function() {
+                return u
+            }
+        });
+        var l = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", e._g(e._b({
+                attrs: {
+                    "append-to-body": "",
+                    title: "设置挂号督办",
+                    width: "95%"
+                },
+                on: {
+                    open: e.onOpen
+                },
+                scopedSlots: e._u([{
+                    key: "footer",
+                    fn: function() {
+                        return [t("div", {}, [t("el-button", {
+                            on: {
+                                click: e.handleClose
+                            }
+                        }, [e._v(" 取消 ")]), t("el-button", {
+                            attrs: {
+                                type: "primary",
+                                loading: e.buttonLoading
+                            },
+                            on: {
+                                click: e.handleSubmit
+                            }
+                        }, [e._v(" 确定 ")])], 1)]
+                    },
+                    proxy: !0
+                }])
+            }, "el-dialog", e.$attrs, !1), e.$listeners), [t("div", {
+                staticClass: "h-170 overflow-hidden"
+            }, [t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }]
+            }, [t("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                ref: "elTableEl",
+                staticClass: "w-full h-full",
+                attrs: {
+                    data: e.tableData,
+                    border: "",
+                    height: "100%",
+                    size: "mini"
+                },
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, [t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "是否设置",
+                    align: "center",
+                    "min-width": "50"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-switch", {
+                            attrs: {
+                                "active-value": "0",
+                                "inactive-value": "1"
+                            },
+                            model: {
+                                value: a.isSuperviseBefore,
+                                callback: function(t) {
+                                    e.$set(a, "isSuperviseBefore", t)
+                                },
+                                expression: "row.isSuperviseBefore"
+                            }
+                        })]
+                    }
+                }])
+            })], 1)], 1)])])
+        }
+          , i = []
+          , s = (a(57658),
+        a(73547))
+          , o = a(91678)
+          , n = {
+            components: {
+                RiskLevelDot: s.Z
+            },
+            props: {
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    buttonLoading: !1,
+                    tableData: []
+                }
+            },
+            methods: {
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    }),
+                    this.handleClose()
+                },
+                async onOpen() {
+                    this.loading = !0,
+                    this.tableData = this.data.map((e=>({
+                        ...e,
+                        isSuperviseBefore: "0"
+                    }))),
+                    await (0,
+                    o.gw)(),
+                    this.loading = !1
+                },
+                handleClose() {
+                    this.$emit("update:visible", !1)
+                },
+                async handleSubmit() {
+                    this.loading = !0,
+                    this.buttonLoading = !0;
+                    const e = {
+                        pbProblemList: this.tableData.map((e=>({
+                            id: e.id,
+                            isSupervise: e.isSuperviseBefore
+                        })))
+                    }
+                      , t = await this.$req.problemUpdateSupervise(e);
+                    this.loading = !1,
+                    this.buttonLoading = !1,
+                    "0000" === t.code && (this.$message.success("操作成功"),
+                    this.$emit("success"),
+                    this.handleClose())
+                },
+                handleRemove(e) {
+                    this.tableData.splice(e, 1)
+                }
+            }
+        }
+          , r = n
+          , c = a(1001)
+          , d = (0,
+        c.Z)(r, l, i, !1, null, null, null)
+          , u = d.exports
+    }
+}]);

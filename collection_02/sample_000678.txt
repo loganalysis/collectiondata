@@ -1,0 +1,2379 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[1913], {
+    51193: function(t, e, a) {
+        a.d(e, {
+            Z: function() {
+                return p
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "at-table pt-3"
+            }, [e("hs-table-analysis", {
+                ref: "tableAnalysis",
+                attrs: {
+                    "dap-props": t.dapProps,
+                    "column-set-list": t.columnSetList,
+                    "auto-load": !t.noAuth && (t.autoLoad || !t.dapSqlParamList.length),
+                    "parser-param": t.showQuery,
+                    "no-auth": t.noAuth,
+                    "row-key": "id"
+                },
+                on: {
+                    "select-change": t.selectChange,
+                    "column-change": t.columnsChange
+                }
+            }, [e("div", {
+                staticClass: "jee-tools",
+                attrs: {
+                    slot: "tool"
+                },
+                slot: "tool"
+            }, [t._t("title"), e("el-button", {
+                attrs: {
+                    size: "mini",
+                    disabled: t.noAuth
+                },
+                on: {
+                    click: function(e) {
+                        return t.$refs.tableAnalysis.showChartDialog()
+                    }
+                }
+            }, [t._v(" 图表分析 ")]), t._t("handle-left"), e("span", {
+                staticClass: "vertical-divider"
+            }), e("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        return t.$refs.tableAnalysis.showColumnDialog()
+                    }
+                }
+            }, [t._v(" 设置显示列 ")]), e("el-button", {
+                attrs: {
+                    size: "mini",
+                    disabled: 0 === t.selectRows.length
+                },
+                on: {
+                    click: t.handleSaveDoubt
+                }
+            }, [t._v(" 保存疑点 ")]), e("el-menu", {
+                staticClass: "export-button",
+                staticStyle: {
+                    margin: "0 5px"
+                },
+                attrs: {
+                    mode: "horizontal"
+                }
+            }, [e("el-submenu", {
+                attrs: {
+                    index: "1"
+                }
+            }, [e("template", {
+                slot: "title"
+            }, [t._v(" 导出 ")]), e("el-submenu", {
+                attrs: {
+                    index: "1-1"
+                }
+            }, [e("template", {
+                slot: "title"
+            }, [t._v(" 导出选中数据 ")]), e("el-menu-item", {
+                attrs: {
+                    index: "select_excel"
+                },
+                on: {
+                    click: function(e) {
+                        return t.exportData("select", "excel")
+                    }
+                }
+            }, [t._v(" excel格式 ")]), e("el-menu-item", {
+                attrs: {
+                    index: "select_access"
+                },
+                on: {
+                    click: function(e) {
+                        return t.exportData("select", "access")
+                    }
+                }
+            }, [t._v(" access格式 ")])], 2), e("el-submenu", {
+                attrs: {
+                    index: "1-2"
+                }
+            }, [e("template", {
+                slot: "title"
+            }, [t._v(" 导出全部数据 ")]), e("el-menu-item", {
+                attrs: {
+                    index: "all_excel"
+                },
+                on: {
+                    click: function(e) {
+                        return t.exportData("all", "excel")
+                    }
+                }
+            }, [t._v(" excel格式 ")]), e("el-menu-item", {
+                attrs: {
+                    index: "all_access"
+                },
+                on: {
+                    click: function(e) {
+                        return t.exportData("all", "access")
+                    }
+                }
+            }, [t._v(" access格式 ")])], 2)], 2)], 1), t._t("handle-right")], 2), t.noAuth ? e("span", {
+                attrs: {
+                    slot: "empty"
+                },
+                slot: "empty"
+            }) : t._e()]), t.noAuth ? e("div", {
+                staticClass: "apply-remind"
+            }, [e("el-empty", {
+                attrs: {
+                    description: "暂无权限，需要申请数据"
+                }
+            }, [e("el-button", {
+                attrs: {
+                    plain: ""
+                },
+                on: {
+                    click: t.handleApply
+                }
+            }, [e("i", {
+                staticClass: "fa fa-shopping-cart text-base text-yellow-800"
+            }), e("span", [t._v(" 数据申请")])])], 1)], 1) : t._e(), e("save-doubt", {
+                attrs: {
+                    visible: t.saveDoubtVisible,
+                    params: {
+                        dapTableId: t.dapTableId
+                    },
+                    "db-id": t.dbId,
+                    "sql-text": t.executeEnSqlText,
+                    columns: t.tableColumn,
+                    "result-list": t.selectRows
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.saveDoubtVisible = e
+                    }
+                }
+            })], 1)
+        }
+          , s = []
+          , i = a(24625)
+          , o = a(98002)
+          , n = a(67279)
+          , r = a(18190)
+          , d = {
+            name: "AtTable",
+            components: {
+                SaveDoubt: i.Z
+            },
+            mixins: [o.Z],
+            props: {
+                autoLoad: {
+                    type: Boolean,
+                    default: !0
+                },
+                showQuery: {
+                    type: Boolean,
+                    default: !1
+                },
+                dapTableId: {
+                    type: String,
+                    default: null,
+                    require: !0
+                }
+            },
+            data() {
+                return {
+                    dbId: "",
+                    sqlText: "",
+                    columnSetList: [],
+                    dapSqlParamList: [],
+                    noAuthTable: []
+                }
+            },
+            computed: {
+                noAuth() {
+                    return !!this.noAuthTable && !!this.noAuthTable.length
+                }
+            },
+            watch: {
+                dapTableId: {
+                    handler() {
+                        this.initData()
+                    },
+                    immediate: !0
+                }
+            },
+            methods: {
+                async initData() {
+                    this.clearSelection(),
+                    this.beginLoading(),
+                    this.dapProps = null,
+                    await Promise.all([this.getResultDesc(), this.getSelectColumn()]),
+                    this.showQuery && await this.findQueryParams(),
+                    this.dapProps = {
+                        dbId: this.dbId,
+                        sqlText: this.sqlText,
+                        dapSqlParamList: this.dapSqlParamList
+                    }
+                },
+                async getResultDesc() {
+                    this.noAuthTable = [];
+                    const t = await (0,
+                    n.getMethodResultShow)({
+                        dapTableId: this.dapTableId
+                    });
+                    if ("0000" === t.code && t.data && t.data.dapSqlShowList) {
+                        const {dbId: e, cnSqlText: a, dapSqlShowList: l, authSign: s, noAuthorTableVOList: i} = t.data;
+                        this.dbId = e || this.dbId,
+                        this.sqlText = a || this.sqlText,
+                        this.$refs.tableAnalysis && (this.$refs.tableAnalysis.setColumns(l),
+                        this.$refs.tableAnalysis.setData([])),
+                        "0" === s && (this.noAuthTable = i)
+                    }
+                },
+                async findQueryParams() {
+                    const t = await (0,
+                    r.findQueryParams)({
+                        tableId: this.dapTableId
+                    });
+                    "0000" === t.code && (this.dapSqlParamList = t.data.map((t=>({
+                        ...t,
+                        paramValue: t.paramDefaultValue || null
+                    }))))
+                },
+                async getSelectColumn() {
+                    const t = await (0,
+                    n.selectColumn)({
+                        tableId: this.dapTableId
+                    });
+                    "0000" === t.code && (this.columnSetList = t.data)
+                },
+                async columnsChange(t) {
+                    const e = t.filter((t=>"1" === t.showFlag)).map((t=>({
+                        tableId: this.dapTableId,
+                        ...t
+                    })))
+                      , a = await (0,
+                    n.setColumn)(e);
+                    "0000" === a.code && this.getSelectColumn()
+                },
+                exportData(t, e) {
+                    this.downloadResult(t, e, {
+                        dapTableId: this.dapTableId
+                    })
+                }
+            }
+        }
+          , c = d
+          , u = a(1001)
+          , m = (0,
+        u.Z)(c, l, s, !1, null, "5b727d4c", null)
+          , p = m.exports
+    },
+    85698: function(t, e, a) {
+        a.d(e, {
+            Z: function() {
+                return d
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "v-el-tab",
+                class: {
+                    "h-full": !t.singleMode
+                }
+            }, [e("div", {
+                staticClass: "header-right"
+            }, [t._t("header-right")], 2), e("el-tabs", t._g(t._b({
+                class: {
+                    "single-mode": t.singleMode
+                },
+                attrs: {
+                    type: "card"
+                },
+                model: {
+                    value: t.activeName,
+                    callback: function(e) {
+                        t.activeName = e
+                    },
+                    expression: "activeName"
+                }
+            }, "el-tabs", t.$attrs, !1), t.$listeners), [t._t("default")], 2)], 1)
+        }
+          , s = []
+          , i = {
+            props: {
+                value: {
+                    type: String,
+                    default: ""
+                },
+                singleMode: Boolean
+            },
+            data() {
+                return {
+                    activeName: ""
+                }
+            },
+            watch: {
+                value: {
+                    immediate: !0,
+                    handler(t) {
+                        this.activeName = t
+                    }
+                },
+                activeName: {
+                    handler(t) {
+                        this.$emit("input", this.activeName)
+                    }
+                }
+            },
+            mounted() {}
+        }
+          , o = i
+          , n = a(1001)
+          , r = (0,
+        n.Z)(o, l, s, !1, null, "f314358e", null)
+          , d = r.exports
+    },
+    2660: function(t, e, a) {
+        a.d(e, {
+            Z: function() {
+                return g
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("el-dialog", {
+                attrs: {
+                    "close-on-click-modal": !1,
+                    "append-to-body": !0,
+                    title: "选择分类",
+                    visible: t.dialogVisible,
+                    "destroy-on-close": "",
+                    width: "500px"
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.dialogVisible = e
+                    }
+                }
+            }, [e("div", {
+                staticClass: "h-100 overflow-auto"
+            }, [e("v-el-tree", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }],
+                ref: "tree",
+                attrs: {
+                    "node-key": "id",
+                    "default-expanded-keys": ["0"],
+                    data: t.treeData,
+                    props: {
+                        label: "categoryName"
+                    }
+                },
+                on: {
+                    "node-click": t.nodeClick
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({node: a, data: l}) {
+                        return e("div", {
+                            staticClass: "w-full flex justify-between"
+                        }, [e("span", [t._v(" " + t._s(l.categoryName))]), e("span", {
+                            staticClass: "add-btn",
+                            on: {
+                                click: function(e) {
+                                    return e.stopPropagation(),
+                                    t.addType(l, a, e)
+                                }
+                            }
+                        }, [t._v(" 新增下级目录 ")])])
+                    }
+                }])
+            })], 1), e("span", {
+                staticClass: "dialog-footer",
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [e("el-button", {
+                staticClass: "hover-button",
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.dialogVisible = !1
+                    }
+                }
+            }, [t._v("取 消")]), e("el-button", {
+                staticClass: "solid-button",
+                attrs: {
+                    loading: t.submitLoading,
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        return t.submit()
+                    }
+                }
+            }, [t._v("确 定")])], 1), e("add-cate", {
+                attrs: {
+                    visible: t.cateVisible,
+                    data: t.ruleForm
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.cateVisible = e
+                    },
+                    reload: t.getTreeAll
+                }
+            })], 1)
+        }
+          , s = []
+          , i = function() {
+            var t = this
+              , e = t._self._c;
+            return e("el-dialog", {
+                attrs: {
+                    "close-on-click-modal": !1,
+                    "append-to-body": !0,
+                    title: "新增分类",
+                    visible: t.dialogVisible,
+                    width: "500px"
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.dialogVisible = e
+                    },
+                    open: t.resetForm,
+                    closed: t.dialogClosed
+                }
+            }, [e("el-form", {
+                ref: "ruleForm",
+                attrs: {
+                    model: t.ruleForm,
+                    rules: t.rules,
+                    "label-width": "100px"
+                }
+            }, [e("el-row", {
+                attrs: {
+                    gutter: 10
+                }
+            }, [e("el-col", {
+                attrs: {
+                    offset: 1,
+                    span: 18
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "分类名称：",
+                    prop: "categoryName"
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    maxlength: "20"
+                },
+                model: {
+                    value: t.ruleForm.categoryName,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "categoryName", e)
+                    },
+                    expression: "ruleForm.categoryName"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    offset: 1,
+                    span: 18
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "分类编码：",
+                    prop: "categoryCode"
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    maxlength: "20"
+                },
+                model: {
+                    value: t.ruleForm.categoryCode,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "categoryCode", e)
+                    },
+                    expression: "ruleForm.categoryCode"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    offset: 1,
+                    span: 18
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "排序：",
+                    prop: "categorySort"
+                }
+            }, [e("el-input-number", {
+                attrs: {
+                    min: 1,
+                    size: "mini"
+                },
+                model: {
+                    value: t.ruleForm.categorySort,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "categorySort", e)
+                    },
+                    expression: "ruleForm.categorySort"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    offset: 1,
+                    span: 18
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "描述："
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    type: "textarea",
+                    maxlength: "200"
+                },
+                model: {
+                    value: t.ruleForm.categoryDesc,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "categoryDesc", e)
+                    },
+                    expression: "ruleForm.categoryDesc"
+                }
+            })], 1)], 1)], 1)], 1), e("span", {
+                staticClass: "dialog-footer",
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [e("el-button", {
+                staticClass: "hover-button",
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.dialogVisible = !1
+                    }
+                }
+            }, [t._v("取 消")]), e("el-button", {
+                staticClass: "solid-button",
+                attrs: {
+                    loading: t.submitLoading,
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        return t.validateSubmit(t.ruleForm)
+                    }
+                }
+            }, [t._v("确 定")])], 1)], 1)
+        }
+          , o = []
+          , n = a(68810)
+          , r = {
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                data: {
+                    type: Object,
+                    default: ()=>{}
+                }
+            },
+            data() {
+                return {
+                    submitLoading: !1,
+                    ruleForm: {},
+                    rules: {
+                        categoryName: [{
+                            required: !0,
+                            message: "请填写分类名称",
+                            trigger: "blur"
+                        }],
+                        categoryCode: [{
+                            required: !0,
+                            message: "请填写分类编码",
+                            trigger: "blur"
+                        }],
+                        categorySort: [{
+                            required: !0,
+                            message: "请填写排序号",
+                            trigger: "change"
+                        }]
+                    }
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(t) {
+                        this.$emit("update:visible", t)
+                    }
+                }
+            },
+            methods: {
+                resetForm() {
+                    this.ruleForm = {
+                        ...this.data,
+                        categorySort: 1
+                    }
+                },
+                dialogClosed() {
+                    this.$refs.ruleForm.resetFields()
+                },
+                validateSubmit(t) {
+                    this.$refs.ruleForm.validate((e=>{
+                        if (!e)
+                            return !1;
+                        this.submit(t)
+                    }
+                    ))
+                },
+                async submit(t) {
+                    this.submitLoading = !0;
+                    const e = await (0,
+                    n.tableCollectCategoryAdd)(t);
+                    this.submitLoading = !1,
+                    "0000" === e.code && (this.$message.success("成功"),
+                    this.dialogVisible = !1,
+                    this.$emit("reload"))
+                }
+            }
+        }
+          , d = r
+          , c = a(1001)
+          , u = (0,
+        c.Z)(d, i, o, !1, null, "f00000000", null)
+          , m = u.exports
+          , p = a(74850)
+          , b = {
+            components: {
+                addCate: m
+            },
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                tableId: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    submitLoading: !1,
+                    treeData: [{
+                        id: "0",
+                        categoryName: "全部",
+                        children: []
+                    }],
+                    cateVisible: !1,
+                    ruleForm: {},
+                    treeId: ""
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(t) {
+                        this.$emit("update:visible", t)
+                    }
+                }
+            },
+            created() {
+                this.getTreeAll()
+            },
+            methods: {
+                async getTreeAll() {
+                    this.loading = !0;
+                    const t = await (0,
+                    n.tableCollectCategorySelect)();
+                    this.loading = !1,
+                    "0000" === t.code && (this.treeData[0].children = (0,
+                    p.wT)(t.data))
+                },
+                nodeClick(t) {
+                    t.id && "0" !== t.id && (this.treeId = t.id)
+                },
+                addType(t) {
+                    this.ruleForm = {
+                        parentId: t.id || ""
+                    },
+                    this.cateVisible = !0
+                },
+                async submit() {
+                    if (!this.treeId)
+                        return this.$message.info("请选择分类"),
+                        !1;
+                    this.submitLoading = !0;
+                    const t = await (0,
+                    n.tableCollectSaveByMultiCategory)({
+                        tableIdList: this.tableId,
+                        collectCategoryId: this.treeId
+                    });
+                    this.submitLoading = !1,
+                    "0000" === t.code && (this.$message.success("操作成功"),
+                    this.dialogVisible = !1,
+                    this.$emit("reload"))
+                }
+            }
+        }
+          , h = b
+          , f = (0,
+        c.Z)(h, l, s, !1, null, "0a61f02c", null)
+          , g = f.exports
+    },
+    67840: function(t, e, a) {
+        a.r(e),
+        a.d(e, {
+            default: function() {
+                return vt
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("ViaContent", [e("div", {
+                staticClass: "flex items-center pb-3"
+            }, [e("svg-icon", {
+                attrs: {
+                    "icon-class": "table",
+                    "class-name": "text-2xl text-primary-500"
+                }
+            }), e("span", {
+                staticClass: "text-primary-500 font-bold pl-2 text-2xl"
+            }, [t._v(" " + t._s(t.tableName) + " ")])], 1), e("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }]
+            }, [e("v-el-tabs", {
+                attrs: {
+                    type: "card"
+                },
+                model: {
+                    value: t.tabsActive,
+                    callback: function(e) {
+                        t.tabsActive = e
+                    },
+                    expression: "tabsActive"
+                }
+            }, [e("el-tab-pane", {
+                attrs: {
+                    label: "基本信息",
+                    name: "baseInfo",
+                    lazy: ""
+                }
+            }, [e("base-info")], 1), e("el-tab-pane", {
+                attrs: {
+                    label: "数据明细",
+                    name: "dataInfo",
+                    lazy: ""
+                }
+            }, [e("span", {
+                attrs: {
+                    slot: "label"
+                },
+                slot: "label"
+            }, [t._v(" 数据明细 "), "dataInfo" === t.tabsActive ? e("el-button", {
+                staticClass: "el-icon-question text-2xl absolute -right-9 -top-2 z-10",
+                attrs: {
+                    type: "text",
+                    title: "帮助信息"
+                },
+                on: {
+                    click: function(e) {
+                        t.isShow = !t.isShow
+                    }
+                }
+            }) : t._e()], 1), e("el-popover", {
+                attrs: {
+                    placement: "bottom",
+                    width: "400",
+                    "popper-class": "mt-1",
+                    trigger: "manual"
+                },
+                model: {
+                    value: t.isShow,
+                    callback: function(e) {
+                        t.isShow = e
+                    },
+                    expression: "isShow"
+                }
+            }, [e("pre", [t._v(t._s(t.helpGuide))])]), e("data-info")], 1)], 1), e("el-button", {
+                staticClass: "absolute right-5 top-3",
+                attrs: {
+                    icon: "fa fa-reply-all"
+                },
+                on: {
+                    click: function(e) {
+                        return t.goBack()
+                    }
+                }
+            }, [t._v(" 返回 ")])], 1)])
+        }
+          , s = []
+          , i = a(85698)
+          , o = a(86924)
+          , n = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "w-full h-full p-4"
+            }, [e("div", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }]
+            }, [e("div", {
+                staticClass: "px-8"
+            }, [e("div", {
+                staticClass: "flex justify-between h-10 w-3/4"
+            }, [e("div", {
+                staticClass: "flex items-center"
+            }, [e("svg-icon", {
+                attrs: {
+                    "icon-class": "clock",
+                    "class-name": "text-2xl text-green-500"
+                }
+            }), e("span", {
+                staticClass: "pl-2"
+            }, [t._v("更新时间：" + t._s(t.formData.updateDate))])], 1), e("div", {
+                staticClass: "flex items-center"
+            }, [e("svg-icon", {
+                attrs: {
+                    "icon-class": "hot",
+                    "class-name": "text-2xl text-red-600"
+                }
+            }), e("span", {
+                staticClass: "pl-2"
+            }, [t._v("热度：" + t._s(t.formData.frequency))])], 1), e("div", {
+                staticClass: "flex items-center"
+            }, [e("i", {
+                staticClass: "fa fa-star-o text-xl text-gray-600"
+            }), e("span", {
+                staticClass: "pl-2 text-primary-500 cursor-pointer",
+                on: {
+                    click: function(e) {
+                        t.cateVisible = !0
+                    }
+                }
+            }, [t._v(" 收藏 ")])]), e("div", {
+                staticClass: "flex items-center"
+            }, [e("svg-icon", {
+                attrs: {
+                    "icon-class": "analysis",
+                    "class-name": "text-2xl text-yellow-700"
+                }
+            }), e("span", {
+                staticClass: "pl-2 text-primary-500 cursor-pointer",
+                on: {
+                    click: t.advAnalysis
+                }
+            }, [t._v(" 高级分析 ")])], 1), e("div", {
+                staticClass: "flex items-center"
+            }, ["0" === t.formData.authSign ? e("span", [e("i", {
+                staticClass: "fa fa-shopping-cart text-xl text-orange-500"
+            }), e("span", {
+                staticClass: "pl-1 text-primary-500 cursor-pointer",
+                on: {
+                    click: function(e) {
+                        return t.handleApply(t.formData)
+                    }
+                }
+            }, [t._v(" 数据申请 ")])]) : t._e(), "1" === t.formData.authSign ? e("span", [e("i", {
+                staticClass: "fa fa-shopping-cart text-xl text-gray-500"
+            }), e("span", {
+                staticClass: "pl-1 text-gray-500 cursor-pointer",
+                on: {
+                    click: function(e) {
+                        return t.reApply(t.formData)
+                    }
+                }
+            }, [t._v(" 已授权 ")])]) : t._e()])]), e("div", {
+                staticClass: "pt-5 flex items-center"
+            }, [e("svg-icon", {
+                attrs: {
+                    "icon-class": "edit",
+                    "class-name": "text-2xl text-primary-500"
+                }
+            }), e("span", {
+                staticClass: "pl-2"
+            }, [t._v(" 表描述：" + t._s(t.formData.tableDesc) + " ")])], 1), e("div", {
+                staticClass: "pt-2 pl-16"
+            }, [e("div", {
+                staticClass: "flex justify-between pt-4 w-3/4"
+            }, [e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("时间范围：")]), t.formData.beginRangeDate ? e("span", {
+                staticClass: "text-[#F59A23]",
+                attrs: {
+                    title: `${t.formData.beginRangeDate} ~ ${t.formData.endRangeDate}`
+                }
+            }, [t._v(" " + t._s(t.formData.beginRangeDate) + " ~ " + t._s(t.formData.endRangeDate) + " ")]) : t._e()]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("单位范围：")]), t.formData.orgRangeId ? e("span", {
+                staticClass: "text-[#F59A23]",
+                attrs: {
+                    title: t.format(JSON.parse(t.formData.orgRangeId))
+                }
+            }, [t._v(" " + t._s(t.format(JSON.parse(t.formData.orgRangeId))) + " ")]) : t._e()]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("是否负面清单：")]), e("span", {
+                staticClass: "text-[#F59A23]"
+            }, ["1" === t.formData.dapTableExpandInfo.negativeInventory ? e("span", [t._v("负面清单")]) : t._e(), "0" === t.formData.dapTableExpandInfo.negativeInventory ? e("span", [t._v("非负面清单")]) : t._e()])]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("字段数量：")]), e("span", {
+                staticClass: "text-[#F59A23]"
+            }, [t._v(" " + t._s(t.formData.dapTableExpandInfo.columnNum) + " ")])])]), e("div", {
+                staticClass: "flex justify-between pt-4 w-3/4"
+            }, [e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("表记录数：")]), t.formData.dapTableExpandInfo.recordsNum ? e("span", {
+                staticClass: "text-[#F59A23]"
+            }, [t._v(" " + t._s(t.formData.dapTableExpandInfo.recordsNum) + "条 ")]) : t._e()]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("数据来源：")]), e("span", {
+                staticClass: "text-[#F59A23]"
+            }, [t._v(" " + t._s(t.$showDictLabel(t.dataSourceData, t.formData.dapTableExpandInfo.dataOrigin)) + " ")])]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("专业领域：")]), e("span", {
+                staticClass: "text-[#F59A23]",
+                attrs: {
+                    title: t.formData.dapTableExpandInfo.professionalStr
+                }
+            }, [t._v(" " + t._s(t.formData.dapTableExpandInfo.professionalStr) + " ")])]), e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("来源系统：")]), e("span", {
+                staticClass: "text-[#F59A23]",
+                attrs: {
+                    title: t.formData.dapTableExpandInfo.systemOriginStr
+                }
+            }, [t._v(" " + t._s(t.formData.dapTableExpandInfo.systemOriginStr) + " ")])])]), e("div", {
+                staticClass: "flex justify-between pt-4 w-3/4"
+            }, [e("div", {
+                staticClass: "w-120 truncate"
+            }, [e("span", [t._v("应用场景：")]), e("span", {
+                staticClass: "text-[#F59A23]",
+                attrs: {
+                    title: t.formData.dapTableExpandInfo.applyScenesStr
+                }
+            }, [t._v(" " + t._s(t.formData.dapTableExpandInfo.applyScenesStr) + " ")])])])])])]), e("cate-dialog", {
+                attrs: {
+                    visible: t.cateVisible,
+                    "table-id": [t.formData.id]
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.cateVisible = e
+                    }
+                }
+            }), e("el-tabs", {
+                staticClass: "mt-6 single-mode",
+                model: {
+                    value: t.activeName,
+                    callback: function(e) {
+                        t.activeName = e
+                    },
+                    expression: "activeName"
+                }
+            }, [e("el-tab-pane", {
+                attrs: {
+                    label: "字段详情",
+                    name: "fieldDetail",
+                    lazy: ""
+                }
+            }), e("el-tab-pane", {
+                attrs: {
+                    label: "示例数据",
+                    name: "sampleData",
+                    lazy: ""
+                }
+            }, [t._v(" 示例数据 ")]), e("el-tab-pane", {
+                attrs: {
+                    label: "血缘关系",
+                    name: "kinship",
+                    lazy: ""
+                }
+            }, [t._v(" 血缘关系 ")])], 1), e(t.activeName, t._b({
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                tag: "component"
+            }, "component", {
+                dbId: t.formData.dbId,
+                tableCnName: t.formData.tableCnName
+            }, !1))], 1)
+        }
+          , r = []
+          , d = (a(57658),
+        function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "w-full"
+            }, [e("el-form", {
+                ref: "form",
+                staticClass: "jee-search-form",
+                attrs: {
+                    model: t.searchForm,
+                    inline: ""
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "英文字段名："
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    clearable: ""
+                },
+                model: {
+                    value: t.searchForm.columnEnName,
+                    callback: function(e) {
+                        t.$set(t.searchForm, "columnEnName", e)
+                    },
+                    expression: "searchForm.columnEnName"
+                }
+            })], 1), e("el-form-item", {
+                attrs: {
+                    label: "中文字段名："
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    clearable: ""
+                },
+                model: {
+                    value: t.searchForm.columnCnName,
+                    callback: function(e) {
+                        t.$set(t.searchForm, "columnCnName", e)
+                    },
+                    expression: "searchForm.columnCnName"
+                }
+            })], 1), e("el-form-item", [e("el-button", {
+                attrs: {
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: t.getTable
+                }
+            }, [t._v(" 查询 ")]), e("el-button", {
+                staticClass: "hover-button",
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.searchForm = {},
+                        t.getTable()
+                    }
+                }
+            }, [t._v(" 重置 ")])], 1)], 1), e("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "jee-content"
+            }, [e("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }],
+                ref: "tableEl",
+                staticClass: "w-full",
+                attrs: {
+                    data: t.tableData,
+                    size: "mini",
+                    border: "",
+                    stripe: "",
+                    height: "100%"
+                }
+            }, [e("el-table-column", {
+                attrs: {
+                    type: "index",
+                    label: "序号",
+                    width: "55",
+                    align: "center"
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "columnEnName",
+                    label: "英文字段名",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "columnCnName",
+                    label: "中文字段名",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "columnDataType",
+                    label: "字段类型",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "columnDesc",
+                    label: "字段描述",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "columnLength",
+                    label: "字段长度",
+                    "header-align": "left",
+                    align: "right",
+                    "show-overflow-tooltip": ""
+                }
+            })], 1)], 1)], 1)
+        }
+        )
+          , c = []
+          , u = a(40661)
+          , m = {
+            data() {
+                return {
+                    searchForm: {},
+                    loading: !1,
+                    tableData: []
+                }
+            },
+            created() {
+                this.getTable()
+            },
+            methods: {
+                async getTable() {
+                    const {tableId: t} = this.$route.query;
+                    this.loading = !0;
+                    const e = await (0,
+                    u.getDbResourceTableColumn)({
+                        ...this.searchForm,
+                        tableId: t
+                    });
+                    this.loading = !1,
+                    "0000" === e.code && (e.data.forEach((t=>{
+                        t.desensitize = t.desensitize || "0"
+                    }
+                    )),
+                    this.tableData = e.data)
+                }
+            }
+        }
+          , p = m
+          , b = a(1001)
+          , h = (0,
+        b.Z)(p, d, c, !1, null, "12b35baa", null)
+          , f = h.exports
+          , g = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "w-full"
+            }, [e("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                staticClass: "jee-content"
+            }, [e("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }],
+                ref: "tableEl",
+                staticClass: "w-full",
+                attrs: {
+                    data: t.tableData,
+                    size: "mini",
+                    border: "",
+                    stripe: "",
+                    height: "100%"
+                }
+            }, [t.columnData.length > 0 ? e("el-table-column", {
+                attrs: {
+                    type: "index",
+                    label: "序号",
+                    width: "55",
+                    align: "center"
+                }
+            }) : t._e(), t._l(t.columnData, (function(t, a) {
+                return e("el-table-column", {
+                    key: a,
+                    attrs: {
+                        prop: t.columnName,
+                        label: t.showName,
+                        align: ["left", "center", "right"][t.align],
+                        "header-align": "left",
+                        "show-overflow-tooltip": ""
+                    }
+                })
+            }
+            ))], 2)], 1)])
+        }
+          , v = []
+          , y = a(68810)
+          , x = {
+            props: {
+                dbId: {
+                    type: String,
+                    default: ""
+                },
+                tableCnName: {
+                    type: String,
+                    default: ""
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    columnData: [],
+                    tableData: []
+                }
+            },
+            created() {
+                this.getData()
+            },
+            methods: {
+                async getData() {
+                    this.loading = !0;
+                    const t = await (0,
+                    y.sqlPreExecutePage)({
+                        current: 1,
+                        size: 10,
+                        data: {
+                            dapSqlParamList: [],
+                            dbId: this.dbId,
+                            sqlText: `select * from ${this.tableCnName}`,
+                            stopConvertCnSql: !1
+                        }
+                    });
+                    if (this.loading = !1,
+                    "0000" === t.code) {
+                        const {dapSqlShowList: e, sqlDataList: a} = t.data;
+                        this.columnData = e,
+                        this.tableData = a,
+                        this.$nextTick((()=>{
+                            this.$refs.tableEl.doLayout()
+                        }
+                        ))
+                    }
+                }
+            }
+        }
+          , C = x
+          , I = (0,
+        b.Z)(C, g, v, !1, null, "fb6935a6", null)
+          , D = I.exports
+          , w = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }],
+                staticClass: "drop-table-data"
+            }, [e("div", {
+                staticClass: "v-plumb"
+            }, [e("div", {
+                ref: "vPlumb",
+                staticClass: "v-plumb-container",
+                attrs: {
+                    id: "v-plumb"
+                },
+                on: {
+                    drop: function(e) {
+                        return t.drop(e)
+                    },
+                    dragover: function(e) {
+                        return t.allowDrop(e)
+                    },
+                    contextmenu: t.contextmenu
+                }
+            }, t._l(t.nodes, (function(a, l) {
+                return e("div", {
+                    key: l,
+                    staticClass: "plumb-node-box",
+                    class: {
+                        "active-node": t.activeNodeId === a.$nodeId,
+                        "main-node": a.mainTable
+                    },
+                    style: {
+                        left: a.left,
+                        top: a.top
+                    },
+                    attrs: {
+                        id: a.$nodeId
+                    },
+                    on: {
+                        mousedown: function(e) {
+                            return t.mousedown(e, a.$nodeId)
+                        }
+                    }
+                }, [e("h1", {
+                    staticClass: "table-header"
+                }, [t._v(" " + t._s(a.tableCnName) + " ")]), e("ul", {
+                    staticClass: "table-body"
+                }, t._l(a.fields, (function(a, l) {
+                    return e("li", {
+                        key: l,
+                        attrs: {
+                            id: a.$fieldId
+                        }
+                    }, [t._v(" " + t._s(a.columnCnName) + " ")])
+                }
+                )), 0)])
+            }
+            )), 0)])])
+        }
+          , _ = []
+          , $ = a(70691)
+          , T = a(91816)
+          , S = a.n(T);
+        let N, k = 1e3, F = 1e3, A = [], E = [];
+        const q = {}
+          , P = {}
+          , L = {};
+        let j = {};
+        function V() {
+            A && E && (N = Math.sqrt(k * F / A.length));
+            for (let l = 0; l < A.length; l++) {
+                const t = A[l];
+                t && (L[t.$nodeId] = t)
+            }
+            let t, e;
+            const a = 40;
+            for (const l in A)
+                t = .5 * k,
+                e = .5 * F,
+                A[l].x = t + a * (Math.random() - .5),
+                A[l].y = e + a * (Math.random() - .5);
+            for (let l = 0; l < 200; l++)
+                z(),
+                R(),
+                Z();
+            j = JSON.stringify(new O(A,E))
+        }
+        function z() {
+            let t, e, a, l = 6;
+            for (let s = 0; s < A.length; s++) {
+                q[A[s].$nodeId] = 0,
+                P[A[s].$nodeId] = 0;
+                for (let i = 0; i < A.length; i++)
+                    if (s !== i && (t = A[s].x - A[i].x,
+                    e = A[s].y - A[i].y,
+                    a = Math.sqrt(t * t + e * e)),
+                    a < 30 && (l = 5),
+                    a > 0 && a < 250) {
+                        const i = A[s].$nodeId;
+                        q[i] = q[i] + t / a * N * N / a * l,
+                        P[i] = P[i] + e / a * N * N / a * l
+                    }
+            }
+        }
+        function R() {
+            const t = 3;
+            let e, a;
+            for (let l = 0; l < E.length; l++) {
+                const s = E[l].sourceId
+                  , i = E[l].targetId;
+                if (e = L[s],
+                a = L[i],
+                !e)
+                    return;
+                if (!a)
+                    return;
+                const o = e.x - a.x
+                  , n = e.y - a.y
+                  , r = Math.sqrt(o * o + n * n);
+                q[s] = q[s] - o * r / N * t,
+                P[s] = P[s] - n * r / N * t,
+                q[i] = q[i] + o * r / N * t,
+                P[i] = P[i] + n * r / N * t
+            }
+        }
+        function Z() {
+            const t = 4
+              , e = 3;
+            for (let a = 0; a < A.length; a++) {
+                const l = A[a];
+                let s = Math.floor(q[l.$nodeId])
+                  , i = Math.floor(P[l.$nodeId]);
+                s < -t && (s = -t),
+                s > t && (s = t),
+                i < -e && (i = -e),
+                i > e && (i = e),
+                l.x = l.x + s >= k || l.x + s <= 0 ? l.x - s : l.x + s,
+                l.y = l.y + i >= F || l.y + i <= 0 ? l.y - i : l.y + i
+            }
+        }
+        function O(t=null, e=null) {
+            this.nodes = t,
+            this.links = e
+        }
+        function B(t, e, a, l) {
+            return k = a,
+            F = l,
+            A = t,
+            E = e,
+            V(),
+            j
+        }
+        var M = a(96696)
+          , Q = {
+            data() {
+                return {
+                    loading: !1,
+                    tableId: "",
+                    nodes: [],
+                    jsPlumb: null,
+                    activeNodeId: "",
+                    filedCollection: []
+                }
+            },
+            computed: {
+                dbId() {
+                    return this.nodes.length ? this.nodes[0].dbId : ""
+                }
+            },
+            created() {
+                const {tableId: t} = this.$route.query;
+                this.tableId = t,
+                this.getTableRelationDataApi()
+            },
+            mounted() {
+                this.registerPlumb()
+            },
+            methods: {
+                async getTableRelationDataApi() {
+                    this.loading = !0;
+                    const t = await (0,
+                    u.getTableRelations)({
+                        dapTableId: this.tableId
+                    });
+                    if (this.loading = !1,
+                    "0000" === t.code) {
+                        const {tableDataRelationList: e=[], tableDataRelationLocationList: a=[]} = t.data;
+                        if (!e.length || !a.length)
+                            return void await this.initTargetTable();
+                        this.nodes = a.map((t=>({
+                            id: t.relationTableId,
+                            $nodeId: t.relationTableId,
+                            tableCnName: t.relationTableName,
+                            top: t.locationTop,
+                            left: t.locationLeft,
+                            mainTable: t.relationTableId === this.tableId,
+                            fields: t.relationTableColumnList.map((t=>({
+                                ...t,
+                                $fieldId: t.id
+                            })))
+                        })));
+                        const l = e.map((t=>({
+                            sourceId: t.relationColumnId,
+                            targetId: t.columnId
+                        })));
+                        this.initPlumbConnect(this.nodes, l)
+                    }
+                },
+                async initTargetTable() {
+                    const {tableName: t} = this.$route.query
+                      , e = await this.getTableFields(this.tableId)
+                      , a = {
+                        id: this.tableId,
+                        $nodeId: this.tableId,
+                        tableCnName: t,
+                        left: "calc(95% - 128px)",
+                        top: "50px",
+                        mainTable: !0,
+                        fields: e.map((t=>({
+                            ...t,
+                            $fieldId: t.id
+                        })))
+                    };
+                    this.nodes.push(a),
+                    this.initSetNode(a, !0, !1)
+                },
+                registerPlumb() {
+                    this.jsPlumb = S().jsPlumb.getInstance({
+                        Container: "v-plumb",
+                        PaintStyle: {
+                            stroke: "#3a8677",
+                            strokeWidth: 1,
+                            cursor: "pointer"
+                        },
+                        Overlays: [["Arrow", {
+                            width: 12,
+                            length: 12,
+                            location: 1
+                        }]],
+                        Connector: ["Straight", {
+                            gap: 1
+                        }],
+                        DragOptions: {
+                            containment: "parent"
+                        },
+                        EndpointStyle: {
+                            radius: 10,
+                            fill: "rgba(0,0,0,0)"
+                        }
+                    }),
+                    this.jsPlumb.importDefaults({
+                        ConnectionsDetachable: !1
+                    }),
+                    this.bindLineMouse(),
+                    this.bindBeforeConnect(),
+                    this.bindConnect()
+                },
+                async drop(t) {
+                    t.preventDefault();
+                    const e = JSON.parse(t.dataTransfer.getData("data"))
+                      , {id: a, dbId: l} = e;
+                    if (this.dbId && l !== this.dbId)
+                        return void this.$message({
+                            type: "info",
+                            message: "只能操作统一数据源下的表"
+                        });
+                    const s = await this.getTableFields(a)
+                      , i = {
+                        ...e
+                    };
+                    i.$nodeId = (0,
+                    $.x0)(),
+                    i.left = `${t.offsetX}px`,
+                    i.top = `${t.offsetY}px`,
+                    i.fields = s.map((t=>({
+                        ...t,
+                        $fieldId: (0,
+                        $.x0)()
+                    }))),
+                    this.nodes.push(i),
+                    this.initSetNode(i, !1, !0)
+                },
+                closeTable(t) {
+                    const {fields: e} = this.nodes[t]
+                      , a = this.jsPlumb.getConnections();
+                    e.forEach((t=>{
+                        this.jsPlumb.deleteEndpoint(t.$fieldId)
+                    }
+                    )),
+                    a.forEach((t=>{
+                        e.some((e=>e.$fieldId === t.sourceId || e.$fieldId === t.targetId)) && this.jsPlumb.deleteConnection(t)
+                    }
+                    )),
+                    this.nodes.splice(t, 1)
+                },
+                async getTableFields(t) {
+                    const e = await (0,
+                    M.getTableDetails)({
+                        dapTableId: t
+                    });
+                    let a = [];
+                    return "0000" === e.code && (a = e.data.dapTableColumnList),
+                    a
+                },
+                allowDrop(t) {
+                    t.preventDefault()
+                },
+                bindBeforeConnect() {
+                    this.jsPlumb.bind("beforeDrop", (t=>{
+                        const e = this.filedCollection.find((e=>e.field.$fieldId === t.sourceId))
+                          , a = this.filedCollection.find((e=>e.field.$fieldId === t.targetId));
+                        return e.node.$nodeId !== a.node.$nodeId
+                    }
+                    ))
+                },
+                bindConnect() {
+                    this.jsPlumb.bind("connection", ((t,e)=>{
+                        const a = t.connection
+                          , l = this.nodes[this.nodes.findIndex((t=>t.$nodeId === a.sourceId))]
+                          , s = this.nodes[this.nodes.findIndex((t=>t.$nodeId === a.targetId))];
+                        this.$emit("connection", l, s, a, e)
+                    }
+                    ))
+                },
+                bindLineMouse() {
+                    this.jsPlumb.bind("mousedown", ((t,e)=>{
+                        0 === e.button && this.$emit("lineClick", t, e),
+                        e.button,
+                        2 === e.button && this.$emit("lineContextmenu", t, e)
+                    }
+                    ))
+                },
+                mousedown(t, e) {
+                    const a = this.nodes[this.nodes.findIndex((t=>t.$nodeId === e))];
+                    0 === t.button && (this.jsPlumb.setDraggable(e, !0),
+                    this.jsPlumb.setSourceEnabled(e, !1),
+                    this.activeNodeId = this.activeNodeId === e ? "" : e,
+                    this.$emit("nodeClick", a, t)),
+                    1 === t.button && (this.jsPlumb.setDraggable(e, !1),
+                    this.jsPlumb.setSourceEnabled(e, !0)),
+                    2 === t.button && (this.jsPlumb.setDraggable(e, !0),
+                    this.jsPlumb.setSourceEnabled(e, !1),
+                    this.$emit("nodeContextmenu", a, t))
+                },
+                contextmenu(t) {
+                    t.preventDefault(),
+                    this.$emit("contextmenu", t)
+                },
+                getNodes() {
+                    return this.nodes.forEach((t=>{
+                        const e = document.getElementById(t.$nodeId);
+                        t.top = `${e.offsetTop}px`,
+                        t.left = `${e.offsetLeft}px`
+                    }
+                    )),
+                    this.nodes
+                },
+                initSetNode(t, e=!1, a=!1) {
+                    this.$nextTick((()=>{
+                        this.jsPlumb.draggable(t.$nodeId),
+                        t.fields.forEach((e=>{
+                            this.filedCollection.push({
+                                field: e,
+                                node: t
+                            })
+                        }
+                        ))
+                    }
+                    ))
+                },
+                initSetField(t, e, a) {
+                    e || this.jsPlumb.makeSource(t, {
+                        endpoint: "Blank",
+                        anchor: ["Left", "Right"]
+                    }),
+                    a || this.jsPlumb.makeTarget(t, {
+                        endpoint: "Blank",
+                        anchor: ["Left", "Right"]
+                    })
+                },
+                initSetConnect(t) {
+                    this.$nextTick((()=>{
+                        this.jsPlumb.connect({
+                            source: t.sourceId,
+                            target: t.targetId,
+                            endpoint: "Dot",
+                            anchor: ["Left", "Right"]
+                        })
+                    }
+                    ))
+                },
+                initPlumbConnect(t, e) {
+                    this.clearPlumb(),
+                    this.$nextTick((()=>{
+                        this.nodes = t,
+                        t.forEach((t=>{
+                            this.initSetNode(t)
+                        }
+                        )),
+                        e.forEach((t=>{
+                            this.initSetConnect(t)
+                        }
+                        ))
+                    }
+                    ))
+                },
+                getConnections() {
+                    return this.jsPlumb.getConnections().map((t=>({
+                        sourceId: t.sourceId,
+                        targetId: t.targetId
+                    })))
+                },
+                clearPlumb() {
+                    this.nodes = [],
+                    this.jsPlumb.deleteEveryConnection(),
+                    this.jsPlumb.deleteEveryEndpoint()
+                },
+                save() {
+                    const t = this.getConnections()
+                      , e = t.map((t=>{
+                        const e = this.filedCollection.find((e=>e.field.$fieldId === t.sourceId))
+                          , a = this.filedCollection.find((e=>e.field.$fieldId === t.targetId));
+                        return {
+                            columnCnName: a.field.columnCnName,
+                            columnEnName: a.field.columnEnName,
+                            columnId: a.field.id,
+                            relationColumnCnName: e.field.columnCnName,
+                            relationColumnEnName: e.field.columnEnName,
+                            relationColumnId: e.field.id,
+                            relationTableId: e.node.id,
+                            relationTableName: e.node.tableCnName,
+                            relationTableResourceName: e.node.dbName,
+                            tableId: a.node.id,
+                            tableName: a.node.tableCnName,
+                            tableResourceName: a.node.dbName
+                        }
+                    }
+                    ))
+                      , a = this.getNodes()
+                      , l = a.map((t=>({
+                        tableId: this.tableId,
+                        relationTableId: t.id,
+                        locationTop: t.top,
+                        locationLeft: t.left
+                    })));
+                    return {
+                        relations: e,
+                        tables: l
+                    }
+                },
+                generateSQL() {
+                    const t = this.getConnections()
+                      , e = []
+                      , a = []
+                      , l = []
+                      , s = [];
+                    t.forEach((t=>{
+                        const a = this.filedCollection.find((e=>e.field.$fieldId === t.sourceId))
+                          , l = this.filedCollection.find((e=>e.field.$fieldId === t.targetId));
+                        s.find((t=>t.$nodeId === a.node.$nodeId)) || s.push(a.node),
+                        s.find((t=>t.$nodeId === l.node.$nodeId)) || s.push(l.node);
+                        const i = s.findIndex((t=>t.$nodeId === a.node.$nodeId))
+                          , o = s.findIndex((t=>t.$nodeId === l.node.$nodeId));
+                        e.push(`t ${i + 1}.${a.field.columnCnName} = t ${o + 1}.${l.field.columnCnName}`)
+                    }
+                    )),
+                    s.forEach(((t,e)=>{
+                        t.fields.forEach((t=>{
+                            a.push(`t ${e + 1}.${t.columnCnName}`)
+                        }
+                        )),
+                        l.push(`${t.tableCnName} AS t ${e + 1}`)
+                    }
+                    ));
+                    const i = `SELECT ${a.join(",\n       ")}\nFROM   ${l.join(",\n       ")}\nWHERE  ${e.join("\n       AND ")}`;
+                    this.$emit("generatorSql", {
+                        sqlText: i,
+                        dbId: this.dbId
+                    })
+                },
+                layout(t, e) {
+                    const a = JSON.parse(B(t, e, this.$refs.vPlumb.clientWidth - 60, this.$refs.vPlumb.clientHeight - 60));
+                    this.clearPlumb();
+                    const l = a.nodes.map((t=>{
+                        const e = {
+                            ...t
+                        };
+                        return e.top = `${t.y}px`,
+                        e.left = `${t.x}px`,
+                        e
+                    }
+                    ))
+                      , s = a.links;
+                    this.initPlumbConnect(l, s)
+                }
+            }
+        }
+          , J = Q
+          , G = (0,
+        b.Z)(J, w, _, !1, null, "99fc8e3c", null)
+          , W = G.exports
+          , H = a(74850)
+          , U = a(2660)
+          , X = a(12125)
+          , Y = {
+            components: {
+                fieldDetail: f,
+                sampleData: D,
+                kinship: W,
+                VElTabs: i.Z,
+                cateDialog: U.Z
+            },
+            data() {
+                return {
+                    activeName: "fieldDetail",
+                    loading: !1,
+                    majorDomainData: [],
+                    companyOptions: [],
+                    dataSourceData: [],
+                    systemSourceData: [],
+                    formData: {
+                        dapTableExpandInfo: {}
+                    },
+                    subLoading: !1,
+                    treeData: [],
+                    collectId: null,
+                    cateVisible: !1
+                }
+            },
+            created() {
+                this.getDict(),
+                this.getDbTableDetail(),
+                this.getTreeData()
+            },
+            methods: {
+                async getDict() {
+                    this.$store.dispatch("getDictData", "major_domain").then((t=>this.majorDomainData = t)),
+                    this.$store.dispatch("getDictData", "data_source").then((t=>this.dataSourceData = t)),
+                    this.$store.dispatch("getDictData", "audit_system_type_children").then((t=>this.systemSourceData = t));
+                    const t = await (0,
+                    X.getQueryList)();
+                    "0000" === t.code && (this.companyOptions = t.data)
+                },
+                format(t) {
+                    const e = [];
+                    return t.forEach((t=>{
+                        this.companyOptions.forEach((a=>{
+                            t === a.id && e.push(a.auditName)
+                        }
+                        ))
+                    }
+                    )),
+                    e.join(",")
+                },
+                async getDbTableDetail() {
+                    const {tableId: t} = this.$route.query;
+                    this.loading = !0;
+                    const e = await (0,
+                    y.tableSelectDetails)({
+                        dapTableId: t,
+                        queryType: "1"
+                    });
+                    this.loading = !1,
+                    "0000" === e.code && (this.formData = {
+                        ...e.data,
+                        dapTableExpandInfo: e.data.dapTableExpandInfo || {}
+                    })
+                },
+                async getTreeData() {
+                    const t = await (0,
+                    y.tableCollectCategorySelect)();
+                    "0000" === t.code && (this.treeData = (0,
+                    H.wT)(t.data))
+                },
+                async affirmCollect(t) {
+                    this.subLoading = !0;
+                    const e = await (0,
+                    y.tableCollectSave)({
+                        dapTableId: t.id,
+                        collectCategoryId: this.collectId
+                    });
+                    this.subLoading = !1,
+                    "0000" === e.code && (this.$message.success("成功"),
+                    this.$refs.popEl.doClose(),
+                    this.getDbTableDetail())
+                },
+                cancelCollect(t) {
+                    this.$confirm("确定要取消收藏吗?", "提示", {
+                        confirmButtonText: "确定",
+                        cancelButtonText: "取消",
+                        type: "warning"
+                    }).then((async()=>{
+                        const e = await (0,
+                        y.tableCollectDelete)({
+                            dapTableId: t.id
+                        });
+                        "0000" === e.code && (this.$message.success("成功"),
+                        this.getDbTableDetail())
+                    }
+                    ))
+                },
+                advAnalysis() {
+                    const {tableId: t} = this.$route.query;
+                    this.$router.push({
+                        path: "/middle/analysis/view",
+                        query: {
+                            tableId: t
+                        }
+                    })
+                },
+                handleApply(t) {
+                    this.$store.dispatch("setApply", t.id)
+                },
+                reApply(t) {
+                    this.$alert("该表已授权，是否再次提交", {
+                        type: "warning",
+                        customClass: "w-100",
+                        callback: e=>{
+                            "confirm" === e && this.handleApply(t)
+                        }
+                    })
+                }
+            }
+        }
+          , K = Y
+          , tt = (0,
+        b.Z)(K, n, r, !1, null, "e417d168", null)
+          , et = tt.exports
+          , at = function() {
+            var t = this
+              , e = t._self._c;
+            return e("div", {
+                staticClass: "h-full"
+            }, [e("at-table", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                attrs: {
+                    "dap-table-id": t.dapTableId,
+                    "auto-load": !1,
+                    "show-query": ""
+                },
+                on: {
+                    "apply-data": t.handleApply
+                }
+            }, [e("el-button", {
+                attrs: {
+                    slot: "handle-left",
+                    size: "mini"
+                },
+                on: {
+                    click: t.advAnalysis
+                },
+                slot: "handle-left"
+            }, [t._v(" 高级分析 ")]), e("div", {
+                attrs: {
+                    slot: "handle-right"
+                },
+                slot: "handle-right"
+            }, [e("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.evaluateVisible = !0
+                    }
+                }
+            }, [t._v(" 数据评价 ")]), "0" === t.formData.authSign ? e("el-button", {
+                attrs: {
+                    type: "text"
+                },
+                on: {
+                    click: t.handleApply
+                }
+            }, [e("i", {
+                staticClass: "fa fa-shopping-cart text-base text-yellow-800"
+            }), e("span", [t._v(" 数据申请")])]) : t._e(), "1" === t.formData.authSign ? e("el-button", {
+                attrs: {
+                    type: "text"
+                },
+                on: {
+                    click: t.reApply
+                }
+            }, [e("i", {
+                staticClass: "fa fa-shopping-cart text-base text-gray-500"
+            }), e("span", {
+                staticClass: "text-gray-500"
+            }, [t._v(" 已授权")])]) : t._e()], 1)], 1), e("evaluate-dialog", {
+                attrs: {
+                    visible: t.evaluateVisible,
+                    "evaluate-info": t.formData.dapTableEvaluation
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.evaluateVisible = e
+                    },
+                    reload: t.getDbTableDetail
+                }
+            })], 1)
+        }
+          , lt = []
+          , st = a(51193)
+          , it = function() {
+            var t = this
+              , e = t._self._c;
+            return e("el-dialog", {
+                attrs: {
+                    width: "580px",
+                    visible: t.dialogVisible,
+                    "close-on-click-modal": !1,
+                    title: "数据评价",
+                    "append-to-body": ""
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.dialogVisible = e
+                    },
+                    open: t.resetForm
+                }
+            }, [e("el-form", {
+                ref: "ruleForm",
+                staticClass: "pr-2",
+                attrs: {
+                    model: t.ruleForm,
+                    rules: t.rules,
+                    "label-width": "100px"
+                }
+            }, [e("el-row", [e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "数据准确度：",
+                    prop: "dataAccuracy"
+                }
+            }, [e("el-rate", {
+                staticClass: "pt-1.5",
+                attrs: {
+                    "allow-half": !1
+                },
+                model: {
+                    value: t.ruleForm.dataAccuracy,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "dataAccuracy", e)
+                    },
+                    expression: "ruleForm.dataAccuracy"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "逻辑清晰度：",
+                    prop: "logicalClarity"
+                }
+            }, [e("el-rate", {
+                staticClass: "pt-1.5",
+                attrs: {
+                    "allow-half": !1
+                },
+                model: {
+                    value: t.ruleForm.logicalClarity,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "logicalClarity", e)
+                    },
+                    expression: "ruleForm.logicalClarity"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "规则适用度：",
+                    prop: "ruleApplicability"
+                }
+            }, [e("el-rate", {
+                staticClass: "pt-1.5",
+                attrs: {
+                    "allow-half": !1
+                },
+                model: {
+                    value: t.ruleForm.ruleApplicability,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "ruleApplicability", e)
+                    },
+                    expression: "ruleForm.ruleApplicability"
+                }
+            })], 1)], 1), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("el-form-item", {
+                attrs: {
+                    label: "实用程度：",
+                    prop: "practical"
+                }
+            }, [e("el-rate", {
+                staticClass: "pt-1.5",
+                attrs: {
+                    "allow-half": !1
+                },
+                model: {
+                    value: t.ruleForm.practical,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "practical", e)
+                    },
+                    expression: "ruleForm.practical"
+                }
+            })], 1)], 1), e("el-col", [e("el-form-item", {
+                attrs: {
+                    label: "使用评价：",
+                    prop: "feedback"
+                }
+            }, [e("el-input", {
+                attrs: {
+                    placeholder: "请输入",
+                    type: "textarea",
+                    rows: "4"
+                },
+                model: {
+                    value: t.ruleForm.feedback,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "feedback", e)
+                    },
+                    expression: "ruleForm.feedback"
+                }
+            })], 1)], 1)], 1)], 1), e("span", {
+                staticClass: "dialog-footer",
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [e("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(e) {
+                        t.dialogVisible = !1
+                    }
+                }
+            }, [t._v("取 消")]), e("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary",
+                    loading: t.loading
+                },
+                on: {
+                    click: t.validateSubmit
+                }
+            }, [t._v(" 提 交 ")])], 1)], 1)
+        }
+          , ot = []
+          , nt = {
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                evaluateInfo: {
+                    type: Object,
+                    default: ()=>{}
+                }
+            },
+            data() {
+                return {
+                    dialogVisible: !1,
+                    loading: !1,
+                    ruleForm: {},
+                    rules: {
+                        dataAccuracy: [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }],
+                        logicalClarity: [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }],
+                        ruleApplicability: [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }],
+                        practical: [{
+                            required: !0,
+                            message: "请选择",
+                            trigger: "change"
+                        }],
+                        feedback: [{
+                            required: !0,
+                            message: "请填写",
+                            trigger: "blur"
+                        }]
+                    }
+                }
+            },
+            watch: {
+                visible(t) {
+                    this.dialogVisible = t
+                },
+                dialogVisible(t) {
+                    this.$emit("update:visible", t)
+                }
+            },
+            methods: {
+                resetForm() {
+                    this.$refs.ruleForm?.resetFields(),
+                    this.ruleForm = {
+                        ...this.evaluateInfo
+                    }
+                },
+                validateSubmit() {
+                    this.$refs.ruleForm.validate((t=>{
+                        if (!t)
+                            return !1;
+                        this.submitData(this.ruleForm)
+                    }
+                    ))
+                },
+                async submitData(t) {
+                    const {tableId: e} = this.$route.query;
+                    t.tableId = e,
+                    this.loading = !0;
+                    const a = await (0,
+                    y.tableEvaluationSave)(t);
+                    this.loading = !1,
+                    "0000" === a.code && (this.$message.success("评价成功"),
+                    this.dialogVisible = !1,
+                    this.$emit("reload"))
+                }
+            }
+        }
+          , rt = nt
+          , dt = (0,
+        b.Z)(rt, it, ot, !1, null, "788578c9", null)
+          , ct = dt.exports
+          , ut = {
+            components: {
+                AtTable: st.Z,
+                evaluateDialog: ct
+            },
+            data() {
+                return {
+                    formData: {
+                        dapTableEvaluation: {}
+                    },
+                    dapTableId: "",
+                    evaluateVisible: !1
+                }
+            },
+            created() {
+                const {tableId: t} = this.$route.query;
+                this.dapTableId = t,
+                this.getDbTableDetail()
+            },
+            methods: {
+                async getDbTableDetail() {
+                    this.loading = !0;
+                    const t = await (0,
+                    y.tableSelectDetails)({
+                        dapTableId: this.dapTableId,
+                        queryType: "1"
+                    });
+                    this.loading = !1,
+                    "0000" === t.code && (this.formData = t.data)
+                },
+                advAnalysis() {
+                    const {tableId: t} = this.$route.query;
+                    this.$router.push({
+                        path: "/middle/analysis/view",
+                        query: {
+                            tableId: t
+                        }
+                    })
+                },
+                handleApply() {
+                    this.$store.dispatch("setApply", this.dapTableId)
+                },
+                reApply() {
+                    this.$alert("该表已授权，是否再次提交", {
+                        type: "warning",
+                        customClass: "w-100",
+                        callback: t=>{
+                            "confirm" === t && this.handleApply()
+                        }
+                    })
+                }
+            }
+        }
+          , mt = ut
+          , pt = (0,
+        b.Z)(mt, at, lt, !1, null, "85a17268", null)
+          , bt = pt.exports
+          , ht = {
+            name: "DataManageResourceDetail",
+            components: {
+                VElTabs: i.Z,
+                ViaContent: o.Z,
+                baseInfo: et,
+                dataInfo: bt
+            },
+            data() {
+                return {
+                    tabsActive: "baseInfo",
+                    isShow: !1,
+                    helpGuide: "",
+                    tableName: ""
+                }
+            },
+            created() {
+                this.getDbTableDetail(),
+                this.tableName = this.$route.query.tableName
+            },
+            methods: {
+                async getDbTableDetail() {
+                    const {tableId: t} = this.$route.query
+                      , e = await (0,
+                    y.tableSelectDetails)({
+                        dapTableId: t,
+                        queryType: "1"
+                    });
+                    if ("0000" === e.code && e.data.dapTableExpandInfo) {
+                        const {helpGuide: t} = e.data.dapTableExpandInfo;
+                        this.helpGuide = t
+                    }
+                },
+                goBack() {
+                    this.closeView(this.$route)
+                }
+            }
+        }
+          , ft = ht
+          , gt = (0,
+        b.Z)(ft, l, s, !1, null, "344c0fe0", null)
+          , vt = gt.exports
+    },
+    70691: function(t, e, a) {
+        a.d(e, {
+            x0: function() {
+                return l
+            }
+        });
+        a(1439),
+        a(87585),
+        a(55315);
+        let l = (t=21)=>crypto.getRandomValues(new Uint8Array(t)).reduce(((t,e)=>(e &= 63,
+        t += e < 36 ? e.toString(36) : e < 62 ? (e - 26).toString(36).toUpperCase() : e > 62 ? "-" : "_",
+        t)), "")
+    }
+}]);

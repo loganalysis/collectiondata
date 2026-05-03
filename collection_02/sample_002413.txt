@@ -1,0 +1,116 @@
+.login-html {
+    background: url(/static/img/new_login_bj2x.8e7fc24a.png) 50%;
+    min-height: 100%;
+    margin: auto;
+    background-size: 100%;
+    position: relative
+}
+
+.login-html .log-body {
+    position: absolute;
+    width: 1200px;
+    height: 706px;
+    top: 50%;
+    margin-top: -353px;
+    left: 50%;
+    margin-left: -600px
+}
+
+.login-html .log-body .login-img {
+    float: left;
+    display: block;
+    width: 740px;
+    height: 100%;
+    background: url(/static/img/new_login_ck2x.56fb2b2d.png) no-repeat 50%;
+    background-size: 100%;
+    border-radius: 20px 0 0 20px;
+    position: relative
+}
+
+.login-html .log-body .login-img .login-img-icon {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.login-html .log-body .login-img .login-icon {
+    position: absolute;
+    left: 44px;
+    top: 56px;
+    width: 250px;
+    height: 79px
+}
+
+.login-html .log-body .login-img .login-icon img {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.login-html .log-body .login {
+    display: inline-block;
+    width: 460px;
+    height: 100%;
+    background: #fff;
+    border-radius: 0 20px 20px 0
+}
+
+.login-html .log-body .login h1 {
+    padding-top: 101px;
+    padding-bottom: 81px;
+    text-align: center;
+    font-size: 30px;
+    color: #028d71;
+    font-weight: 700
+}
+
+.login-html .log-body .login .login_form {
+    width: 367px;
+    height: 100%;
+    margin: 0 auto
+}
+
+.login-html .log-body .login .el-input {
+    border-bottom: 1px solid #9bd4c9
+}
+
+.login-html .log-body .login .el-input i {
+    color: #028d71;
+    font-size: 20px
+}
+
+.login-html .log-body .login .el-input .el-input__inner {
+    border: 0;
+    padding-left: 54px;
+    font-size: 16px
+}
+
+.login-html .log-body .login .login-password {
+    margin-bottom: 50px
+}
+
+.login-html .log-body .login .login-button {
+    font-size: 18px;
+    margin-bottom: 36px
+}
+
+.login-html .log-body .login .login-name {
+    margin-bottom: 55px
+}
+
+.login-html .log-body .login .checked-password {
+    font-size: 16px;
+    margin-bottom: 26px
+}
+
+.login-html .log-body .login .forgetPwd {
+    text-align: center;
+    font-size: 14px;
+    color: #028d71;
+    font-weight: 400
+}
+
+.login-html .log-body .login .el-form-item__error {
+    padding-top: 5px;
+    left: 55px
+}

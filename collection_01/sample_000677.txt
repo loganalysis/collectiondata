@@ -1,0 +1,1 @@
+.btn-color-1{color:white;background-color:#FF6666;}.btn-color-2{color:white;background-color:#339933;}.btn-color-3{color:white;background-color:#6666FF;}

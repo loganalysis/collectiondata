@@ -1,0 +1,65 @@
+{
+	"code":"0000",
+	"data":[
+		{
+			"createDate":"2023-09-19 09:50:40",
+			"createUser":"<REDACTED_CREATEUSER>",
+			"def1":"",
+			"dictDesc":"",
+			"dictLabel":"审计所需资料",
+			"dictSort":1,
+			"dictStatus":"0",
+			"dictType":"information_purpose",
+			"dictValue":"1",
+			"id":"HASH_REDACTED",
+			"isLeaf":false,
+			"leafFlag":"1",
+			"parentId":"0",
+			"sign":"",
+			"sysFlag":"0",
+			"updateDate":null,
+			"updateUser":"<REDACTED_UPDATEUSER>"
+		},
+		{
+			"createDate":"2023-09-19 09:50:56",
+			"createUser":"<REDACTED_CREATEUSER>",
+			"def1":"",
+			"dictDesc":"",
+			"dictLabel":"整改佐证资料",
+			"dictSort":10,
+			"dictStatus":"0",
+			"dictType":"information_purpose",
+			"dictValue":"2",
+			"id":"HASH_REDACTED",
+			"isLeaf":false,
+			"leafFlag":"1",
+			"parentId":"0",
+			"sign":"",
+			"sysFlag":"0",
+			"updateDate":null,
+			"updateUser":"<REDACTED_UPDATEUSER>"
+		},
+		{
+			"createDate":"2023-09-19 09:51:07",
+			"createUser":"<REDACTED_CREATEUSER>",
+			"def1":"",
+			"dictDesc":"",
+			"dictLabel":"其他资料",
+			"dictSort":20,
+			"dictStatus":"0",
+			"dictType":"information_purpose",
+			"dictValue":"3",
+			"id":"HASH_REDACTED",
+			"isLeaf":false,
+			"leafFlag":"1",
+			"parentId":"0",
+			"sign":"",s
+			"sysFlag":"0",
+			"updateDate":null,
+			"updateUser":"<REDACTED_UPDATEUSER>"
+		}
+	],
+	"details":"",
+	"message":"成功",
+	"success":true
+}

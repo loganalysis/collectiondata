@@ -1,0 +1,20 @@
+<!doctype html><html lang=""><head><meta charset="utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="/static/favicon.ico"/><link rel="stylesheet" href="/static/js/outdated-browser-rework/style.min.css"/><style>#buttonUpdateBrowser {
+        display: none !important;
+      }</style><script src="/static/js/outdated-browser-rework/index.min.js"></script><script>outdatedBrowserRework({
+        browserSupport: {
+          Chrome: 80,
+          Firefox: 72,
+          IE: false,
+        },
+        messages: {
+          zh: {
+            outOfDate: "请使用谷歌浏览器80及以上版本打开",
+            update: {
+              web: "如有问题请联系运维人员",
+            },
+            url: "https://example.invalid/REDACTED_URL",
+            callToAction: "现在升级",
+            close: "关闭",
+          },
+        },
+      });</script><title>数智审计 | 审计实时监督风险管控系统</title><script defer="defer" src="/static/js/chunk-vendors.5a87b6da.js"></script><script defer="defer" src="/static/js/app.5bcceefd.js"></script><link href="/static/css/chunk-vendors.feb733d9.css" rel="stylesheet"><link href="/static/css/app.f226d46e.css" rel="stylesheet"></head><body><div id="app"></div><div id="outdated"></div></body></html>

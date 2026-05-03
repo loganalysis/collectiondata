@@ -1,0 +1,875 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[4374], {
+    24625: function(e, t, i) {
+        i.d(t, {
+            Z: function() {
+                return f
+            }
+        });
+        var a = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", {
+                directives: [{
+                    name: "el-drag-dialog",
+                    rawName: "v-el-drag-dialog"
+                }],
+                attrs: {
+                    visible: e.dialogVisible,
+                    title: "保存疑点",
+                    width: "600px",
+                    "append-to-body": "",
+                    "destroy-on-close": "",
+                    "close-on-click-modal": !1
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.dialogVisible = t
+                    },
+                    open: e.open
+                }
+            }, [e.dialogVisible ? t("div", {
+                staticClass: "rule-form-contain"
+            }, [t("el-form", {
+                ref: "ruleForm",
+                attrs: {
+                    model: e.ruleForm,
+                    rules: e.rules,
+                    size: "small",
+                    "label-width": "95px"
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    label: "所属项目",
+                    prop: "projectId"
+                }
+            }, [t("el-select", {
+                staticClass: "w-full",
+                attrs: {
+                    placeholder: "请选择"
+                },
+                on: {
+                    change: e.getProject
+                },
+                model: {
+                    value: e.ruleForm.projectId,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "projectId", t)
+                    },
+                    expression: "ruleForm.projectId"
+                }
+            }, e._l(e.projectList, (function(e) {
+                return t("el-option", {
+                    key: e.id,
+                    attrs: {
+                        label: e.name,
+                        value: e.id
+                    }
+                })
+            }
+            )), 1)], 1), t("el-form-item", {
+                attrs: {
+                    label: "审计年度",
+                    prop: "auditYear"
+                }
+            }, [t("el-date-picker", {
+                staticStyle: {
+                    width: "100%"
+                },
+                attrs: {
+                    size: "mini",
+                    type: "year",
+                    "value-format": "yyyy",
+                    clearable: !1,
+                    disabled: ""
+                },
+                model: {
+                    value: e.ruleForm.auditYear,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "auditYear", t)
+                    },
+                    expression: "ruleForm.auditYear"
+                }
+            })], 1), t("el-form-item", {
+                attrs: {
+                    label: "被审计单位",
+                    prop: "auditUnitName"
+                }
+            }, [t("el-input", {
+                attrs: {
+                    clearable: "",
+                    disabled: ""
+                },
+                model: {
+                    value: e.ruleForm.auditUnitName,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "auditUnitName", t)
+                    },
+                    expression: "ruleForm.auditUnitName"
+                }
+            })], 1), t("el-form-item", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "itemId"
+                }
+            }, [t("span", [e._v(e._s(e.ruleForm.itemName))]), t("el-button", {
+                staticClass: "pl-4",
+                attrs: {
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: function(t) {
+                        e.itemVisible = !0
+                    }
+                }
+            }, [e._v(" 选择 ")])], 1), t("el-form-item", {
+                attrs: {
+                    label: "疑点标题",
+                    prop: "title"
+                }
+            }, [t("el-input", {
+                attrs: {
+                    clearable: ""
+                },
+                model: {
+                    value: e.ruleForm.title,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "title", t)
+                    },
+                    expression: "ruleForm.title"
+                }
+            })], 1), t("el-form-item", {
+                attrs: {
+                    label: "索引号",
+                    prop: "indexNum"
+                }
+            }, [t("el-input", {
+                attrs: {
+                    clearable: ""
+                },
+                model: {
+                    value: e.ruleForm.indexNum,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "indexNum", t)
+                    },
+                    expression: "ruleForm.indexNum"
+                }
+            })], 1), t("el-form-item", {
+                attrs: {
+                    label: "疑点描述",
+                    prop: "description"
+                }
+            }, [t("el-input", {
+                attrs: {
+                    type: "textarea",
+                    rows: "4"
+                },
+                model: {
+                    value: e.ruleForm.description,
+                    callback: function(t) {
+                        e.$set(e.ruleForm, "description", t)
+                    },
+                    expression: "ruleForm.description"
+                }
+            })], 1)], 1)], 1) : e._e(), t("span", {
+                staticClass: "dialog-footer",
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [t("el-button", {
+                attrs: {
+                    loading: e.loading,
+                    icon: "el-icon-close",
+                    size: "mini"
+                },
+                on: {
+                    click: function(t) {
+                        return e.handleClose()
+                    }
+                }
+            }, [e._v("取 消")]), t("el-button", {
+                attrs: {
+                    loading: e.loading,
+                    icon: "el-icon-check",
+                    size: "mini",
+                    type: "primary"
+                },
+                on: {
+                    click: function(t) {
+                        return e.validateSubmit(e.ruleForm)
+                    }
+                }
+            }, [e._v("确 定")])], 1), t("itemDialog", {
+                attrs: {
+                    visible: e.itemVisible,
+                    "audit-project-id": e.ruleForm.projectId
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.itemVisible = t
+                    },
+                    change: e.getData
+                }
+            })], 1)
+        }
+          , s = []
+          , l = i(67279)
+          , r = i(74850)
+          , n = i(20537)
+          , o = i(96696)
+          , d = i(22608)
+          , u = i(73874)
+          , c = {
+            name: "SaveDoubt",
+            components: {
+                itemDialog: u.Z
+            },
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                params: {
+                    type: Object,
+                    default: null
+                },
+                columns: {
+                    type: Array,
+                    default: ()=>[]
+                },
+                dbId: {
+                    type: String,
+                    default: ""
+                },
+                sqlText: {
+                    type: String,
+                    default: ""
+                },
+                resultList: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    unitTree: [],
+                    itemTree: [],
+                    ruleFormAuditItem: {},
+                    treeDepartmentProp: {
+                        value: "id",
+                        label: "auditName",
+                        children: "children"
+                    },
+                    ruleForm: {},
+                    rules: {
+                        title: [{
+                            required: !0,
+                            message: "请输入疑点标题",
+                            trigger: "blur"
+                        }],
+                        projectId: [{
+                            required: !0,
+                            message: "请选择项目",
+                            trigger: "change"
+                        }],
+                        itemId: [{
+                            required: !0,
+                            message: "请选择审计事项",
+                            trigger: "blur"
+                        }],
+                        description: [{
+                            required: !0,
+                            max: 150,
+                            message: "请输入不超过150个字符",
+                            trigger: "change"
+                        }]
+                    },
+                    projectList: [],
+                    itemVisible: !1
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(e) {
+                        this.$emit("update:visible", e)
+                    }
+                }
+            },
+            created() {
+                this.findAuditItem(),
+                this.getUnitTree(),
+                this.getList()
+            },
+            methods: {
+                open() {
+                    this.ruleForm = {
+                        description: this.params.auditRule ? (0,
+                        n.nY)(this.params.auditRule) : `共 ${this.resultList.length}条记录`
+                    }
+                },
+                async getList() {
+                    const e = await (0,
+                    d.auditProjectAuditPage)({
+                        current: 1,
+                        size: 999,
+                        data: {}
+                    });
+                    if ("0000" === e.code) {
+                        const {content: t} = e.data;
+                        this.projectList = t.filter((e=>"1" === e.projectStatus))
+                    }
+                },
+                getProject(e) {
+                    const t = this.projectList.find((t=>t.id === e));
+                    this.ruleForm.auditYear = t.auditYear,
+                    this.ruleForm.auditUnitName = t.auditedUnitName
+                },
+                getData(e) {
+                    this.ruleForm = {
+                        ...this.ruleForm,
+                        itemId: e.id,
+                        itemName: `${e.jointName}-${e.content}`,
+                        title: e.content,
+                        indexNum: e.jointName.split("-")[0]
+                    }
+                },
+                nodeClick(e) {
+                    e.id && this.$refs.ruleForm.clearValidate("itemId")
+                },
+                changeAuditedUnitId(e) {
+                    e.id && this.$refs.ruleForm.clearValidate("auditUnitId")
+                },
+                async findAuditItem() {
+                    const e = await (0,
+                    o.findAuditItemAll)();
+                    "0000" === e.code && (this.itemTree = (0,
+                    r.yy)((0,
+                    r.wT)(e.data), "orderNo", "desc"))
+                },
+                async getUnitTree() {
+                    this.unitTree = await this.$store.dispatch("problem/getUnitTree")
+                },
+                validateSubmit(e) {
+                    this.$refs.ruleForm.validate((async t=>{
+                        if (!t)
+                            return !1;
+                        this.submit(e)
+                    }
+                    ))
+                },
+                async submit(e) {
+                    this.loading = !0;
+                    const t = {
+                        ...e,
+                        auditType: 0,
+                        resultList: this.resultList,
+                        dbId: this.dbId,
+                        sqlText: this.sqlText
+                    };
+                    this.params.dapTableId && (t.tableId = this.params.dapTableId),
+                    this.params.intermediateTableId && (t.intermediateTableId = this.params.intermediateTableId),
+                    this.params.auditMethodId && (t.methodId = this.params.auditMethodId),
+                    t.columnList = this.columns,
+                    t.resultList = this.resultList.map((e=>{
+                        const t = {};
+                        return this.columns.forEach((i=>{
+                            t[i.showName] = e[i.columnName]
+                        }
+                        )),
+                        t
+                    }
+                    ));
+                    const i = await (0,
+                    l.doubtSave)(t);
+                    "0000" === i.code && (this.$message({
+                        message: "操作成功",
+                        type: "success"
+                    }),
+                    this.handleClose()),
+                    this.loading = !1
+                },
+                handleClose() {
+                    this.dialogVisible = !1
+                }
+            }
+        }
+          , m = c
+          , h = i(1001)
+          , p = (0,
+        h.Z)(m, a, s, !1, null, "c2fb276c", null)
+          , f = p.exports
+    },
+    26198: function(e, t, i) {
+        i.d(t, {
+            Z: function() {
+                return c
+            }
+        });
+        var a = function() {
+            var e = this
+              , t = e._self._c;
+            return e.showTree ? t("el-tree", e._g(e._b({
+                ref: "treeEl",
+                staticClass: "v-el-tree",
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({node: i, data: a}) {
+                        return [e._t("default", (function() {
+                            return [t("span", {
+                                staticClass: "custom-tree-node",
+                                attrs: {
+                                    title: i.label
+                                }
+                            }, [e._v(" " + e._s(i.label))])]
+                        }
+                        ), {
+                            node: i,
+                            data: a
+                        })]
+                    }
+                }], null, !0)
+            }, "el-tree", e.$attrs, !1), e.$listeners)) : e._e()
+        }
+          , s = [];
+        const l = ["setCurrentKey", "setChecked", "append", "remove", "getCheckedNodes"]
+          , r = {};
+        l.forEach((e=>{
+            r[e] = function() {
+                return this.$refs.treeEl[e](...arguments)
+            }
+        }
+        ));
+        var n = {
+            data() {
+                return {
+                    showTree: !0
+                }
+            },
+            methods: {
+                ...r,
+                async reload() {
+                    this.showTree = !1,
+                    await this.$nextTick(),
+                    this.showTree = !0
+                }
+            }
+        }
+          , o = n
+          , d = i(1001)
+          , u = (0,
+        d.Z)(o, a, s, !1, null, "393c921b", null)
+          , c = u.exports
+    },
+    73874: function(e, t, i) {
+        i.d(t, {
+            Z: function() {
+                return h
+            }
+        });
+        var a = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", {
+                attrs: {
+                    "close-on-click-modal": !1,
+                    visible: e.dialogVisible,
+                    title: "审计事项",
+                    "destroy-on-close": "",
+                    "append-to-body": "",
+                    width: "900px"
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.dialogVisible = t
+                    },
+                    open: function(t) {
+                        return e.getTreeAll()
+                    }
+                }
+            }, [t("div", {
+                staticClass: "h-130 flex overflow-hidden"
+            }, [t("div", {
+                staticClass: "w-60 h-full pr-2 flex-shrink-0 overflow-auto"
+            }, [t("div", {
+                staticClass: "px-4"
+            }, [t("el-input", {
+                attrs: {
+                    placeholder: "搜索",
+                    clearable: ""
+                },
+                model: {
+                    value: e.filterText,
+                    callback: function(t) {
+                        e.filterText = t
+                    },
+                    expression: "filterText"
+                }
+            })], 1), t("div", {
+                staticClass: "jee-h1-title"
+            }, [e._v(" 审计事项分类 ")]), t("v-el-tree", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }],
+                ref: "tree",
+                attrs: {
+                    "node-key": "id",
+                    "default-expanded-keys": e.defaultExpandKey,
+                    data: e.treeData,
+                    props: {
+                        label: "name"
+                    },
+                    "filter-node-method": e.filterNode
+                },
+                on: {
+                    "node-click": e.nodeClick
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({node: i, data: a}) {
+                        return t("span", {
+                            attrs: {
+                                title: a.name
+                            }
+                        }, [t("span", [t("i", {
+                            class: i.level < 2 ? "el-icon-folder-opened" : "el-icon-document"
+                        }), e._v(" " + e._s(a.name) + " ")])])
+                    }
+                }])
+            })], 1), t("div", {
+                staticClass: "h-full flex-1 pb-1"
+            }, [t("el-form", {
+                ref: "form",
+                staticClass: "jee-search-form",
+                attrs: {
+                    model: e.searchForm,
+                    inline: ""
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    label: "审计内容："
+                }
+            }, [t("el-input", {
+                attrs: {
+                    placeholder: "请填写",
+                    size: "mini",
+                    clearable: ""
+                },
+                model: {
+                    value: e.searchForm.content,
+                    callback: function(t) {
+                        e.$set(e.searchForm, "content", t)
+                    },
+                    expression: "searchForm.content"
+                }
+            })], 1), t("el-form-item", [t("el-button", {
+                attrs: {
+                    type: "primary",
+                    size: "mini"
+                },
+                on: {
+                    click: function(t) {
+                        return e.query(e.searchForm)
+                    }
+                }
+            }, [e._v(" 查询 ")]), t("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: e.resetForm
+                }
+            }, [e._v(" 重置 ")])], 1)], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }]
+            }, [t("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                ref: "tableEl",
+                staticClass: "w-full",
+                attrs: {
+                    data: e.tableData,
+                    size: "mini",
+                    "row-key": "id",
+                    stripe: "",
+                    border: "",
+                    height: "100%"
+                },
+                on: {
+                    "current-change": t=>e.currentRow = t
+                }
+            }, [t("el-table-column", {
+                attrs: {
+                    align: "center",
+                    width: "45"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: i}) {
+                        return [t("el-radio", {
+                            staticClass: "el-radio-label-hidden",
+                            attrs: {
+                                value: e.currentRow.id === i.id,
+                                label: !0
+                            }
+                        })]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    type: "index",
+                    width: "55",
+                    align: "center",
+                    label: "序号"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "jointName",
+                    label: "审计事项",
+                    width: "200"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "content",
+                    label: "审计内容"
+                }
+            })], 1)], 1), t("el-pagination", {
+                attrs: {
+                    "current-page": e.pagination.current,
+                    "page-sizes": e.pagination.sizes,
+                    "page-size": e.pagination.size,
+                    total: e.pagination.totalElements,
+                    background: "",
+                    layout: "total, sizes, prev, pager, next, jumper",
+                    small: ""
+                },
+                on: {
+                    "size-change": e.sizeChange,
+                    "current-change": e.pageChange
+                }
+            })], 1)]), t("span", {
+                attrs: {
+                    slot: "footer"
+                },
+                slot: "footer"
+            }, [t("el-button", {
+                attrs: {
+                    size: "mini"
+                },
+                on: {
+                    click: function(t) {
+                        e.dialogVisible = !1
+                    }
+                }
+            }, [e._v("取消")]), t("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary",
+                    loading: e.subLoading
+                },
+                on: {
+                    click: function(t) {
+                        return e.submit()
+                    }
+                }
+            }, [e._v("确定")])], 1)])
+        }
+          , s = []
+          , l = (i(57658),
+        i(74850))
+          , r = i(86107)
+          , n = i(62179)
+          , o = i(26198)
+          , d = {
+            components: {
+                VElTree: o.Z
+            },
+            mixins: [r.Z],
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                auditProjectId: {
+                    type: String,
+                    default: ""
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    subLoading: !1,
+                    filterText: "",
+                    treeData: [],
+                    itemMangeId: "",
+                    tableData: [],
+                    currentRow: {},
+                    defaultExpandKey: []
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(e) {
+                        this.$emit("update:visible", e)
+                    }
+                }
+            },
+            watch: {
+                filterText(e) {
+                    this.$refs.tree.$refs.treeEl.filter(e)
+                }
+            },
+            methods: {
+                filterNode(e, t) {
+                    return !e || -1 !== t.name.indexOf(e)
+                },
+                async getTreeAll() {
+                    const e = await (0,
+                    n.auditItemInfoInfoList)({
+                        auditProjectId: this.auditProjectId
+                    });
+                    if ("0000" === e.code) {
+                        this.treeData = (0,
+                        l.wT)(e.data);
+                        const t = this.treeData[0]?.children[0].id;
+                        t && (this.defaultExpandKey.push(t),
+                        this.$nextTick((()=>{
+                            this.$refs.tree.setCurrentKey(t)
+                        }
+                        )),
+                        this.itemMangeId = t,
+                        this.query())
+                    }
+                },
+                nodeClick(e, t) {
+                    2 === t.level && (e.id && "0" !== e.id ? this.itemMangeId = e.id : this.itemMangeId = "",
+                    this.query())
+                },
+                async getTableData(e=this.searchForm) {
+                    const {current: t, size: i} = this.pagination;
+                    this.loading = !0;
+                    const a = await (0,
+                    n.auditItemInfoInfoContentPage)({
+                        current: t,
+                        size: i,
+                        data: {
+                            ...e,
+                            status: "1",
+                            itemMangeId: this.itemMangeId,
+                            auditProjectId: this.auditProjectId
+                        }
+                    });
+                    if (this.loading = !1,
+                    "0000" === a.code) {
+                        const {totalElements: e, content: t} = a.data;
+                        this.pagination = {
+                            ...this.pagination,
+                            totalElements: e
+                        },
+                        this.tableData = t
+                    }
+                },
+                async submit() {
+                    if (!this.currentRow.id)
+                        return this.$message.warning("请选择数据"),
+                        !1;
+                    this.dialogVisible = !1,
+                    this.$emit("change", this.currentRow)
+                }
+            }
+        }
+          , u = d
+          , c = i(1001)
+          , m = (0,
+        c.Z)(u, a, s, !1, null, "1c095094", null)
+          , h = m.exports
+    },
+    98002: function(e, t, i) {
+        var a = i(8499)
+          , s = i(67279);
+        t.Z = {
+            data() {
+                return {
+                    dapProps: null,
+                    tableColumn: [],
+                    selectRows: [],
+                    saveDoubtVisible: !1,
+                    executeEnSqlText: ""
+                }
+            },
+            methods: {
+                selectChange(e) {
+                    this.selectRows = e
+                },
+                beginLoading() {
+                    this.$refs.tableAnalysis ? this.$refs.tableAnalysis.beginLoading() : this.$nextTick((()=>{
+                        this.$refs.tableAnalysis.beginLoading()
+                    }
+                    ))
+                },
+                clearSelection() {
+                    this.$refs.tableAnalysis && this.$refs.tableAnalysis.clearSelection()
+                },
+                handleSaveDoubt() {
+                    this.tableColumn = this.$refs.tableAnalysis.getTableColumn(),
+                    this.executeEnSqlText = this.$refs.tableAnalysis.getEnExecuteSqlText(),
+                    this.saveDoubtVisible = !0
+                },
+                async downloadResult(e, t, i={}) {
+                    if (this.noAuth)
+                        return a.Message.closeAll(),
+                        void this.$message({
+                            type: "info",
+                            message: "暂无权限，请进行数据申请"
+                        });
+                    const l = this.$refs.tableAnalysis.getTableColumn()
+                      , r = {
+                        auditVo: i,
+                        dataColumnList: l.filter((e=>"1" === e.showFlag)),
+                        dataType: "select" === e ? 1 : 0
+                    };
+                    if ("select" === e) {
+                        if (!this.selectRows.length)
+                            return void this.$message({
+                                type: "warning",
+                                message: "请勾选导出数据"
+                            });
+                        r.dataRowList = this.selectRows
+                    } else
+                        r.auditVo.dbId = this.dbId,
+                        r.auditVo.sqlText = this.$refs.tableAnalysis.getExecuteSqlText();
+                    "excel" === t && (0,
+                    s.downloadExcelResult)(r),
+                    "access" === t && (0,
+                    s.downloadAccessResult)(r),
+                    this.$message({
+                        message: "正在导出中...",
+                        type: "info",
+                        duration: 2e3
+                    })
+                },
+                handleApply() {
+                    const e = this.noAuthTable.map((e=>e.tableId)).join();
+                    this.$store.dispatch("setApply", e)
+                }
+            }
+        }
+    }
+}]);

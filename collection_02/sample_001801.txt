@@ -1,0 +1,602 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[2675], {
+    62675: function(t, e, i) {
+        i.r(e),
+        i.d(e, {
+            default: function() {
+                return u
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("via-content", [e("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }, {
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: t.loading,
+                    expression: "loading"
+                }]
+            }, [e("el-row", {
+                attrs: {
+                    gutter: 20
+                }
+            }, [e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 审计事项： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.jointName) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 审计内容： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.content) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 传统审计方法： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.traditionMethod) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 数字化审计方法： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.digitalizeMethod) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 法规依据： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.legalBasis) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 所需查阅资料： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.information) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 涉及业务系统： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.getDictLabel(t.ruleForm.involveSys, "audit_system_type_children")) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 是否必审： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, ["0" === t.ruleForm.isMust ? e("span", [t._v("否")]) : t._e(), "1" === t.ruleForm.isMust ? e("span", [t._v("是")]) : t._e()])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 是否属于重大政策落实： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, ["0" === t.ruleForm.isImportent ? e("span", [t._v("否")]) : t._e(), "1" === t.ruleForm.isImportent ? e("span", [t._v("是")]) : t._e()])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 是否延伸县公司： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, ["0" === t.ruleForm.isExtend ? e("span", [t._v("否")]) : t._e(), "1" === t.ruleForm.isExtend ? e("span", [t._v("是")]) : t._e()])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, ["1" === t.ruleForm.isExtend ? e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 延伸县公司方式： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.getDictLabel(t.ruleForm.extendWay, "extend_way")) + " ")])]) : t._e()]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 是否属于审计案例： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, ["0" === t.ruleForm.isCase ? e("span", [t._v("否")]) : t._e(), "1" === t.ruleForm.isCase ? e("span", [t._v("是")]) : t._e()])])]), e("el-col", {
+                attrs: {
+                    span: 16
+                }
+            }, [e("div", {
+                staticClass: "pb-4"
+            }, [e("el-radio-group", {
+                model: {
+                    value: t.radio,
+                    callback: function(e) {
+                        t.radio = e
+                    },
+                    expression: "radio"
+                }
+            }, [e("el-radio-button", {
+                attrs: {
+                    label: "one"
+                }
+            }, [t._v(" 关联审计资料 ")]), e("el-radio-button", {
+                attrs: {
+                    label: "two"
+                }
+            }, [t._v(" 关联模型 ")]), e("el-radio-button", {
+                attrs: {
+                    label: "three"
+                }
+            }, [t._v(" 关联问题分类 ")])], 1)], 1), "one" === t.radio ? e("div", [e("el-table", {
+                ref: "oneEl",
+                staticClass: "w-full h-50",
+                attrs: {
+                    data: t.ruleForm.informationList,
+                    size: "mini",
+                    border: "",
+                    height: "100%"
+                }
+            }, [e("el-table-column", {
+                attrs: {
+                    type: "index",
+                    width: "55",
+                    align: "center",
+                    label: "序号"
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "name",
+                    label: "资料名称",
+                    "show-overflow-tooltip": ""
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({row: i}) {
+                        return [e("span", {
+                            staticClass: "text-primary-500 border-b border-primary cursor-pointer",
+                            on: {
+                                click: function(e) {
+                                    t.temInfo = i,
+                                    t.detailVisible = !0
+                                }
+                            }
+                        }, [t._v(" " + t._s(i.name) + " ")])]
+                    }
+                }], null, !1, 1525659825)
+            }), e("el-table-column", {
+                attrs: {
+                    label: "资料提供形式",
+                    "show-overflow-tooltip": ""
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({row: e}) {
+                        return [t._v(" " + t._s(t.getDictLabel(e.provideWay, "information_provide_way")) + " ")]
+                    }
+                }], null, !1, 3913080148)
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "remark",
+                    label: "资料说明",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    label: "资料用途",
+                    prop: "purpose",
+                    "show-overflow-tooltip": ""
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({row: e}) {
+                        return [t._v(" " + t._s(t.getDictLabel(e.purpose, "information_purpose")) + " ")]
+                    }
+                }], null, !1, 1458350667)
+            })], 1)], 1) : t._e(), "two" === t.radio ? e("div", [e("el-table", {
+                ref: "twoEl",
+                staticClass: "w-full h-50",
+                attrs: {
+                    data: t.ruleForm.methodList,
+                    size: "mini",
+                    border: "",
+                    height: "100%"
+                }
+            }, [e("el-table-column", {
+                attrs: {
+                    type: "index",
+                    width: "55",
+                    align: "center",
+                    label: "序号"
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    label: "模型名称",
+                    "show-overflow-tooltip": ""
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({row: i}) {
+                        return [e("span", {
+                            staticClass: "text-primary-500 border-b border-primary cursor-pointer",
+                            on: {
+                                click: function(e) {
+                                    return t.goDetail("/analysis-model/factory/detail", i.id)
+                                }
+                            }
+                        }, [t._v(" " + t._s(i.auditMethodName) + " ")])]
+                    }
+                }], null, !1, 1426508516)
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "auditMethodCode",
+                    label: "模型编码",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "auditMethodCategoryName",
+                    label: "模型类型",
+                    "show-overflow-tooltip": ""
+                }
+            })], 1)], 1) : t._e(), "three" === t.radio ? e("div", [e("el-table", {
+                ref: "threeEl",
+                staticClass: "w-full h-50",
+                attrs: {
+                    data: t.ruleForm.categoryContentList,
+                    size: "mini",
+                    border: "",
+                    height: "100%"
+                }
+            }, [e("el-table-column", {
+                attrs: {
+                    type: "index",
+                    width: "55",
+                    align: "center",
+                    label: "序号"
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "jointName",
+                    label: "问题分类",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "name",
+                    label: "底稿问题名称",
+                    "show-overflow-tooltip": ""
+                },
+                scopedSlots: t._u([{
+                    key: "default",
+                    fn: function({row: i}) {
+                        return [e("span", {
+                            staticClass: "text-primary-500 border-b border-primary cursor-pointer",
+                            on: {
+                                click: function(e) {
+                                    return t.goDetail("/audit-data/problem-classification/detail", i.id)
+                                }
+                            }
+                        }, [t._v(" " + t._s(i.name) + " ")])]
+                    }
+                }], null, !1, 952379474)
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "content",
+                    label: "问题表现形式",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "opinion",
+                    label: "审计意见建议",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "standard",
+                    label: "整改验收标准",
+                    "show-overflow-tooltip": ""
+                }
+            }), e("el-table-column", {
+                attrs: {
+                    prop: "materials",
+                    label: "整改佐证材料",
+                    "show-overflow-tooltip": ""
+                }
+            })], 1)], 1) : t._e()])], 1)], 1), e("div", {
+                staticClass: "pt-4"
+            }, [e("el-button", {
+                attrs: {
+                    type: "default"
+                },
+                on: {
+                    click: t.handleReturn
+                }
+            }, [t._v(" 返回 ")])], 1), e("detail-dialog", {
+                attrs: {
+                    visible: t.detailVisible,
+                    "tem-info": t.temInfo
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.detailVisible = e
+                    }
+                }
+            })], 1)
+        }
+          , a = []
+          , s = (i(57658),
+        i(61613))
+          , o = i(62179)
+          , r = i(19199)
+          , d = {
+            name: "AuditDataAuditMatterDetail",
+            components: {
+                detailDialog: r.Z
+            },
+            mixins: [s.Z],
+            data() {
+                return {
+                    loading: !1,
+                    ruleForm: {},
+                    radio: "one",
+                    detailVisible: !1,
+                    temInfo: {}
+                }
+            },
+            watch: {
+                radio(t) {
+                    this.selectTable = [],
+                    this.$nextTick((()=>{
+                        this.$refs[`${t}El`]?.doLayout()
+                    }
+                    ))
+                }
+            },
+            created() {
+                this.loadDict(["information_provide_way", "audit_system_type_children", "extend_way", "information_purpose"]);
+                const {id: t} = this.$route.query;
+                t && this.getDetail(t)
+            },
+            methods: {
+                async getDetail(t) {
+                    this.loading = !0;
+                    const e = await (0,
+                    o.auditItemInfoInfoContentDetail)({
+                        id: t
+                    });
+                    this.loading = !1,
+                    "0000" === e.code && (this.ruleForm = e.data)
+                },
+                handleReturn() {
+                    this.jumpRouterView(this.$route, {
+                        path: "/audit-data/audit-matter"
+                    })
+                },
+                goDetail(t, e) {
+                    this.$router.push({
+                        path: t,
+                        query: {
+                            id: e
+                        }
+                    })
+                }
+            }
+        }
+          , n = d
+          , c = i(1001)
+          , m = (0,
+        c.Z)(n, l, a, !1, null, "0f7baace", null)
+          , u = m.exports
+    },
+    19199: function(t, e, i) {
+        i.d(e, {
+            Z: function() {
+                return m
+            }
+        });
+        var l = function() {
+            var t = this
+              , e = t._self._c;
+            return e("el-dialog", {
+                attrs: {
+                    "close-on-click-modal": !1,
+                    visible: t.dialogVisible,
+                    title: "资料信息",
+                    "destroy-on-close": "",
+                    width: "800px"
+                },
+                on: {
+                    "update:visible": function(e) {
+                        t.dialogVisible = e
+                    },
+                    open: t.resetForm
+                }
+            }, [e("div", {}, [e("el-row", {
+                attrs: {
+                    gutter: 20
+                }
+            }, [e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 资料名称： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.name) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 资料提供形式： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.getDictLabel(t.ruleForm.provideWay, "information_provide_way")) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 资料用途： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.getDictLabel(t.ruleForm.purpose, "information_purpose")) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 资料说明： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.remark) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 状态： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, ["1" === t.ruleForm.status ? e("span", [t._v("生效")]) : t._e(), "2" === t.ruleForm.status ? e("span", [t._v("失效")]) : t._e()])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 创建人： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.createUserName) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 创建时间： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.createDate) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 更新人： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.updateUserName) + " ")])])]), e("el-col", {
+                attrs: {
+                    span: 12
+                }
+            }, [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 更新时间： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [t._v(" " + t._s(t.ruleForm.updateDate) + " ")])])]), e("el-col", [e("div", {
+                staticClass: "detail-item"
+            }, [e("div", {
+                staticClass: "detail-item-label"
+            }, [t._v(" 样例附件： ")]), e("div", {
+                staticClass: "detail-item-content"
+            }, [e("ViaUploadFile", t._b({
+                model: {
+                    value: t.ruleForm.fileList,
+                    callback: function(e) {
+                        t.$set(t.ruleForm, "fileList", e)
+                    },
+                    expression: "ruleForm.fileList"
+                }
+            }, "ViaUploadFile", {
+                disabled: !0,
+                drag: !1,
+                multiple: !0,
+                isShowTip: !1,
+                isCanPreview: !1,
+                isCanDownload: !0,
+                isCanDelete: !1,
+                showTip: !1,
+                fileSize: 20,
+                fileType: ["jpg", "png", "doc", "docx", "xls", "xlsx", "zip"]
+            }, !1))], 1)])])], 1)], 1)])
+        }
+          , a = []
+          , s = i(61613)
+          , o = i(61234)
+          , r = {
+            components: {
+                ViaUploadFile: o.Z
+            },
+            mixins: [s.Z],
+            props: {
+                visible: {
+                    type: Boolean,
+                    default: !1
+                },
+                temInfo: {
+                    type: Object,
+                    default: ()=>{}
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    ruleForm: {},
+                    rules: {
+                        name: [{
+                            required: !0,
+                            message: "请填写",
+                            trigger: "blur"
+                        }]
+                    }
+                }
+            },
+            computed: {
+                dialogVisible: {
+                    get() {
+                        return this.visible
+                    },
+                    set(t) {
+                        this.$emit("update:visible", t)
+                    }
+                }
+            },
+            created() {
+                this.loadDict(["information_provide_way", "information_purpose"])
+            },
+            methods: {
+                resetForm() {
+                    this.ruleForm = {
+                        ...this.temInfo,
+                        fileList: this.temInfo.sysFileList.map((t=>({
+                            ...t,
+                            name: t.fileName
+                        })))
+                    }
+                }
+            }
+        }
+          , d = r
+          , n = i(1001)
+          , c = (0,
+        n.Z)(d, l, a, !1, null, "cf0db952", null)
+          , m = c.exports
+    }
+}]);

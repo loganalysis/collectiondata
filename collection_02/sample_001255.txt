@@ -1,0 +1,2590 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[6475], {
+    98298: function(e, t, a) {
+        a.r(t),
+        a.d(t, {
+            default: function() {
+                return ie
+            }
+        });
+        var s = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-content", [t("v-el-tabs", {
+                attrs: {
+                    "tab-position": "top",
+                    "single-mode": ""
+                },
+                on: {
+                    "tab-click": e.onTabClick
+                },
+                model: {
+                    value: e.tabActiveName,
+                    callback: function(t) {
+                        e.tabActiveName = t
+                    },
+                    expression: "tabActiveName"
+                }
+            }, [t("el-tab-pane", {
+                attrs: {
+                    label: "待整改",
+                    name: "todo"
+                }
+            }), t("el-tab-pane", {
+                attrs: {
+                    label: "整改中",
+                    name: "run",
+                    lazy: ""
+                }
+            }), t("el-tab-pane", {
+                attrs: {
+                    label: "已整改",
+                    name: "done",
+                    lazy: ""
+                }
+            })], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }]
+            }, [t(e.tabActiveName, {
+                tag: "component"
+            })], 1)], 1)
+        }
+          , l = []
+          , i = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                staticClass: "h-full",
+                attrs: {
+                    "search-data": e.searchData,
+                    "auto-load": !0
+                },
+                on: {
+                    "update:searchData": function(t) {
+                        e.searchData = t
+                    },
+                    "update:search-data": function(t) {
+                        e.searchData = t
+                    },
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "search",
+                    fn: function({model: a, query: s, reset: l}) {
+                        return [t("ProblemSearchForm", {
+                            staticClass: "mt-4",
+                            attrs: {
+                                data: a
+                            },
+                            on: {
+                                query: s,
+                                reset: l
+                            }
+                        }), t("div", {
+                            staticClass: "actions-bar flex items-center space-x-2"
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "primary",
+                                plain: !1,
+                                size: "mini"
+                            },
+                            on: {
+                                click: e.handleIssueDialog
+                            }
+                        }, [e._v(" 问题下发 ")]), t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            },
+                            on: {
+                                click: e.handleTransferDialog
+                            }
+                        }, [e._v(" 问题移交 ")]), t("CommonActions", {
+                            on: {
+                                success: e.handleQuery
+                            }
+                        }), t("div", {
+                            staticClass: "px-4"
+                        }, [t("div", {
+                            staticClass: "w-px bg-gray-300 h-7"
+                        })]), t("SuperviseDialogTrigger", {
+                            attrs: {
+                                data: e.selectedProblems,
+                                reload: e.handleQuery
+                            }
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            }
+                        }, [e._v(" 挂号督办 ")])], 1), t("el-button", {
+                            attrs: {
+                                type: "default",
+                                size: "mini",
+                                disabled: !e.selectedProblems.length,
+                                title: "请选中想要删除的问题"
+                            },
+                            on: {
+                                click: e.handleRemoves
+                            }
+                        }, [e._v(" 删除问题 ")]), t("div", {
+                            staticClass: "px-4"
+                        }, [t("div", {
+                            staticClass: "w-px bg-gray-300 h-7"
+                        })]), t("el-dropdown", {
+                            attrs: {
+                                size: "mini"
+                            },
+                            on: {
+                                command: e.handleExports
+                            }
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            }
+                        }, [e._v(" 批量导出"), t("i", {
+                            staticClass: "el-icon-arrow-down el-icon--right"
+                        })]), t("el-dropdown-menu", {
+                            attrs: {
+                                slot: "dropdown"
+                            },
+                            slot: "dropdown"
+                        }, [t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportSelectedData"
+                            }
+                        }, [e._v(" 导出选中数据 ")]), t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportAllData"
+                            }
+                        }, [e._v(" 导出全部数据 ")])], 1)], 1)], 1)]
+                    }
+                }, {
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }, {
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }]
+            }, [e.tableData.length ? t("v-el-collapse", {
+                ref: "vElCollapseEl",
+                attrs: {
+                    "arrow-left": !1,
+                    "header-height": "40px",
+                    accordion: ""
+                },
+                model: {
+                    value: e.collapseActiveName,
+                    callback: function(t) {
+                        e.collapseActiveName = t
+                    },
+                    expression: "collapseActiveName"
+                }
+            }, e._l(e.tableData, (function(a, s) {
+                return t("el-collapse-item", {
+                    key: a.id,
+                    attrs: {
+                        name: a.id
+                    },
+                    scopedSlots: e._u([{
+                        key: "title",
+                        fn: function() {
+                            return [t("div", {
+                                staticClass: "flex items-center w-full"
+                            }, [t("div", {
+                                staticClass: "flex-none mr-4",
+                                on: {
+                                    click: function(e) {
+                                        e.stopPropagation()
+                                    }
+                                }
+                            }, [t("el-checkbox", {
+                                attrs: {
+                                    value: a.selected,
+                                    indeterminate: a.indeterminate
+                                },
+                                on: {
+                                    input: function(t) {
+                                        return e.handleCheckbox(a, s)
+                                    }
+                                }
+                            })], 1), t("div", {
+                                staticClass: "flex-1 w-0 truncate pr-8"
+                            }, [t("span", {}, [e._v("审计年度： " + e._s(a.auditYear))]), t("span", {
+                                staticClass: "ml-4"
+                            }, [e._v("审计项目名称： " + e._s(a.projectName))])])])]
+                        },
+                        proxy: !0
+                    }], null, !0)
+                }, [e.collapseActiveName.includes(a.id) ? t("ProblemTable", {
+                    ref: "problemTableEl",
+                    refInFor: !0,
+                    attrs: {
+                        "auto-load": !0,
+                        params: {
+                            ...e.searchData,
+                            projectName: a.projectName,
+                            auditYear: a.auditYear
+                        },
+                        "all-selected": a.selected
+                    },
+                    on: {
+                        loaded: ()=>a.loaded = !0,
+                        checkbox: (t,s)=>e.handleSubCheckbox(t, a, s)
+                    },
+                    model: {
+                        value: a.problems,
+                        callback: function(t) {
+                            e.$set(a, "problems", t)
+                        },
+                        expression: "item.problems"
+                    }
+                }) : e._e()], 1)
+            }
+            )), 1) : t("el-empty", {})], 1), t("TransferDialog", e._b({
+                attrs: {
+                    visible: e.transferDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.transferDialogProps, "visible", t)
+                    },
+                    success: e.handleQuery
+                }
+            }, "TransferDialog", e.transferDialogProps, !1)), t("IssueDialog", e._b({
+                attrs: {
+                    visible: e.issueDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.issueDialogProps, "visible", t)
+                    },
+                    success: e.handleQuery
+                }
+            }, "IssueDialog", e.issueDialogProps, !1))], 1)
+        }
+          , n = []
+          , o = a(95703)
+          , r = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                attrs: {
+                    "auto-load": e.autoLoad
+                },
+                on: {
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination px-4 py-4"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("v-el-table", e._g(e._b({
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, "v-el-table", {
+                border: !0,
+                stripe: !0,
+                size: "mini",
+                rowKey: "id",
+                ...e.$attrs,
+                data: e.tableData
+            }, !1), e.$listeners), [e.$listeners["checkbox"] ? t("el-table-column", {
+                attrs: {
+                    align: "center",
+                    width: "50"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a, $index: s}) {
+                        return [t("el-checkbox", {
+                            attrs: {
+                                value: a.selected
+                            },
+                            on: {
+                                input: function(t) {
+                                    return e.handleCheckbox(a, s)
+                                }
+                            }
+                        })]
+                    }
+                }], null, !1, 998226518)
+            }) : e._e(), t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "manuscriptCode",
+                    label: "底稿编号",
+                    width: "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "",
+                    label: "问题状态",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [a.status ? t("el-tag", {
+                            attrs: {
+                                type: "success",
+                                size: "mini"
+                            }
+                        }, [e._v(" " + e._s(e.$showDictLabel("problemStatusDict", a.status)) + " ")]) : e._e()]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "操作",
+                    align: "center",
+                    width: "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [e._v(" 问题详情 ")]), "0" === a.status ? t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleEdit(a)
+                                }
+                            }
+                        }, [e._v(" 编辑问题 ")]) : e._e()]
+                    }
+                }])
+            })], 1)], 1)
+        }
+          , c = []
+          , d = (a(57658),
+        a(73547))
+          , u = {
+            components: {
+                RiskLevelDot: d.Z
+            },
+            model: {
+                prop: "data",
+                event: "change"
+            },
+            props: {
+                params: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                },
+                allSelected: {
+                    type: Boolean,
+                    default: !1
+                },
+                autoLoad: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    loading: !1
+                }
+            },
+            computed: {
+                tableData() {
+                    return this.data
+                }
+            },
+            methods: {
+                async query() {
+                    await this.$nextTick(),
+                    this.$refs.viaListEl.query()
+                },
+                handleEdit(e) {
+                    this.$router.push({
+                        path: "/problem/import/edit",
+                        query: {
+                            ...this.$redirect.from(),
+                            id: e.id
+                        }
+                    })
+                },
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    })
+                },
+                handleCheckbox(e, t) {
+                    this.$emit("checkbox", e, t)
+                },
+                async getTableData(e) {
+                    const {pagination: t, handler: a} = e
+                      , s = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.params,
+                            status: "1"
+                        }
+                    };
+                    this.loading = !0;
+                    const l = await this.$req.problemManagementThisProblem({
+                        ...s
+                    });
+                    if (this.loading = !1,
+                    "0000" === l.code) {
+                        const {content: e, totalElements: t} = l.data;
+                        this.$emit("change", e.map((e=>({
+                            ...e,
+                            selected: !!this.allSelected
+                        })))),
+                        this.$emit("loaded", !0),
+                        a.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , p = u
+          , m = a(1001)
+          , h = (0,
+        m.Z)(p, r, c, !1, null, null, null)
+          , b = h.exports
+          , f = a(52890)
+          , g = a(22609)
+          , v = a(12603)
+          , y = function() {
+            var e = this
+              , t = e._self._c;
+            return t("div", {}, [t("div", {
+                on: {
+                    click: e.handleDialog
+                }
+            }, [e._t("default")], 2), t("IndexDialog", e._g(e._b({
+                attrs: {
+                    visible: e.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        e.visible = t
+                    },
+                    success: e.reload
+                }
+            }, "IndexDialog", {
+                ...e.$attrs,
+                data: e.filterData
+            }, !1), e.$listeners))], 1)
+        }
+          , w = []
+          , _ = a(25459)
+          , k = {
+            components: {
+                IndexDialog: _.Z
+            },
+            props: {
+                reload: {
+                    type: Function,
+                    default: ()=>()=>{}
+                },
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    visible: !1,
+                    filterData: []
+                }
+            },
+            methods: {
+                async handleDialog() {
+                    this.data.length ? (this.filterData = this.data.filter((e=>e)),
+                    this.visible = !0) : this.$message({
+                        type: "info",
+                        message: "请先选中问题"
+                    })
+                }
+            }
+        }
+          , D = k
+          , x = (0,
+        m.Z)(D, y, w, !1, null, null, null)
+          , $ = x.exports
+          , C = {
+            name: "ProblemImport",
+            components: {
+                ProblemSearchForm: o.Z,
+                ProblemTable: b,
+                TransferDialog: f.Z,
+                IssueDialog: v.Z,
+                CommonActions: g.Z,
+                SuperviseDialogTrigger: $
+            },
+            data() {
+                return {
+                    loading: !1,
+                    searchData: {},
+                    collapseActiveName: "",
+                    tableData: [],
+                    transferDialogProps: {
+                        visible: !1
+                    },
+                    issueDialogProps: {
+                        visible: !1
+                    }
+                }
+            },
+            computed: {
+                selectedProblems() {
+                    return this.tableData.flatMap((e=>e.problems)).filter((e=>e.selected))
+                }
+            },
+            watch: {
+                async tableData() {
+                    const e = this.tableData[0];
+                    this.collapseActiveName = "",
+                    e && (await this.$nextTick(),
+                    this.collapseActiveName = e.id)
+                }
+            },
+            methods: {
+                async handleIssueDialog() {
+                    const e = this.selectedProblems.filter((e=>"0" === e.status && "0" === e.isTurnOver));
+                    e.length ? (e.length < this.selectedProblems.length && await this.$message.warning("检测到存在已下发的问题, 已自动剔除"),
+                    this.issueDialogProps = {
+                        visible: !0,
+                        data: e
+                    }) : this.$message.warning("问题已下发或正在审核中，请重新选择")
+                },
+                async handleRemoves() {
+                    const e = this.selectedProblems.filter((e=>"0" === e.status && "0" === e.isTurnOver));
+                    if (!e.length)
+                        return void this.$message.warning("问题已下发或正在审核中，请重新选择");
+                    e.length < this.selectedProblems.length && await this.$message.warning("检测到存在已下发的问题, 已自动剔除");
+                    const t = e.map((e=>e.id));
+                    try {
+                        await this.$confirm("确定要删除选中的问题吗?", "提示", {
+                            confirmButtonText: "确定",
+                            cancelButtonText: "取消",
+                            type: "warning"
+                        })
+                    } catch (s) {
+                        return
+                    }
+                    const {code: a} = await this.$req.problemBatchDelete(t);
+                    "0000" === a && (this.$message({
+                        type: "success",
+                        message: "删除成功!"
+                    }),
+                    this.handleQuery())
+                },
+                async handleTransferDialog() {
+                    const e = this.selectedProblems;
+                    e.length ? this.transferDialogProps = {
+                        visible: !0,
+                        data: e
+                    } : await this.$message({
+                        type: "info",
+                        message: "请先选择需要移交的问题"
+                    })
+                },
+                async handleExports(e) {
+                    let t;
+                    const a = this.$message({
+                        message: "导出中请稍后...",
+                        duration: 0
+                    });
+                    switch (e) {
+                    case "exportSelectedData":
+                        {
+                            const e = {
+                                idList: this.selectedProblems.map((e=>e.id)),
+                                paramList: this.tableData.filter((e=>e.selected)).map((e=>({
+                                    auditYear: e.auditYear,
+                                    projectName: e.projectName
+                                }))),
+                                status: "1"
+                            };
+                            if (!e.idList.length && !e.paramList.length)
+                                return a.close(),
+                                void this.$message.warning("请先选择要导出的问题");
+                            t = await this.$req.problemManagementThisProblemExport(e)
+                        }
+                        break;
+                    case "exportAllData":
+                        t = await this.$req.problemManagementThisProblemExport({
+                            status: "1"
+                        });
+                        break
+                    }
+                    a.close(),
+                    "0000" === t.code && this.$message({
+                        type: "success",
+                        message: "导出成功"
+                    })
+                },
+                handleCheckbox(e) {
+                    e.selected = !e.selected,
+                    e.problems.forEach((t=>{
+                        t.selected = e.selected
+                    }
+                    )),
+                    e.indeterminate = !1
+                },
+                handleSubCheckbox(e, t) {
+                    e.selected = !e.selected;
+                    const a = t.problems.every((e=>e.selected))
+                      , s = t.problems.some((e=>e.selected));
+                    a ? (t.selected = !0,
+                    t.indeterminate = !1) : s ? (t.selected = !1,
+                    t.indeterminate = !0) : (t.selected = !1,
+                    t.indeterminate = !1)
+                },
+                handleQuery() {
+                    this.$refs.viaListEl.query()
+                },
+                packData(e) {
+                    const t = e;
+                    return {
+                        ...t
+                    }
+                },
+                async getTableData(e) {
+                    const {pagination: t, search: a, handler: s} = e
+                      , l = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.packData(a),
+                            status: "1"
+                        }
+                    };
+                    this.loading = !0;
+                    const i = await this.$req.problemManagementThisProjectName({
+                        ...l
+                    });
+                    if (this.loading = !1,
+                    "0000" === i.code) {
+                        const {content: e, totalElements: t} = i.data;
+                        this.tableData = e.map((e=>({
+                            ...e,
+                            id: e.id,
+                            problems: [],
+                            loaded: !1,
+                            indeterminate: !1,
+                            selected: !1
+                        }))),
+                        s.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , S = C
+          , P = (0,
+        m.Z)(S, i, n, !1, null, null, null)
+          , I = P.exports
+          , T = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                staticClass: "h-full",
+                attrs: {
+                    "search-data": e.searchData,
+                    "auto-load": !0
+                },
+                on: {
+                    "update:searchData": function(t) {
+                        e.searchData = t
+                    },
+                    "update:search-data": function(t) {
+                        e.searchData = t
+                    },
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "search",
+                    fn: function({model: a, query: s, reset: l}) {
+                        return [t("ProblemSearchForm", {
+                            staticClass: "mt-4",
+                            attrs: {
+                                data: a
+                            },
+                            on: {
+                                query: s,
+                                reset: l
+                            }
+                        }), t("div", {
+                            staticClass: "actions-bar flex items-center space-x-2"
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            },
+                            on: {
+                                click: e.handleRecall
+                            }
+                        }, [e._v(" 问题召回 ")]), t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            },
+                            on: {
+                                click: e.handleTransferDialog
+                            }
+                        }, [e._v(" 问题移交 ")]), t("el-dropdown", {
+                            attrs: {
+                                size: "mini"
+                            },
+                            on: {
+                                command: e.handleExports
+                            }
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            }
+                        }, [e._v(" 批量导出"), t("i", {
+                            staticClass: "el-icon-arrow-down el-icon--right"
+                        })]), t("el-dropdown-menu", {
+                            attrs: {
+                                slot: "dropdown"
+                            },
+                            slot: "dropdown"
+                        }, [t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportSelectedData"
+                            }
+                        }, [e._v(" 导出选中数据 ")]), t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportAllData"
+                            }
+                        }, [e._v(" 导出全部数据 ")])], 1)], 1)], 1)]
+                    }
+                }, {
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }, {
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }]
+            }, [e.tableData.length ? t("v-el-collapse", {
+                ref: "vElCollapseEl",
+                attrs: {
+                    "arrow-left": !1,
+                    "header-height": "40px",
+                    accordion: ""
+                },
+                model: {
+                    value: e.collapseActiveName,
+                    callback: function(t) {
+                        e.collapseActiveName = t
+                    },
+                    expression: "collapseActiveName"
+                }
+            }, e._l(e.tableData, (function(a, s) {
+                return t("el-collapse-item", {
+                    key: a.id,
+                    attrs: {
+                        name: a.id
+                    },
+                    scopedSlots: e._u([{
+                        key: "title",
+                        fn: function() {
+                            return [t("div", {
+                                staticClass: "flex items-center w-full"
+                            }, [t("div", {
+                                staticClass: "flex-none mr-4",
+                                on: {
+                                    click: function(e) {
+                                        e.stopPropagation()
+                                    }
+                                }
+                            }, [t("el-checkbox", {
+                                attrs: {
+                                    value: a.selected,
+                                    indeterminate: a.indeterminate
+                                },
+                                on: {
+                                    input: function(t) {
+                                        return e.handleCheckbox(a, s)
+                                    }
+                                }
+                            })], 1), t("div", {
+                                staticClass: "flex-1 w-0 truncate pr-8"
+                            }, [t("span", {}, [e._v("审计年度： " + e._s(a.auditYear))]), t("span", {
+                                staticClass: "ml-4"
+                            }, [e._v("审计项目名称： " + e._s(a.projectName))])])])]
+                        },
+                        proxy: !0
+                    }], null, !0)
+                }, [e.collapseActiveName.includes(a.id) ? t("ProblemTable", {
+                    ref: "problemTableEl",
+                    refInFor: !0,
+                    attrs: {
+                        "auto-load": !0,
+                        params: {
+                            ...e.searchData,
+                            projectName: a.projectName,
+                            auditYear: a.auditYear
+                        },
+                        "all-selected": a.selected
+                    },
+                    on: {
+                        loaded: ()=>a.loaded = !0,
+                        checkbox: (t,s)=>e.handleSubCheckbox(t, a, s)
+                    },
+                    model: {
+                        value: a.problems,
+                        callback: function(t) {
+                            e.$set(a, "problems", t)
+                        },
+                        expression: "item.problems"
+                    }
+                }) : e._e()], 1)
+            }
+            )), 1) : t("el-empty", {})], 1), t("TransferDialog", e._b({
+                attrs: {
+                    visible: e.transferDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.transferDialogProps, "visible", t)
+                    },
+                    success: e.handleQuery
+                }
+            }, "TransferDialog", e.transferDialogProps, !1))], 1)
+        }
+          , N = []
+          , L = a(26468)
+          , E = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                attrs: {
+                    "auto-load": e.autoLoad
+                },
+                on: {
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination px-4 py-4"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("v-el-table", e._g(e._b({
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, "v-el-table", {
+                border: !0,
+                stripe: !0,
+                size: "mini",
+                rowKey: "id",
+                ...e.$attrs,
+                data: e.tableData
+            }, !1), e.$listeners), [e.$listeners["checkbox"] ? t("el-table-column", {
+                attrs: {
+                    align: "center",
+                    width: "50"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a, $index: s}) {
+                        return [t("el-checkbox", {
+                            attrs: {
+                                value: a.selected
+                            },
+                            on: {
+                                input: function(t) {
+                                    return e.handleCheckbox(a, s)
+                                }
+                            }
+                        })]
+                    }
+                }], null, !1, 998226518)
+            }) : e._e(), t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "manuscriptCode",
+                    label: "底稿编号",
+                    width: "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "",
+                    label: "问题状态",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [a.status ? t("el-tag", {
+                            attrs: {
+                                type: "success",
+                                size: "mini"
+                            }
+                        }, [e._v(" " + e._s(e.$showDictLabel("problemStatusDict", a.status)) + " ")]) : e._e()]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "操作",
+                    align: "center",
+                    width: "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [e._v(" 问题详情 ")]), t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleFlowInfo(a.transferData)
+                                }
+                            }
+                        }, [e._v(" 审核详情 ")])]
+                    }
+                }])
+            })], 1), t("WorkFlowInfoDialog", e._b({
+                attrs: {
+                    "business-title": "问题基本情况",
+                    visible: e.workFlowInfoDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.workFlowInfoDialogProps, "visible", t)
+                    }
+                }
+            }, "WorkFlowInfoDialog", e.workFlowInfoDialogProps, !1))], 1)
+        }
+          , A = []
+          , z = a(53643)
+          , q = {
+            components: {
+                RiskLevelDot: d.Z,
+                WorkFlowInfoDialog: z.Z
+            },
+            model: {
+                prop: "data",
+                event: "change"
+            },
+            props: {
+                params: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                },
+                allSelected: {
+                    type: Boolean,
+                    default: !1
+                },
+                autoLoad: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    workFlowInfoDialogProps: {
+                        visible: !1
+                    }
+                }
+            },
+            computed: {
+                tableData() {
+                    return this.data
+                }
+            },
+            methods: {
+                async query() {
+                    await this.$nextTick(),
+                    this.$refs.viaListEl.query()
+                },
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    })
+                },
+                handleFlowInfo(e) {
+                    const t = e.processInsId;
+                    t && (this.workFlowInfoDialogProps = {
+                        visible: !0,
+                        title: "审核详情",
+                        params: {
+                            processInstanceId: t,
+                            id: e.id
+                        }
+                    })
+                },
+                handleCheckbox(e, t) {
+                    this.$emit("checkbox", e, t)
+                },
+                async getTableData(e) {
+                    const {pagination: t, handler: a} = e
+                      , s = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.params,
+                            status: "5"
+                        }
+                    };
+                    this.loading = !0;
+                    const l = await this.$req.problemManagementThisProblem({
+                        ...s
+                    });
+                    if (this.loading = !1,
+                    "0000" === l.code) {
+                        const {content: e, totalElements: t} = l.data;
+                        this.$emit("change", e.map((e=>({
+                            ...e,
+                            transferData: e.turnOver || {},
+                            selected: !!this.allSelected
+                        })))),
+                        this.$emit("loaded", !0),
+                        a.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , F = q
+          , j = (0,
+        m.Z)(F, E, A, !1, null, null, null)
+          , Z = j.exports
+          , M = {
+            name: "ProblemImport",
+            components: {
+                ProblemSearchForm: o.Z,
+                ProblemTable: Z,
+                TransferDialog: f.Z
+            },
+            data() {
+                return {
+                    loading: !1,
+                    searchData: {
+                        rectifyStatus: "1"
+                    },
+                    collapseActiveName: "",
+                    tableData: [],
+                    transferDialogProps: {
+                        visible: !1
+                    }
+                }
+            },
+            computed: {
+                selectedProblems() {
+                    return this.tableData.flatMap((e=>e.problems)).filter((e=>e.selected))
+                }
+            },
+            watch: {
+                async tableData() {
+                    const e = this.tableData[0];
+                    this.collapseActiveName = "",
+                    e && (await this.$nextTick(),
+                    this.collapseActiveName = e.id)
+                }
+            },
+            methods: {
+                async handleRecall() {
+                    const e = (0,
+                    L.Z)(this.selectedProblems);
+                    if (!e.length)
+                        return void this.$message.info("请先选中问题");
+                    const t = e.filter((e=>"4" !== e.status));
+                    if (this.selectedProblems.forEach((e=>{
+                        "4" === e.status && (e.selected = !1)
+                    }
+                    )),
+                    !t.length)
+                        return void this.$message.info("没有可以进行召回的问题, 请重新选择");
+                    t.length < e.length && await this.$message.info("存在无法召回的问题, 已自动去除");
+                    try {
+                        await this.$confirm("此操作将召回所选中的问题, 是否继续?", "提示", {
+                            confirmButtonText: "确定",
+                            cancelButtonText: "取消",
+                            type: "warning"
+                        })
+                    } catch (l) {
+                        return
+                    }
+                    const a = {
+                        idList: t.map((e=>e.id))
+                    }
+                      , s = await this.$req.problemRecall(a);
+                    "0000" === s.code && (this.$message.success("操作成功"),
+                    this.handleQuery())
+                },
+                async handleTransferDialog() {
+                    const e = this.selectedProblems;
+                    e.length ? this.transferDialogProps = {
+                        visible: !0,
+                        data: e
+                    } : await this.$message({
+                        type: "info",
+                        message: "请先选择需要移交的问题"
+                    })
+                },
+                async handleExports(e) {
+                    let t;
+                    const a = this.$message({
+                        message: "导出中请稍后...",
+                        duration: 0
+                    });
+                    switch (e) {
+                    case "exportSelectedData":
+                        {
+                            const e = {
+                                status: "5",
+                                idList: this.selectedProblems.map((e=>e.id)),
+                                paramList: this.tableData.filter((e=>e.selected)).map((e=>({
+                                    auditYear: e.auditYear,
+                                    projectName: e.projectName
+                                })))
+                            };
+                            if (!e.idList.length && !e.paramList.length)
+                                return a.close(),
+                                void this.$message.warning("请先选择要导出的问题");
+                            t = await this.$req.problemManagementThisProblemExport(e)
+                        }
+                        break;
+                    case "exportAllData":
+                        t = await this.$req.problemManagementThisProblemExport({
+                            status: "5"
+                        });
+                        break
+                    }
+                    a.close(),
+                    "0000" === t.code && this.$message({
+                        type: "success",
+                        message: "导出成功"
+                    })
+                },
+                handleCheckbox(e) {
+                    e.selected = !e.selected,
+                    e.problems.forEach((t=>{
+                        t.selected = e.selected
+                    }
+                    )),
+                    e.indeterminate = !1
+                },
+                handleSubCheckbox(e, t) {
+                    e.selected = !e.selected;
+                    const a = t.problems.every((e=>e.selected))
+                      , s = t.problems.some((e=>e.selected));
+                    a ? (t.selected = !0,
+                    t.indeterminate = !1) : s ? (t.selected = !1,
+                    t.indeterminate = !0) : (t.selected = !1,
+                    t.indeterminate = !1)
+                },
+                handleQuery() {
+                    this.$refs.viaListEl.query()
+                },
+                packData(e) {
+                    const t = e;
+                    return {
+                        ...t
+                    }
+                },
+                async getTableData(e) {
+                    const {pagination: t, search: a, handler: s} = e
+                      , l = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.packData(a),
+                            status: "5"
+                        }
+                    };
+                    this.loading = !0;
+                    const i = await this.$req.problemManagementThisProjectName({
+                        ...l
+                    });
+                    if (this.loading = !1,
+                    "0000" === i.code) {
+                        const {content: e, totalElements: t} = i.data;
+                        this.tableData = e.map((e=>({
+                            ...e,
+                            id: e.id,
+                            problems: [],
+                            loaded: !1,
+                            indeterminate: !1,
+                            selected: !1
+                        }))),
+                        s.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , O = M
+          , R = (0,
+        m.Z)(O, T, N, !1, null, null, null)
+          , Y = R.exports
+          , B = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                staticClass: "h-full",
+                attrs: {
+                    "search-data": e.searchData,
+                    "auto-load": !0
+                },
+                on: {
+                    "update:searchData": function(t) {
+                        e.searchData = t
+                    },
+                    "update:search-data": function(t) {
+                        e.searchData = t
+                    },
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "search",
+                    fn: function({model: a, query: s, reset: l}) {
+                        return [t("ProblemSearchForm", {
+                            staticClass: "mt-4",
+                            attrs: {
+                                data: a
+                            },
+                            on: {
+                                query: s,
+                                reset: l
+                            }
+                        }), t("div", {
+                            staticClass: "actions-bar flex items-center space-x-2"
+                        }, [t("el-dropdown", {
+                            attrs: {
+                                size: "mini"
+                            },
+                            on: {
+                                command: e.handleExports
+                            }
+                        }, [t("el-button", {
+                            attrs: {
+                                type: "default",
+                                plain: !1,
+                                size: "mini"
+                            }
+                        }, [e._v(" 批量导出"), t("i", {
+                            staticClass: "el-icon-arrow-down el-icon--right"
+                        })]), t("el-dropdown-menu", {
+                            attrs: {
+                                slot: "dropdown"
+                            },
+                            slot: "dropdown"
+                        }, [t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportSelectedData"
+                            }
+                        }, [e._v(" 导出选中数据 ")]), t("el-dropdown-item", {
+                            attrs: {
+                                command: "exportAllData"
+                            }
+                        }, [e._v(" 导出全部数据 ")])], 1)], 1)], 1)]
+                    }
+                }, {
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }, {
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }]
+            }, [e.tableData.length ? t("v-el-collapse", {
+                ref: "vElCollapseEl",
+                attrs: {
+                    "arrow-left": !1,
+                    "header-height": "40px",
+                    accordion: ""
+                },
+                model: {
+                    value: e.collapseActiveName,
+                    callback: function(t) {
+                        e.collapseActiveName = t
+                    },
+                    expression: "collapseActiveName"
+                }
+            }, e._l(e.tableData, (function(a, s) {
+                return t("el-collapse-item", {
+                    key: a.id,
+                    attrs: {
+                        name: a.id
+                    },
+                    scopedSlots: e._u([{
+                        key: "title",
+                        fn: function() {
+                            return [t("div", {
+                                staticClass: "flex items-center w-full"
+                            }, [t("div", {
+                                staticClass: "flex-none mr-4",
+                                on: {
+                                    click: function(e) {
+                                        e.stopPropagation()
+                                    }
+                                }
+                            }, [t("el-checkbox", {
+                                attrs: {
+                                    value: a.selected,
+                                    indeterminate: a.indeterminate
+                                },
+                                on: {
+                                    input: function(t) {
+                                        return e.handleCheckbox(a, s)
+                                    }
+                                }
+                            })], 1), t("div", {
+                                staticClass: "flex-1 w-0 truncate pr-8"
+                            }, [t("span", {}, [e._v("审计年度： " + e._s(a.auditYear))]), t("span", {
+                                staticClass: "ml-4"
+                            }, [e._v("审计项目名称： " + e._s(a.projectName))])])])]
+                        },
+                        proxy: !0
+                    }], null, !0)
+                }, [e.collapseActiveName.includes(a.id) ? t("ProblemTable", {
+                    ref: "problemTableEl",
+                    refInFor: !0,
+                    attrs: {
+                        "auto-load": !0,
+                        params: {
+                            ...e.searchData,
+                            projectName: a.projectName,
+                            auditYear: a.auditYear
+                        },
+                        "all-selected": a.selected
+                    },
+                    on: {
+                        loaded: ()=>a.loaded = !0,
+                        checkbox: (t,s)=>e.handleSubCheckbox(t, a, s)
+                    },
+                    model: {
+                        value: a.problems,
+                        callback: function(t) {
+                            e.$set(a, "problems", t)
+                        },
+                        expression: "item.problems"
+                    }
+                }) : e._e()], 1)
+            }
+            )), 1) : t("el-empty", {})], 1)])
+        }
+          , Q = []
+          , H = function() {
+            var e = this
+              , t = e._self._c;
+            return t("via-list", {
+                ref: "viaListEl",
+                attrs: {
+                    "auto-load": e.autoLoad
+                },
+                on: {
+                    load: e.getTableData
+                },
+                scopedSlots: e._u([{
+                    key: "pagination",
+                    fn: function({emits: a, props: s}) {
+                        return [t("el-pagination", e._g(e._b({
+                            staticClass: "jee-pagination px-4 py-4"
+                        }, "el-pagination", s, !1), a))]
+                    }
+                }])
+            }, [t("v-el-table", e._g(e._b({
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, "v-el-table", {
+                border: !0,
+                stripe: !0,
+                size: "mini",
+                rowKey: "id",
+                ...e.$attrs,
+                data: e.tableData
+            }, !1), e.$listeners), [e.$listeners["checkbox"] ? t("el-table-column", {
+                attrs: {
+                    align: "center",
+                    width: "50"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a, $index: s}) {
+                        return [t("el-checkbox", {
+                            attrs: {
+                                value: a.selected
+                            },
+                            on: {
+                                input: function(t) {
+                                    return e.handleCheckbox(a, s)
+                                }
+                            }
+                        })]
+                    }
+                }], null, !1, 998226518)
+            }) : e._e(), t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "manuscriptCode",
+                    label: "底稿编号",
+                    width: "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "",
+                    label: "问题状态",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [a.status ? t("el-tag", {
+                            attrs: {
+                                type: "success",
+                                size: "mini"
+                            }
+                        }, [e._v(" " + e._s(e.$showDictLabel("problemStatusDict", a.status)) + " ")]) : e._e()]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "操作",
+                    align: "center",
+                    width: "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [e._v(" 问题详情 ")]), t("el-button", {
+                            staticClass: "el-button-table",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleFlowInfo(a.transferData)
+                                }
+                            }
+                        }, [e._v(" 审核详情 ")])]
+                    }
+                }])
+            })], 1), t("WorkFlowInfoDialog", e._b({
+                attrs: {
+                    "business-title": "问题基本情况",
+                    visible: e.workFlowInfoDialogProps.visible
+                },
+                on: {
+                    "update:visible": function(t) {
+                        return e.$set(e.workFlowInfoDialogProps, "visible", t)
+                    }
+                }
+            }, "WorkFlowInfoDialog", e.workFlowInfoDialogProps, !1))], 1)
+        }
+          , V = []
+          , W = {
+            components: {
+                RiskLevelDot: d.Z,
+                WorkFlowInfoDialog: z.Z
+            },
+            model: {
+                prop: "data",
+                event: "change"
+            },
+            props: {
+                params: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                },
+                allSelected: {
+                    type: Boolean,
+                    default: !1
+                },
+                autoLoad: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    workFlowInfoDialogProps: {
+                        visible: !1
+                    }
+                }
+            },
+            computed: {
+                tableData() {
+                    return this.data
+                }
+            },
+            methods: {
+                async query() {
+                    await this.$nextTick(),
+                    this.$refs.viaListEl.query()
+                },
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    })
+                },
+                handleFlowInfo(e) {
+                    const t = e.processInsId;
+                    t && (this.workFlowInfoDialogProps = {
+                        visible: !0,
+                        title: "审核详情",
+                        params: {
+                            processInstanceId: t,
+                            id: e.id
+                        }
+                    })
+                },
+                handleCheckbox(e, t) {
+                    this.$emit("checkbox", e, t)
+                },
+                async getTableData(e) {
+                    const {pagination: t, handler: a} = e
+                      , s = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.params,
+                            status: "2"
+                        }
+                    };
+                    this.loading = !0;
+                    const l = await this.$req.problemManagementThisProblem({
+                        ...s
+                    });
+                    if (this.loading = !1,
+                    "0000" === l.code) {
+                        const {content: e, totalElements: t} = l.data;
+                        this.$emit("change", e.map((e=>({
+                            ...e,
+                            transferData: e.turnOver || {},
+                            selected: !!this.allSelected
+                        })))),
+                        this.$emit("loaded", !0),
+                        a.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , K = W
+          , U = (0,
+        m.Z)(K, H, V, !1, null, null, null)
+          , G = U.exports
+          , J = {
+            name: "ProblemImport",
+            components: {
+                ProblemSearchForm: o.Z,
+                ProblemTable: G
+            },
+            data() {
+                return {
+                    loading: !1,
+                    searchData: {
+                        rectifyStatus: "2"
+                    },
+                    collapseActiveName: "",
+                    tableData: []
+                }
+            },
+            computed: {
+                selectedProblems() {
+                    return this.tableData.flatMap((e=>e.problems)).filter((e=>e.selected))
+                }
+            },
+            watch: {
+                async tableData() {
+                    const e = this.tableData[0];
+                    this.collapseActiveName = "",
+                    e && (await this.$nextTick(),
+                    this.collapseActiveName = e.id)
+                }
+            },
+            methods: {
+                async handleExports(e) {
+                    let t;
+                    const a = this.$message({
+                        message: "导出中请稍后...",
+                        duration: 0
+                    });
+                    switch (e) {
+                    case "exportSelectedData":
+                        {
+                            const e = {
+                                status: "2",
+                                idList: this.selectedProblems.map((e=>e.id)),
+                                paramList: this.tableData.filter((e=>e.selected)).map((e=>({
+                                    auditYear: e.auditYear,
+                                    projectName: e.projectName
+                                })))
+                            };
+                            if (!e.idList.length && !e.paramList.length)
+                                return a.close(),
+                                void this.$message.warning("请先选择要导出的问题");
+                            t = await this.$req.problemManagementThisProblemExport(e)
+                        }
+                        break;
+                    case "exportAllData":
+                        t = await this.$req.problemManagementThisProblemExport({
+                            status: "2"
+                        });
+                        break
+                    }
+                    a.close(),
+                    "0000" === t.code && this.$message({
+                        type: "success",
+                        message: "导出成功"
+                    })
+                },
+                handleCheckbox(e) {
+                    e.selected = !e.selected,
+                    e.problems.forEach((t=>{
+                        t.selected = e.selected
+                    }
+                    )),
+                    e.indeterminate = !1
+                },
+                handleSubCheckbox(e, t) {
+                    e.selected = !e.selected;
+                    const a = t.problems.every((e=>e.selected))
+                      , s = t.problems.some((e=>e.selected));
+                    a ? (t.selected = !0,
+                    t.indeterminate = !1) : s ? (t.selected = !1,
+                    t.indeterminate = !0) : (t.selected = !1,
+                    t.indeterminate = !1)
+                },
+                handleQuery() {
+                    this.$refs.viaListEl.query()
+                },
+                packData(e) {
+                    const t = e;
+                    return {
+                        ...t
+                    }
+                },
+                async getTableData(e) {
+                    const {pagination: t, search: a, handler: s} = e
+                      , l = {
+                        current: t.currentPage,
+                        size: t.pageSize,
+                        data: {
+                            ...this.packData(a),
+                            status: "2"
+                        }
+                    };
+                    this.loading = !0;
+                    const i = await this.$req.problemManagementThisProjectName({
+                        ...l
+                    });
+                    if (this.loading = !1,
+                    "0000" === i.code) {
+                        const {content: e, totalElements: t} = i.data;
+                        this.tableData = e.map((e=>({
+                            ...e,
+                            id: e.id,
+                            problems: [],
+                            loaded: !1,
+                            indeterminate: !1,
+                            selected: !1
+                        }))),
+                        s.setPaginationTotal(t)
+                    }
+                }
+            }
+        }
+          , X = J
+          , ee = (0,
+        m.Z)(X, B, Q, !1, null, null, null)
+          , te = ee.exports
+          , ae = {
+            name: "ProblemTransfer",
+            components: {
+                Todo: I,
+                Run: Y,
+                Done: te
+            },
+            data() {
+                return {
+                    tabActiveName: "todo"
+                }
+            },
+            created() {
+                const e = this.$route.query.type;
+                e && (this.tabActiveName = e)
+            },
+            methods: {
+                onTabClick() {}
+            }
+        }
+          , se = ae
+          , le = (0,
+        m.Z)(se, s, l, !1, null, null, null)
+          , ie = le.exports
+    },
+    52890: function(e, t, a) {
+        a.d(t, {
+            Z: function() {
+                return d
+            }
+        });
+        var s = function() {
+            var e = this
+              , t = e._self._c;
+            return t("el-dialog", e._g(e._b({
+                attrs: {
+                    "append-to-body": "",
+                    title: "问题移交申请",
+                    width: "95%"
+                },
+                on: {
+                    open: e.onOpen
+                },
+                scopedSlots: e._u([{
+                    key: "footer",
+                    fn: function() {
+                        return [t("el-button", {
+                            attrs: {
+                                loading: e.loading
+                            },
+                            on: {
+                                click: e.handleClose
+                            }
+                        }, [e._v(" 取消 ")]), t("el-button", {
+                            attrs: {
+                                type: "primary",
+                                loading: e.loading
+                            },
+                            on: {
+                                click: e.handleSubmit
+                            }
+                        }, [e._v(" 发送 ")])]
+                    },
+                    proxy: !0
+                }])
+            }, "el-dialog", e.$attrs, !1), e.$listeners), [t("div", {
+                staticClass: "h-170 overflow-hidden"
+            }, [t("div", {}, [t("el-form", {
+                attrs: {
+                    model: e.formData,
+                    inline: ""
+                }
+            }, [t("el-form-item", {
+                attrs: {
+                    label: "批量设置移交人"
+                }
+            }, [t("el-select", {
+                attrs: {
+                    "value-key": "",
+                    placeholder: "请选择",
+                    clearable: ""
+                },
+                model: {
+                    value: e.formData.userId,
+                    callback: function(t) {
+                        e.$set(e.formData, "userId", t)
+                    },
+                    expression: "formData.userId"
+                }
+            }, e._l(e.userDicts, (function(e) {
+                return t("el-option", {
+                    key: e.dictValue,
+                    attrs: {
+                        label: e.dictLabel,
+                        value: e.dictValue
+                    }
+                })
+            }
+            )), 1)], 1), t("el-form-item", {
+                attrs: {
+                    label: "批量设置是否遗留问题"
+                }
+            }, [t("el-select", {
+                attrs: {
+                    placeholder: "请选择",
+                    clearable: ""
+                },
+                model: {
+                    value: e.formData.isHistory,
+                    callback: function(t) {
+                        e.$set(e.formData, "isHistory", t)
+                    },
+                    expression: "formData.isHistory"
+                }
+            }, [t("el-option", {
+                attrs: {
+                    label: "是",
+                    value: "0"
+                }
+            }), t("el-option", {
+                attrs: {
+                    label: "否",
+                    value: "1"
+                }
+            })], 1)], 1), t("el-form-item", [t("el-button", {
+                attrs: {
+                    size: "mini",
+                    type: "primary"
+                },
+                on: {
+                    click: e.handleBatchs
+                }
+            }, [e._v(" 批量设置 ")])], 1)], 1)], 1), t("div", {
+                directives: [{
+                    name: "full",
+                    rawName: "v-full:height",
+                    arg: "height"
+                }]
+            }, [t("el-table", {
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                ref: "elTableEl",
+                staticClass: "w-full h-full",
+                attrs: {
+                    data: e.tableData,
+                    border: "",
+                    height: "100%",
+                    size: "mini"
+                },
+                scopedSlots: e._u([{
+                    key: "empty",
+                    fn: function() {
+                        return [t("el-empty", {})]
+                    },
+                    proxy: !0
+                }])
+            }, [t("el-table-column", {
+                attrs: {
+                    label: "问题编号",
+                    width: "200"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "flex items-center",
+                            on: {
+                                click: function(t) {
+                                    return e.handleInfo(a)
+                                }
+                            }
+                        }, [t("RiskLevelDot", {
+                            staticClass: "flex-none",
+                            model: {
+                                value: a.riskLevel,
+                                callback: function(t) {
+                                    e.$set(a, "riskLevel", t)
+                                },
+                                expression: "row.riskLevel"
+                            }
+                        }), t("div", {
+                            staticClass: "truncate flex-1 w-0 text-primary-500 cursor-pointer hover:text-primary-200",
+                            attrs: {
+                                title: a.code
+                            }
+                        }, [e._v(" " + e._s(a.code) + " ")]), "0" === a.isSupervise ? t("div", {
+                            staticClass: "supervise-marker flex-none"
+                        }) : e._e()], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计事项",
+                    prop: "parentAuditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计分项",
+                    prop: "auditItem",
+                    "min-width": "100"
+                }
+            }), t("el-table-column", {
+                attrs: {
+                    label: "问题概述",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.description
+                            }
+                        }, [e._v(" " + e._s(a.description) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    prop: "money",
+                    label: "涉及金额（万元）",
+                    width: "80",
+                    "header-align": "left",
+                    align: "right"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: t}) {
+                        return [e._v(" " + e._s(e._f("formatMoney")(t.money)) + " ")]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "审计意见",
+                    "min-width": "100"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("div", {
+                            staticClass: "line-clamp-3",
+                            attrs: {
+                                title: a.auditOpinion
+                            }
+                        }, [e._v(" " + e._s(a.auditOpinion) + " ")])]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "选择移交人",
+                    "min-width": "150"
+                },
+                scopedSlots: e._u([{
+                    key: "header",
+                    fn: function({column: a}) {
+                        return [t("span", {
+                            staticClass: "text-red-500"
+                        }, [e._v("*")]), e._v(" " + e._s(a.label) + " ")]
+                    }
+                }, {
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-select", {
+                            staticClass: "px-1 w-full",
+                            attrs: {
+                                "value-key": "",
+                                placeholder: "请选择",
+                                clearable: ""
+                            },
+                            model: {
+                                value: a.userId,
+                                callback: function(t) {
+                                    e.$set(a, "userId", t)
+                                },
+                                expression: "row.userId"
+                            }
+                        }, e._l(e.userDicts, (function(e) {
+                            return t("el-option", {
+                                key: e.dictValue,
+                                attrs: {
+                                    label: e.dictLabel,
+                                    value: e.dictValue
+                                }
+                            })
+                        }
+                        )), 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "是否遗留问题",
+                    "min-width": "150"
+                },
+                scopedSlots: e._u([{
+                    key: "header",
+                    fn: function({column: a}) {
+                        return [t("span", {
+                            staticClass: "text-red-500"
+                        }, [e._v("*")]), e._v(" " + e._s(a.label) + " ")]
+                    }
+                }, {
+                    key: "default",
+                    fn: function({row: a}) {
+                        return [t("el-select", {
+                            attrs: {
+                                placeholder: "请选择",
+                                clearable: ""
+                            },
+                            model: {
+                                value: a.isHistory,
+                                callback: function(t) {
+                                    e.$set(a, "isHistory", t)
+                                },
+                                expression: "row.isHistory"
+                            }
+                        }, [t("el-option", {
+                            attrs: {
+                                label: "是",
+                                value: "0"
+                            }
+                        }), t("el-option", {
+                            attrs: {
+                                label: "否",
+                                value: "1"
+                            }
+                        })], 1)]
+                    }
+                }])
+            }), t("el-table-column", {
+                attrs: {
+                    label: "操作",
+                    "min-width": "50"
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function({$index: a}) {
+                        return [t("div", {
+                            staticClass: "flex flex-wrap items-center justify-center"
+                        }, [t("el-button", {
+                            staticClass: "text-red-500",
+                            attrs: {
+                                type: "text",
+                                size: "mini"
+                            },
+                            on: {
+                                click: function(t) {
+                                    return e.handleRemove(a)
+                                }
+                            }
+                        }, [e._v(" 移除 ")])], 1)]
+                    }
+                }])
+            })], 1)], 1)])])
+        }
+          , l = []
+          , i = (a(57658),
+        a(73547))
+          , n = {
+            components: {
+                RiskLevelDot: i.Z
+            },
+            props: {
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    tableData: [],
+                    formData: {
+                        userId:"<REDACTED_USERID>"
+                    },
+                    userDicts: []
+                }
+            },
+            methods: {
+                onOpen() {
+                    this.getDicts(),
+                    this.tableData = this.data.map((e=>({
+                        ...e,
+                        userId:"<REDACTED_USERID>"
+                    })))
+                },
+                handleInfo(e) {
+                    this.$router.push({
+                        path: "/problem/import/info",
+                        query: {
+                            id: e.id
+                        }
+                    }),
+                    this.handleClose()
+                },
+                async getDicts() {
+                    this.getUserDicts()
+                },
+                async getUserDicts() {
+                    const e = {
+                        orgId: this.$store.getters.user.orgId
+                    }
+                      , t = await this.$req.sysUserSelectAll(e);
+                    "0000" === t.code && (this.userDicts = t.data.filter((e=>e.userNumber !== this.$store.getters.user.userNumber)).map((e=>({
+                        ...e,
+                        dictLabel: e.userName,
+                        dictValue: e.id
+                    }))))
+                },
+                handleClose() {
+                    this.$emit("update:visible", !1)
+                },
+                validate(e) {
+                    return !!e.length && e.every((e=>!!e.userId && !!e.isHistory))
+                },
+                async handleSubmit() {
+                    const e = this.validate(this.tableData);
+                    if (!e)
+                        return this.$message({
+                            message: "必填项不能为空"
+                        });
+                    const t = this.tableData.map((e=>({
+                        pbId: e.id,
+                        userId: e.userId,
+                        isHistory: e.isHistory
+                    })));
+                    this.loading = !0;
+                    const a = await this.$req.problemTurnOverSubmit(t);
+                    "0000" === a.code && await this.handleFlowStart(a.data || [], t),
+                    this.loading = !1
+                },
+                async handleFlowStart(e, t) {
+                    const a = {
+                        processType: "turnOver",
+                        businessKeyList: e,
+                        pbIds: t.map((e=>e.pbId))
+                    };
+                    try {
+                        const e = await this.$workflow.start(a);
+                        this.$message.success("已提交审核"),
+                        this.$emit("success"),
+                        this.handleClose(),
+                        this.handleEmail(e.data)
+                    } catch (s) {}
+                },
+                async handleEmail(e) {
+                    try {
+                        const {assignees: t, remindMessage: a} = e[0].taskVos[0];
+                        a && await this.$email.run({
+                            title: a,
+                            content: a,
+                            recipientNameList: t
+                        })
+                    } catch (t) {}
+                },
+                handleBatchs() {
+                    this.tableData = this.tableData.map((e=>({
+                        ...e,
+                        ...this.formData
+                    })))
+                },
+                handleRemove(e) {
+                    this.tableData.splice(e, 1)
+                }
+            }
+        }
+          , o = n
+          , r = a(1001)
+          , c = (0,
+        r.Z)(o, s, l, !1, null, null, null)
+          , d = c.exports
+    }
+}]);

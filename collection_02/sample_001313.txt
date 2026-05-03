@@ -1,0 +1,815 @@
+"use strict";
+(self["webpackChunkpower_web"] = self["webpackChunkpower_web"] || []).push([[9119], {
+    13155: function(e, s, t) {
+        t.d(s, {
+            Z: function() {
+                return y
+            }
+        });
+        var a = function() {
+            var e = this
+              , s = e._self._c;
+            return s("div", {}, [s("Core", e._g(e._b({
+                directives: [{
+                    name: "loading",
+                    rawName: "v-loading",
+                    value: e.loading,
+                    expression: "loading"
+                }],
+                ref: "coreEl"
+            }, "Core", {
+                ...e.$attrs
+            }, !1), {
+                ...e.$listeners
+            }))], 1)
+        }
+          , o = []
+          , r = function() {
+            var e = this
+              , s = e._self._c;
+            return s("v-el-form", e._g(e._b({
+                ref: "vElForm",
+                attrs: {
+                    model: e.formData,
+                    rules: e.formRules,
+                    "label-width": "120px",
+                    size: "mini",
+                    "label-suffix": "："
+                },
+                scopedSlots: e._u([{
+                    key: "default",
+                    fn: function(t) {
+                        return [s("el-row", {
+                            attrs: {
+                                gutter: 20
+                            }
+                        }, [s("el-col", {
+                            attrs: {
+                                span: 22
+                            }
+                        }, [s("el-form-item", {
+                            attrs: {
+                                label: "旧密码",
+                                prop: "oldPassword"
+                            }
+                        }, [s("el-input", {
+                            attrs: {
+                                type: e.passwordType,
+                                placeholder: "请输入旧密码"
+                            },
+                            model: {
+                                value: e.formData.oldPassword,
+                                callback: function(s) {
+                                    e.$set(e.formData, "oldPassword", s)
+                                },
+                                expression: "formData.oldPassword"
+                            }
+                        }, ["password" === e.passwordType ? s("i", {
+                            staticClass: "fa fw fa-eye-slash",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType
+                            },
+                            slot: "suffix"
+                        }) : s("i", {
+                            staticClass: "fa fw fa-eye",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType
+                            },
+                            slot: "suffix"
+                        })])], 1)], 1)], 1), s("el-row", {
+                            attrs: {
+                                gutter: 20
+                            }
+                        }, [s("el-col", {
+                            attrs: {
+                                span: 22
+                            }
+                        }, [s("el-form-item", {
+                            attrs: {
+                                label: "新密码",
+                                prop: "newPassword"
+                            }
+                        }, [s("el-input", {
+                            attrs: {
+                                type: e.passwordType2,
+                                placeholder: "请输入新密码，要求8位以上含有大小写字母+数字+特殊符"
+                            },
+                            model: {
+                                value: e.formData.newPassword,
+                                callback: function(s) {
+                                    e.$set(e.formData, "newPassword", s)
+                                },
+                                expression: "formData.newPassword"
+                            }
+                        }, ["password" === e.passwordType2 ? s("i", {
+                            staticClass: "fa fw fa-eye-slash",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType2
+                            },
+                            slot: "suffix"
+                        }) : s("i", {
+                            staticClass: "fa fw fa-eye",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType2
+                            },
+                            slot: "suffix"
+                        })])], 1)], 1)], 1), s("el-row", {
+                            attrs: {
+                                gutter: 20
+                            }
+                        }, [s("el-col", {
+                            attrs: {
+                                span: 22
+                            }
+                        }, [s("el-form-item", {
+                            attrs: {
+                                label: "确认新密码",
+                                prop: "newPassword2"
+                            }
+                        }, [s("el-input", {
+                            attrs: {
+                                type: e.passwordType2,
+                                placeholder: "请再次输入新密码确认"
+                            },
+                            model: {
+                                value: e.formData.newPassword2,
+                                callback: function(s) {
+                                    e.$set(e.formData, "newPassword2", s)
+                                },
+                                expression: "formData.newPassword2"
+                            }
+                        }, ["password" === e.passwordType2 ? s("i", {
+                            staticClass: "fa fw fa-eye-slash",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType2
+                            },
+                            slot: "suffix"
+                        }) : s("i", {
+                            staticClass: "fa fw fa-eye",
+                            attrs: {
+                                slot: "suffix"
+                            },
+                            on: {
+                                click: e.togglePasswordType2
+                            },
+                            slot: "suffix"
+                        })])], 1)], 1)], 1)]
+                    }
+                }])
+            }, "v-el-form", {
+                ...e.$attrs,
+                disabled: e.disabled,
+                infoMode: e.infoMode
+            }, !1), e.$listeners))
+        }
+          , i = []
+          , l = t(64205)
+          , n = t(91678)
+          , d = {
+            name: "Core",
+            components: {},
+            props: {
+                data: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                disabled: {
+                    type: Boolean,
+                    default: !1
+                },
+                infoMode: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    formData: {},
+                    passwordType: "password",
+                    passwordType2: "password"
+                }
+            },
+            computed: {
+                formRules() {
+                    const e = (e,s,t)=>{
+                        const a = /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F])[\da-zA-Z\x21-\x2f\x3a-\x40\x5b-\x60\x7B-\x7F]{8,}$/;
+                        "" === s ? t(new Error("请输入密码")) : a.test(s) ? ("" !== this.formData.newPassword && this.$refs.vElForm.validateField("newPassword2"),
+                        t()) : t(new Error("密码必须是8位以上含有大小写字母+数字+特殊符号"))
+                    }
+                      , s = (e,s,t)=>{
+                        "" === s ? t(new Error("请再次输入密码")) : s !== this.formData.newPassword ? t(new Error("两次输入密码不一致!")) : t()
+                    }
+                      , t = {
+                        oldPassword: [{
+                            required: !0,
+                            message: "请输入原密码",
+                            trigger: "blur"
+                        }],
+                        newPassword: [{
+                            required: !0,
+                            message: "新密码不能为空",
+                            trigger: "blur"
+                        }, {
+                            validator: e,
+                            trigger: "blur"
+                        }],
+                        newPassword2: [{
+                            required: !0,
+                            message: "确认密码不能为空",
+                            trigger: "blur"
+                        }, {
+                            validator: s,
+                            trigger: "blur"
+                        }]
+                    };
+                    return t
+                }
+            },
+            watch: {
+                data: {
+                    handler(e) {
+                        const s = this.parseData(e);
+                        (0,
+                        l.Z)(s, this.formData) || (this.formData = s)
+                    },
+                    immediate: !0,
+                    deep: !0
+                },
+                formData: {
+                    handler(e) {
+                        const s = this.packData(e);
+                        (0,
+                        l.Z)(s, this.data) || this.$emit("update:data", s)
+                    },
+                    deep: !0,
+                    immediate: !0
+                }
+            },
+            created() {},
+            methods: {
+                togglePasswordType() {
+                    this.passwordType = "password" === this.passwordType ? "text" : "password"
+                },
+                togglePasswordType2() {
+                    this.passwordType2 = "password" === this.passwordType2 ? "text" : "password"
+                },
+                ...(0,
+                n.kb)("vElForm", ["validate", "validateField", "resetFields", "clearValidate"]),
+                parseData(e=this.data) {
+                    const s = {
+                        ...e,
+                        oldPassword: e.oldPassword || "",
+                        newPassword: e.newPassword || ""
+                    };
+                    return s
+                },
+                packData(e=this.formData) {
+                    const s = {
+                        ...e,
+                        oldPassword: e.oldPassword,
+                        newPassword: e.newPassword
+                    };
+                    return s
+                }
+            }
+        }
+          , c = d
+          , p = t(1001)
+          , u = (0,
+        p.Z)(c, r, i, !1, null, "248420b9", null)
+          , f = u.exports
+          , g = t(91797)
+          , m = {
+            name: "ProblemForm",
+            components: {
+                Core: f
+            },
+            props: {
+                params: {
+                    type: Object,
+                    default: ()=>({})
+                },
+                idName: {
+                    type: String,
+                    default: "id"
+                },
+                autoQuery: {
+                    type: Boolean,
+                    default: !1
+                },
+                loading: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {}
+            },
+            computed: {
+                formId() {
+                    return this.params[this.idName]
+                }
+            },
+            created() {
+                this.autoQuery && this.formId && this.query()
+            },
+            methods: {
+                ...(0,
+                n.kb)("coreEl", ["validate", "parseData", "packData"]),
+                async submit() {
+                    try {
+                        await this.validate()
+                    } catch (t) {
+                        return
+                    }
+                    const e = {
+                        ...this.packData(),
+                        ...this.params
+                    };
+                    this.$emit("update:loading", !0);
+                    const s = await (0,
+                    g.personChangePwd)(e);
+                    if (this.$emit("update:loading", !1),
+                    "0000" === s.code) {
+                        const e = s.data || {};
+                        return this.$emit("submit-success", e),
+                        e
+                    }
+                }
+            }
+        }
+          , w = m
+          , h = (0,
+        p.Z)(w, a, o, !1, null, null, null)
+          , y = h.exports
+    },
+    69119: function(e, s, t) {
+        t.r(s),
+        t.d(s, {
+            default: function() {
+                return F
+            }
+        });
+        var a = function() {
+            var e = this
+              , s = e._self._c;
+            return s("div", {
+                staticClass: "login-html"
+            }, [s("div", {
+                staticClass: "log-body"
+            }, [e._m(0), s("div", {
+                staticClass: "login"
+            }, [s("h1", [e._v(e._s(e.title))]), s("div", {
+                staticClass: "login_form"
+            }, [s("el-form", {
+                ref: "loginForm",
+                staticClass: "login-form-el",
+                attrs: {
+                    model: e.loginForm,
+                    rules: e.loginRules,
+                    "auto-complete": "on",
+                    "label-position": "left"
+                }
+            }, [s("el-form-item", {
+                staticClass: "login-name",
+                attrs: {
+                    prop: "loginName"
+                }
+            }, [s("el-input", {
+                attrs: {
+                    name: "loginName",
+                    type: "text",
+                    "auto-complete": "on",
+                    "prefix-icon": "fa fa-user-o",
+                    placeholder: "请输入用户名"
+                },
+                model: {
+                    value: e.loginForm.loginName,
+                    callback: function(s) {
+                        e.$set(e.loginForm, "loginName", s)
+                    },
+                    expression: "loginForm.loginName"
+                }
+            })], 1), s("el-form-item", {
+                staticClass: "login-password",
+                attrs: {
+                    prop: "loginPwd"
+                }
+            }, [s("el-input", {
+                attrs: {
+                    type: e.pwdType,
+                    name: "loginPwd",
+                    "auto-complete": "on",
+                    placeholder: "请输入密码",
+                    "prefix-icon": e.loginForm.checkedPassword ? "el-icon-lock" : "el-icon-unlock"
+                },
+                nativeOn: {
+                    keyup: function(s) {
+                        return !s.type.indexOf("key") && e._k(s.keyCode, "enter", 13, s.key, "Enter") ? null : e.validateLogin(e.loginForm)
+                    }
+                },
+                model: {
+                    value: e.loginForm.loginPwd,
+                    callback: function(s) {
+                        e.$set(e.loginForm, "loginPwd", s)
+                    },
+                    expression: "loginForm.loginPwd"
+                }
+            }, ["password" === e.pwdType ? s("i", {
+                staticClass: "cursor-pointer fa fw fa-eye-slash",
+                attrs: {
+                    slot: "suffix"
+                },
+                on: {
+                    click: e.toggleShowPwd
+                },
+                slot: "suffix"
+            }) : s("i", {
+                staticClass: "cursor-pointer fa fw fa-eye",
+                attrs: {
+                    slot: "suffix"
+                },
+                on: {
+                    click: e.toggleShowPwd
+                },
+                slot: "suffix"
+            })])], 1), s("el-form-item", {
+                staticClass: "checked-password"
+            }, [s("el-checkbox", {
+                attrs: {
+                    size: "medium"
+                },
+                model: {
+                    value: e.loginForm.checkedPassword,
+                    callback: function(s) {
+                        e.$set(e.loginForm, "checkedPassword", s)
+                    },
+                    expression: "loginForm.checkedPassword"
+                }
+            }, [e._v(" 记住密码 ")])], 1), s("el-form-item", [s("el-button", {
+                staticClass: "login-button",
+                staticStyle: {
+                    width: "100%"
+                },
+                attrs: {
+                    loading: e.loading,
+                    type: "primary"
+                },
+                nativeOn: {
+                    click: function(s) {
+                        return s.preventDefault(),
+                        e.validateLogin(e.loginForm)
+                    }
+                }
+            }, [e._v(" 登 录 ")])], 1), s("div", {
+                staticClass: "forgetPwd"
+            }, [s("a", {
+                staticClass: "forget-pwd",
+                attrs: {
+                    href: "#"
+                },
+                on: {
+                    click: e.forgetPwd
+                }
+            }, [e._v("忘记账号密码？")])])], 1)], 1), s("div", {
+                staticClass: "login_triangle"
+            })])]), s("PasswordDialogTrigger", {
+                ref: "passwordDialogTrigger"
+            })], 1)
+        }
+          , o = [function() {
+            var e = this
+              , s = e._self._c;
+            return s("div", {
+                staticClass: "login-img"
+            }, [s("img", {
+                staticClass: "login-img-icon",
+                attrs: {
+                    src: t(78976),
+                    alt: ""
+                }
+            }), s("div", {
+                staticClass: "login-icon"
+            }, [s("img", {
+                attrs: {
+                    src: t(86392),
+                    alt: ""
+                }
+            })])])
+        }
+        ]
+          , r = (t(82801),
+        t(57658),
+        t(91797))
+          , i = t(69036)
+          , l = t(66381)
+          , n = t.n(l)
+          , d = function() {
+            var e = this
+              , s = e._self._c;
+            return s("div", {}, [s("div", {
+                on: {
+                    click: function(s) {
+                        return e.handleClick()
+                    }
+                }
+            }, [e._t("default")], 2), s("IndexDialog", e._g(e._b({
+                attrs: {
+                    visible: e.visible
+                },
+                on: {
+                    "update:visible": function(s) {
+                        e.visible = s
+                    }
+                }
+            }, "IndexDialog", e.indexProps, !1), e.$listeners))], 1)
+        }
+          , c = []
+          , p = t(50242)
+          , u = function() {
+            var e = this
+              , s = e._self._c;
+            return s("el-dialog", e._g(e._b({
+                attrs: {
+                    title: "修改登录密码",
+                    width: "600px",
+                    "destroy-on-close": "",
+                    "append-to-body": "",
+                    "close-on-press-escape": !e.forced,
+                    "close-on-click-modal": !e.forced,
+                    "show-close": !e.forced,
+                    "custom-class": "!mt-[28vh]"
+                },
+                on: {
+                    open: e.onOpen
+                },
+                scopedSlots: e._u([{
+                    key: "footer",
+                    fn: function() {
+                        return [s("span", {}, [e.forced ? e._e() : s("el-button", {
+                            attrs: {
+                                loading: e.loading,
+                                type: "default"
+                            },
+                            on: {
+                                click: e.handleClose
+                            }
+                        }, [e._v("取消 ")]), s("el-button", {
+                            attrs: {
+                                loading: e.loading,
+                                type: "primary"
+                            },
+                            on: {
+                                click: e.handleSubmit
+                            }
+                        }, [e._v("确认 ")])], 1)]
+                    },
+                    proxy: !0
+                }])
+            }, "el-dialog", e.$attrs, !1), e.$listeners), [e.renewed ? s("div", {
+                staticClass: "pb-4 text-red-500 pl-[30px]"
+            }, [e._v(" 因超过90天未修改密码，请修改密码后重新登录 ")]) : e._e(), s("IndexForm", {
+                ref: "indexForm",
+                attrs: {
+                    loading: e.loading,
+                    data: e.formData
+                },
+                on: {
+                    "update:loading": function(s) {
+                        e.loading = s
+                    },
+                    "submit-success": e.onSubmitSuccess
+                }
+            })], 1)
+        }
+          , f = []
+          , g = t(13155)
+          , m = {
+            name: "IndexFormDialog",
+            components: {
+                IndexForm: g.Z
+            },
+            props: {
+                type: {
+                    type: String,
+                    default: "add"
+                },
+                params: {
+                    type: Object,
+                    default: ()=>({
+                        id: ""
+                    })
+                },
+                forced: {
+                    type: Boolean,
+                    default: !1
+                },
+                renewed: {
+                    type: Boolean,
+                    default: !1
+                }
+            },
+            data() {
+                return {
+                    loading: !1,
+                    formData: {}
+                }
+            },
+            methods: {
+                async onOpen() {
+                    this.formData = this.$options.data().formData
+                },
+                handleClose() {
+                    this.$emit("update:visible", !1)
+                },
+                async handleSubmit() {
+                    this.$refs.indexForm.submit()
+                },
+                onSubmitSuccess() {
+                    this.$message({
+                        message: "更新密码成功，请重新登录。",
+                        type: "success"
+                    }),
+                    this.handleClose()
+                }
+            }
+        }
+          , w = m
+          , h = t(1001)
+          , y = (0,
+        h.Z)(w, u, f, !1, null, null, null)
+          , P = y.exports
+          , b = {
+            components: {
+                IndexDialog: P
+            },
+            props: {
+                data: {
+                    type: Array,
+                    default: ()=>[]
+                }
+            },
+            data() {
+                return {
+                    visible: !1,
+                    indexProps: {}
+                }
+            },
+            methods: {
+                async handleClick(e={}) {
+                    this.indexProps = (0,
+                    p.Z)({
+                        ...this.$attrs
+                    }, e),
+                    this.visible = !0
+                }
+            }
+        }
+          , x = b
+          , v = (0,
+        h.Z)(x, d, c, !1, null, null, null)
+          , k = v.exports
+          , _ = {
+            name: "Login",
+            components: {
+                PasswordDialogTrigger: k
+            },
+            data() {
+                return {
+                    title: n().title,
+                    loginForm: {
+                        loginName: "",
+                        loginPwd: "",
+                        checkedName: !0,
+                        checkedPassword: !0
+                    },
+                    loginRules: {
+                        loginName: [{
+                            required: !0,
+                            message: "请输入用户名",
+                            trigger: "blur"
+                        }],
+                        loginPwd: [{
+                            required: !0,
+                            message: "请输入密码",
+                            trigger: "blur"
+                        }]
+                    },
+                    loading: !1,
+                    pwdType: "password",
+                    redirect: void 0
+                }
+            },
+            watch: {
+                $route: {
+                    handler(e) {
+                        this.redirect = e.query && e.query.redirect
+                    },
+                    immediate: !0
+                }
+            },
+            created() {
+                const e = (0,
+                i.bh)("loginName")
+                  , s = (0,
+                i.bh)("loginPwd");
+                e && (this.loginForm.loginName = e),
+                s && (this.loginForm.loginPwd = s)
+            },
+            methods: {
+                forgetPwd() {
+                    this.$message({
+                        message: "请联系管理员",
+                        type: "info"
+                    })
+                },
+                toggleShowPwd() {
+                    "password" === this.pwdType ? this.pwdType = "" : this.pwdType = "password"
+                },
+                validateLogin(e) {
+                    this.$refs.loginForm.validate((async s=>{
+                        if (!s)
+                            return !1;
+                        this.handleLogin(e)
+                    }
+                    ))
+                },
+                async handleLogin(e) {
+                    e.rememberMe = e.checkedPassword,
+                    this.loading = !0;
+                    const s = window.btoa(e.loginPwd);
+                    try {
+                        const a = {
+                            checkedName: e.checkedPassword,
+                            checkedPassword: e.checkedPassword,
+                            username: e.loginName,
+                            password: s,
+                            rememberMe: e.rememberMe
+                        }
+                          , o = await (0,
+                        r.login)(a);
+                        if (this.loading = !1,
+                        "0000" === o.code) {
+                            try {
+                                await this.checkPasswordChange()
+                            } catch (t) {
+                                return (0,
+                                i.kr)("loginPwd"),
+                                this.loginForm.loginPwd = "",
+                                void this.$refs.passwordDialogTrigger.handleClick({
+                                    renewed: !0
+                                })
+                            }
+                            e.checkedPassword ? ((0,
+                            i.PQ)("loginName", e.loginName),
+                            (0,
+                            i.PQ)("loginPwd", e.loginPwd)) : ((0,
+                            i.kr)("loginPwd"),
+                            (0,
+                            i.kr)("loginName")),
+                            (0,
+                            i.PQ)("userId", o.data.userId),
+                            this.$store.commit("SET_TOKEN", o.data.token),
+                            this.$router.push({
+                                path: this.redirect || "/"
+                            })
+                        }
+                    } catch (t) {
+                        this.loading = !1
+                    }
+                },
+                async checkPasswordChange() {
+                    const e = await (0,
+                    r.personIsChangePwd)();
+                    if (e?.data)
+                        throw new Error("用户长时间未修改密码, 请修改密码后重新登录")
+                }
+            }
+        }
+          , C = _
+          , D = (0,
+        h.Z)(C, a, o, !1, null, null, null)
+          , F = D.exports
+    },
+    78976: function(e, s, t) {
+        e.exports = t.p + "static/img/new_login_ck2x.56fb2b2d.png"
+    },
+    86392: function(e, s, t) {
+        e.exports = t.p + "static/img/logo12x.dbc2d2ab.png"
+    }
+}]);
